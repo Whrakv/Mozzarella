@@ -1,0 +1,9 @@
+{
+  "item.sniper_rifle.reload": {
+    "replace": true,
+    "sounds": [
+      "wathe:item/derringer_reload"
+    ],
+    "subtitle": "subtitles.item.sniper_rifle.reload"
+  }
+}

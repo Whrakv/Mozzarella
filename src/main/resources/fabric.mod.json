@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "mozzarella",
+  "icon": "assets/mozzarella/icon.png",
+  "version": "${version}",
+  "name": "Mozzarella Cheese Mod",
+  "description": "花菜列车的核心模组，包含新职业、新修饰符、新模式以及对宿主 StarRailExpress 的部分优化。",
+  "authors": ["Mozzarella 开发团队"],
+  "contributors": ["Wharkv", "流铭", "三四丶", "soyokokoda", "枫音樱河", "翘臀怪人", "典狱长"],
+  "license": "GPL-3.0-only",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.mozzarella.MozzarellaMod"],
+    "client": ["com.mozzarella.client.MozzarellaClient"],
+    "modmenu": ["com.mozzarella.client.MozzarellaModMenu"],
+    "cardinal-components": ["com.mozzarella.component.ModComponents"]
+  },
+  "custom": {
+    "cardinal-components": [
+      "mozzarella:grapple_pull",
+      "mozzarella:soyokokoda",
+      "mozzarella:sansi"
+    ]
+  },
+  "mixins": [
+    "mozzarella.mixins.json",
+    {
+      "config": "mozzarella.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "minecraft": "1.21.1",
+    "fabricloader": ">=0.19.3",
+    "fabric-api": "*",
+    "starrailexpress": "*",
+    "exposure": ">=1.9",
+    "exposure_polaroid": "*"
+  }
+}

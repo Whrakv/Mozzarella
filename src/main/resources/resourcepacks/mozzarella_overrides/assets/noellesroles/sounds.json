@@ -1,0 +1,16 @@
+{
+  "noellesroles.tomato_splat": {
+    "subtitle": "subtitles.noellesroles.tomato_splat",
+    "sounds": [
+      "noellesroles:noellesroles/tomato_splat"
+    ]
+  },
+  "roles.see_you_again": {
+    "sounds": [
+      {
+        "name": "mozzarella:roles/see_you_again",
+        "stream": true
+      }
+    ]
+  }
+}

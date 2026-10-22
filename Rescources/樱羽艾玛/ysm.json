@@ -1,0 +1,220 @@
+{
+	"spec": 2,
+	"metadata": {
+		"name": "樱羽艾玛V1.1",
+		"tips": "<Unknown>",
+		"license": {
+			"type": "All Rights Reserved"
+		},
+		"authors": [
+			{
+				"name": "cc",
+				"role": "模型",
+				"avatar": "avatar/cc.png",
+				"contact": {
+					"Afdian": "https://afdian.com/a/ccnie",
+					"Bilibili": "https://space.bilibili.com/400763031"
+				},
+				"comment": "一个只会偷懒摸鱼的咸鱼"
+			}
+		],
+		"link": {
+			"home": "https://space.bilibili.com/400763031",
+			"donate": "https://afdian.com/a/ccnie"
+		}
+	},
+	"properties": {
+		"height_scale": 0.7,
+		"width_scale": 0.7,
+		"extra_animation": {
+			"1": "#[嘴巴差分]",
+			"2": "#[其他差分]",
+			"3": "#[眉毛调节]",
+			"#测试用": "#新配置1",
+			"#pose": "[角色动作]"
+		},
+		"extra_animation_buttons": [
+			{
+				"id": "新配置1",
+				"name": "调节大小",
+				"config_forms": [
+					{
+						"type": "range",
+						"title": "体型: ",
+						"description": "大小",
+						"value": "v.player_size",
+						"step": 0.01,
+						"min": 0.5,
+						"max": 1.5
+					}
+				]
+			},
+			{
+				"id": "[嘴巴差分]",
+				"name": "[嘴巴差分]",
+				"config_forms": [
+					{
+						"type": "radio",
+						"title": "[嘴巴差分]",
+						"description": "嘴巴切换",
+						"value": "v.hhh",
+						"labels": {
+							"默认": "v.hhh=0",
+							"不开心": "v.hhh=1",
+							"张嘴": "v.hhh=2",
+							"猫嘴": "v.hhh=3",
+							"生气": "v.hhh=4"
+						}
+					}
+				]
+			},
+			{
+				"id": "[其他差分]",
+				"name": "[其他差分]",
+				"config_forms": [
+					{
+						"type": "checkbox",
+						"title": "狗耳朵1",
+						"description": "狗耳朵开关",
+						"value": "v.m"
+					},
+					{
+						"type": "checkbox",
+						"title": "狗耳朵2",
+						"description": "狗耳朵开关",
+						"value": "v.m1"
+					},
+					{
+						"type": "checkbox",
+						"title": "魔女化",
+						"description": "魔女化开关",
+						"value": "v.mn"
+					},
+					{
+						"type": "checkbox",
+						"title": "名牌",
+						"description": "名牌开关",
+						"value": "v.mp"
+					},
+					{
+						"type": "checkbox",
+						"title": "惊吓",
+						"description": "惊吓开关",
+						"value": "v.jx"
+					},
+					{
+						"type": "checkbox",
+						"title": "爱心眼",
+						"description": "爱心眼开关",
+						"value": "v.axy"
+					}
+				]
+			},
+			{
+				"id": "[眉毛调节]",
+				"name": "[眉毛调节]",
+				"config_forms": [
+					{
+						"type": "range",
+						"title": "睫毛旋转:",
+						"description": "用来切换睫毛旋转",
+						"value": "v.player_eyebrow",
+						"step": 0.1,
+						"min": -5,
+						"max": 5
+					},
+					{
+						"type": "range",
+						"title": "睫毛位置:",
+						"description": "用来切换睫毛位置",
+						"value": "v.player_eyebrow_V",
+						"step": 0.1,
+						"min": -10,
+						"max": 10
+					},
+					{
+						"type": "range",
+						"title": "眉毛位置:",
+						"description": "用来切换眉毛位置",
+						"value": "v.meimao_v",
+						"step": 1,
+						"min": -10,
+						"max": 2
+					},
+					{
+						"type": "range",
+						"title": "眉毛旋转",
+						"description": "用来切换眉毛旋转",
+						"value": "v.meimao_r",
+						"step": 1,
+						"min": -10,
+						"max": 10
+					},
+					{
+						"type": "radio",
+						"title": "重置按键",
+						"description": "重置按键",
+						"value": "v.player_eye_YS=0",
+						"labels": {
+							"重置": "v.player_eye_YS=0;    v.player_eyebrow=0;   v.player_eyebrow_v=0; v.meimao_v=0; v.meimao_r=0"
+						}
+					}
+				]
+			}
+		],
+		"preview_animation": "pose",
+		"free": true,
+		"extra_animation_classify": [
+			{
+				"id": "新配置1",
+				"extra_animation": {
+					"extra5": ""
+				}
+			},
+			{
+				"id": "pose",
+				"extra_animation": {
+					"extra1": "立绘动作",
+					"extra2": "论破",
+					"extra3": "舞蹈1",
+					"extra4": "坏结局",
+					"extra5": "打招呼",
+					"extra6": "挠头",
+					"extra7": "不要",
+					"extra8": "I cant wait!",
+					"extra0": "被蕨"
+				}
+			},
+			{
+				"id": "[差分开关]",
+				"extra_animation": {}
+			}
+		],
+		"render_layers_first": false,
+		"disable_preview_rotation": false,
+		"all_cutout": false,
+		"gui_no_lighting": false
+	},
+	"files": {
+		"player": {
+			"model": {
+				"main": "models/main.json",
+				"arm": "models/arm.json"
+			},
+			"animation": {
+				"main": "animations/main.animation.json",
+				"arm": "animations/arm.animation.json",
+				"tac": "animations/tac.animation.json",
+				"extra": "animations/extra.animation.json",
+				"slashblade": "animations/slashblade.animation.json",
+				"carryon": "animations/carryon.animation.json"
+			},
+			"animation_controllers": ["controller/parallel_controllers.json"],
+			"texture": [
+				{
+					"uv": "textures/texture.png"
+				}
+			]
+		}
+	}
+}

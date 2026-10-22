@@ -1,0 +1,236 @@
+{
+    "meta":  {
+                 "format_version":  "4.10",
+                 "model_format":  "java_item",
+                 "box_uv":  true
+             },
+    "textures":  [
+                     {
+                         "source":  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADsAAAA7CAYAAADFJfKzAAAACXBIWXMAAAsTAAALEwEAmpwYAAAE7mlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgOS4xLWMwMDIgNzkuYTFjZDEyZiwgMjAyNC8xMS8xMS0xOTowODo0NiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0RXZ0PSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VFdmVudCMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDI2LjIgKFdpbmRvd3MpIiB4bXA6Q3JlYXRlRGF0ZT0iMjAyNi0wOS0wMVQxNzo1Njo1MSswODowMCIgeG1wOk1vZGlmeURhdGU9IjIwMjYtMDktMDRUMDA6MTk6MjUrMDg6MDAiIHhtcDpNZXRhZGF0YURhdGU9IjIwMjYtMDktMDRUMDA6MTk6MjUrMDg6MDAiIGRjOmZvcm1hdD0iaW1hZ2UvcG5nIiBwaG90b3Nob3A6Q29sb3JNb2RlPSIzIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjFkZDI3ZTRiLWYyMjAtZTk0Mi1iNGQyLWU0MjNkZWE1OWRlMiIgeG1wTU06RG9jdW1lbnRJRD0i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",
+                         "internal":  false,
+                         "id":  "0",
+                         "particle":  true,
+                         "saved":  false,
+                         "visible":  true,
+                         "folder":  "",
+                         "render_mode":  "default",
+                         "name":  "追踪者大剑.png",
+                         "namespace":  "",
+                         "path":  "追踪者大剑.png",
+                         "uuid":  "31e5350f-8752-4806-a027-280a83f4ce34"
+                     }
+                 ],
+    "elements":  [
+                     {
+                         "uuid":  "7766e2a3-03d2-4d2b-b51d-124b4e694954",
+                         "origin":  [
+                                        8,
+                                        8,
+                                        8
+                                    ],
+                         "type":  "cube",
+                         "color":  3,
+                         "faces":  {
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                59,
+                                                                59
+                                                            ],
+                                                     "texture":  0
+                                                 },
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                59,
+                                                                59
+                                                            ],
+                                                     "texture":  0
+                                                 },
+                                       "up":  {
+                                                  "uv":  [
+                                                             0,
+                                                             0,
+                                                             59,
+                                                             59
+                                                         ],
+                                                  "texture":  0
+                                              },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               59,
+                                                               59
+                                                           ],
+                                                    "texture":  0
+                                                },
+                                       "down":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               59,
+                                                               59
+                                                           ],
+                                                    "texture":  0
+                                                },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               59,
+                                                               59
+                                                           ],
+                                                    "texture":  0
+                                                }
+                                   },
+                         "name":  "占位几何(仅定位,勿改)",
+                         "from":  [
+                                      6,
+                                      2,
+                                      7.5
+                                  ],
+                         "rotation":  {
+                                          "origin":  [
+                                                         8,
+                                                         8,
+                                                         8
+                                                     ],
+                                          "axis":  "x",
+                                          "angle":  0
+                                      },
+                         "box":  {
+                                     "uy":  0,
+                                     "ux":  0,
+                                     "uz":  0
+                                 },
+                         "to":  [
+                                    10,
+                                    16,
+                                    8.5
+                                ]
+                     }
+                 ],
+    "visible_box":  [
+                        0,
+                        0,
+                        0,
+                        16,
+                        16,
+                        16
+                    ],
+    "animations":  [
+
+                   ],
+    "outliner":  [
+                     {
+                         "uuid":  "642d09b5-86ed-4657-9065-2d825776472c",
+                         "name":  "追踪者大剑",
+                         "color":  0,
+                         "children":  [
+
+                                      ],
+                         "export":  true,
+                         "origin":  [
+                                        8,
+                                        8,
+                                        8
+                                    ]
+                     }
+                 ],
+    "variable_placeholder":  [
+
+                             ],
+    "display":  {
+                    "thirdperson_righthand":  {
+                                                  "rotation":  [
+                                                                   0,
+                                                                   -90,
+                                                                   55
+                                                               ],
+                                                  "translation":  [
+                                                                      0,
+                                                                      4,
+                                                                      0.5
+                                                                  ],
+                                                  "scale":  [
+                                                                1.28,
+                                                                1.28,
+                                                                1.28
+                                                            ]
+                                              },
+                    "thirdperson_lefthand":  {
+                                                 "rotation":  [
+                                                                  0,
+                                                                  90,
+                                                                  -55
+                                                              ],
+                                                 "translation":  [
+                                                                     0,
+                                                                     4,
+                                                                     0.5
+                                                                 ],
+                                                 "scale":  [
+                                                               1.28,
+                                                               1.28,
+                                                               1.28
+                                                           ]
+                                             },
+                    "firstperson_righthand":  {
+                                                  "rotation":  [
+                                                                   0,
+                                                                   -90,
+                                                                   25
+                                                               ],
+                                                  "translation":  [
+                                                                      1.13,
+                                                                      3.2,
+                                                                      1.13
+                                                                  ],
+                                                  "scale":  [
+                                                                1.02,
+                                                                1.02,
+                                                                1.02
+                                                            ]
+                                              },
+                    "firstperson_lefthand":  {
+                                                 "rotation":  [
+                                                                  0,
+                                                                  90,
+                                                                  -25
+                                                              ],
+                                                 "translation":  [
+                                                                     1.13,
+                                                                     3.2,
+                                                                     1.13
+                                                                 ],
+                                                 "scale":  [
+                                                               1.02,
+                                                               1.02,
+                                                               1.02
+                                                           ]
+                                             },
+                    "ground":  {
+                                   "scale":  [
+                                                 1.5,
+                                                 1.5,
+                                                 1.5
+                                             ]
+                               },
+                    "gui":  {
+                                "scale":  [
+                                              1.5,
+                                              1.5,
+                                              1.5
+                                          ]
+                            }
+                },
+    "name":  "追踪者大剑",
+    "model_identifier":  "",
+    "resolution":  {
+                       "height":  64,
+                       "width":  64
+                   }
+}

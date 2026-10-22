@@ -1,0 +1,35 @@
+第三方素材来源（波奇 / 大地之鞭）
+最后更新：2026-09-26
+
+本文件汇总波奇职业用到的第三方素材的出处、许可与修改说明。发布或交接时必须随物保留
+（其中 CC BY 3.0 明确要求署名随分发保留）。详细的逐项说明另见同目录的
+「第三方皮肤来源.md」与「第三方音效来源.md」。
+
+一、皮肤
+文件：src/main/resources/assets/mozzarella/textures/entity/pig_bo/kobe_bryant.png
+名称：Kobe Bryant（64×64，Steve/wide 模型）
+页面：https://www.minecraftskins.net/kobebryant
+页面标示作者：lilkodak1800
+下载地址：https://www.minecraftskins.net/kobebryant/download
+站点使用条款：https://www.minecraftskins.net/terms
+下载日期：2026-09-23
+用途：被转化玩家的随机彩蛋外观，抽取概率见配置 pigBoKobeSkinOneIn。
+说明：该贴图为第三方用户作品，仅用于被转化玩家的彩蛋外观。原作者与站点条款应在交接与发布
+时保留；不要把它当作本工程自制素材，也不要与工程源码的授权混同。站点条款对用户上传内容
+包含其他用户使用、复制、分发的授权表述，也包含对站点一般素材使用的限制，若将来要公开或
+商业发布，建议发布方再次核对条款与素材权利。
+
+二、音效
+1) src/main/resources/assets/mozzarella/sounds/earth_whip_crack.ogg
+   作者：Mike Koenig
+   来源：https://commons.wikimedia.org/wiki/File:Whip-sound.ogg
+   许可：CC BY 3.0（https://creativecommons.org/licenses/by/3.0/）
+   修改：未修改，保留原始音频。
+
+2) src/main/resources/assets/mozzarella/sounds/earth_whip_windup.ogg
+   作者：EugeneEverett
+   来源：https://freesound.org/people/EugeneEverett/sounds/596513/
+   许可：CC0
+   修改：截取其中一段皮革绷紧声，转为单声道、滤除低频噪声、调整音量并在首尾淡入淡出。
+
+使用以上素材时，请保留作者、来源、许可与修改说明。

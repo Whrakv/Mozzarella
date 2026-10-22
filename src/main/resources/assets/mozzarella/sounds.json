@@ -1,0 +1,129 @@
+{
+  "natsume_magic": {
+    "subtitle": "subtitles.mozzarella.natsume_magic",
+    "sounds": [
+      {
+        "name": "mozzarella:natsume_magic",
+        "stream": true
+      }
+    ]
+  },
+  "judas_charge_start": {
+    "subtitle": "subtitles.mozzarella.judas_charge_start",
+    "sounds": [
+      "mozzarella:judas_charge_start"
+    ]
+  },
+  "judas_mark": {
+    "subtitle": "subtitles.mozzarella.judas_mark",
+    "sounds": [
+      "mozzarella:judas_mark"
+    ]
+  },
+  "judas_charge_end": {
+    "subtitle": "subtitles.mozzarella.judas_charge_end",
+    "sounds": [
+      "mozzarella:judas_charge_end"
+    ]
+  },
+  "fog_shadow_egg": {
+    "subtitle": "subtitles.mozzarella.fog_shadow_egg",
+    "sounds": [
+      {
+        "name": "mozzarella:fog_shadow_egg",
+        "stream": true
+      }
+    ]
+  },
+  "faker_sneer": {
+    "subtitle": "subtitles.mozzarella.faker_sneer",
+    "sounds": [
+      "mozzarella:faker_sneer1",
+      "mozzarella:faker_sneer2"
+    ]
+  },
+  "faker_deception_use": {
+    "subtitle": "subtitles.mozzarella.faker_deception_use",
+    "sounds": [
+      "mozzarella:faker_deception_use"
+    ]
+  },
+  "faker_deception_vanish": {
+    "subtitle": "subtitles.mozzarella.faker_deception_vanish",
+    "sounds": [
+      "mozzarella:faker_deception_vanish1",
+      "mozzarella:faker_deception_vanish2",
+      "mozzarella:faker_deception_vanish3",
+      "mozzarella:faker_deception_vanish4"
+    ]
+  },
+  "faker_deception_hit": {
+    "subtitle": "subtitles.mozzarella.faker_deception_hit",
+    "sounds": [
+      {
+        "name": "mozzarella:faker_deception_hit",
+        "stream": true
+      }
+    ]
+  },
+  "meituan_new_order": {
+    "subtitle": "subtitles.mozzarella.meituan_new_order",
+    "sounds": [
+      "mozzarella:meituan_new_order"
+    ]
+  },
+  "earth_whip_crack": {
+    "subtitle": "subtitles.mozzarella.earth_whip_crack",
+    "sounds": [
+      "mozzarella:earth_whip_crack"
+    ]
+  },
+  "earth_whip_windup": {
+    "subtitle": "subtitles.mozzarella.earth_whip_windup",
+    "sounds": [
+      "mozzarella:earth_whip_windup"
+    ]
+  },
+  "meituan_motorcycle_move": {
+    "subtitle": "subtitles.mozzarella.meituan_motorcycle_move",
+    "sounds": [
+      "mozzarella:meituan_motorcycle_move"
+    ]
+  },
+  "rien_windup": {
+    "subtitle": "subtitles.mozzarella.rien_windup",
+    "sounds": [
+      {
+        "name": "mozzarella:rien/windup",
+        "stream": false
+      }
+    ]
+  },
+  "rien_charge_loop": {
+    "subtitle": "subtitles.mozzarella.rien_charge_loop",
+    "sounds": [
+      {
+        "name": "mozzarella:rien/charge_loop",
+        "stream": false
+      }
+    ]
+  },
+  "rien_slash": {
+    "subtitle": "subtitles.mozzarella.rien_slash",
+    "sounds": [
+      {
+        "name": "mozzarella:rien/slash",
+        "stream": false
+      }
+    ]
+  },
+  "rien_saikai": {
+    "subtitle": "subtitles.mozzarella.rien_saikai",
+    "sounds": [
+      {
+        "name": "mozzarella:rien/saikai",
+        "stream": true
+      }
+    ]
+  }
+}

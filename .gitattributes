@@ -1,0 +1,14 @@
+# 仓库内统一存 LF，避免不同人的 CRLF/LF 设置造成"整份重写"的假 diff
+* text=auto
+
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+gradlew text eol=lf
+*.sh   text eol=lf
+
+*.jar  binary
+*.png  binary
+*.ogg  binary
+*.wav  binary
+*.mp3  binary
+*.bbmodel binary

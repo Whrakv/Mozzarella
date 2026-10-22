@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "mozzarella:item/rien/materials"
+  },
+  "display": {
+    "gui": {
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

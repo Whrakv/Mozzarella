@@ -1,0 +1,6 @@
+{
+    "parent": "minecraft:item/fishing_rod_cast",
+    "textures": {
+        "layer0": "mozzarella:item/grapple_hook"
+    }
+}

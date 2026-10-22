@@ -1,0 +1,222 @@
+{
+    "meta":  {
+                 "format_version":  "4.10",
+                 "model_format":  "java_item",
+                 "box_uv":  true
+             },
+    "textures":  [
+                     {
+                         "source":  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAE7mlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgOS4xLWMwMDIgNzkuYTFjZDEyZiwgMjAyNC8xMS8xMS0xOTowODo0NiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0RXZ0PSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VFdmVudCMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDI2LjIgKFdpbmRvd3MpIiB4bXA6Q3JlYXRlRGF0ZT0iMjAyNi0wOS0wMVQxNzoxNDoyOCswODowMCIgeG1wOk1vZGlmeURhdGU9IjIwMjYtMDktMDRUMDA6MTU6MjgrMDg6MDAiIHhtcDpNZXRhZGF0YURhdGU9IjIwMjYtMDktMDRUMDA6MTU6MjgrMDg6MDAiIGRjOmZvcm1hdD0iaW1hZ2UvcG5nIiBwaG90b3Nob3A6Q29sb3JNb2RlPSIzIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjE4OGIwY2ZjLTBmNDctNDY0Mi1hZTRmLTg3ZjBmNjIxNDFiOSIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDoxODhiMGNmYy0wZjQ3LTQ2NDItYWU0Zi04N2YwZjYyMTQxYjkiIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDoxODhiMGNmYy0wZjQ3LTQ2NDItYWU0Zi04N2YwZjYyMTQxYjkiPiA8eG1wTU06SGlzdG9yeT4gPHJkZjpTZXE+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJjcmVhdGVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOjE4OGIwY2ZjLTBmNDctNDY0Mi1hZTRmLTg3ZjBmNjIxNDFiOSIgc3RFdnQ6d2hlbj0iMjAyNi0wOS0wMVQxNzoxNDoyOCswODowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDI2LjIgKFdpbmRvd3MpIi8+IDwvcmRmOlNlcT4gPC94bXBNTTpIaXN0b3J5PiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/Pv0jAPkAAAIISURBVFiFvZe/buowGMWPqzugqEN1l8piytJ2SJkYGIolT36A+wIZO/AKfZRKvEYWkEBCDCxAVNHJE7LuUKlDhTr160AdmUtv/tXBoyE+P3/n+IvDiAi+hhAiW2wymbAyz5x5U/8SVUohjuMDmJMBAADnHMYYxHEMAIUgv3yKCyFIKQUAGA6HMMYUVsFbBaw457zSc6xuCBlj1O/3AQB21664MQZJkhSGsZYFjDEajUYAAK11Nt/tdgEAi8Wi9Fq1LFgul5BSMiklC8MQwN7zwWCQ/YdzDqVUMyHsdDpZWaWU7OH+DwHA2WVUaffAD0MohKC769+ZuFIKxphKa9Q+hkIIugpegJDjMXkCPe/DtlqtCNjnoMyJqFUBIQR9/E2x0QbztQYRZZZYe2w2vANE7YCughfchByvb+9It7ujY2YhjDGYTqf+AKJ2QL3b/c7ma/2tOACMx2OazWZIkuSgOj8CiNoBXZy3KomXeSOW6oSu+P/KXncUVsCWPc/zxgBcz5sauQCueJ7vjQBE7SALx0ZX625eAE4hXghgxW/CapcMbwBNixcCWPGNNrg4bx3k4iQA38H4Hrmd0HZAtxIn74R22ED2bkOvVuQCpNsde317P5r3CVHpdezmwBdEIUC63bH5Wh/N+zoZpT9M3ED+26AsYJ1wlr6Uptsdc3fr2mHvCu7vZWE+AXhj+Okih3fqAAAAAElFTkSuQmCC",
+                         "internal":  false,
+                         "id":  "0",
+                         "particle":  true,
+                         "saved":  false,
+                         "visible":  true,
+                         "folder":  "",
+                         "render_mode":  "default",
+                         "name":  "追踪者钩索.png",
+                         "namespace":  "",
+                         "path":  "追踪者钩索.png",
+                         "uuid":  "00c10a7b-77ae-4e13-ba31-3b46e7a221e9"
+                     }
+                 ],
+    "elements":  [
+                     {
+                         "uuid":  "c8859985-79cf-4e03-a224-c26b693568a8",
+                         "origin":  [
+                                        8,
+                                        8,
+                                        8
+                                    ],
+                         "type":  "cube",
+                         "color":  3,
+                         "faces":  {
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                32,
+                                                                32
+                                                            ],
+                                                     "texture":  0
+                                                 },
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                32,
+                                                                32
+                                                            ],
+                                                     "texture":  0
+                                                 },
+                                       "up":  {
+                                                  "uv":  [
+                                                             0,
+                                                             0,
+                                                             32,
+                                                             32
+                                                         ],
+                                                  "texture":  0
+                                              },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               32,
+                                                               32
+                                                           ],
+                                                    "texture":  0
+                                                },
+                                       "down":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               32,
+                                                               32
+                                                           ],
+                                                    "texture":  0
+                                                },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               32,
+                                                               32
+                                                           ],
+                                                    "texture":  0
+                                                }
+                                   },
+                         "name":  "占位几何(仅定位,勿改)",
+                         "from":  [
+                                      6,
+                                      2,
+                                      7.5
+                                  ],
+                         "rotation":  {
+                                          "origin":  [
+                                                         8,
+                                                         8,
+                                                         8
+                                                     ],
+                                          "axis":  "x",
+                                          "angle":  0
+                                      },
+                         "box":  {
+                                     "uy":  0,
+                                     "ux":  0,
+                                     "uz":  0
+                                 },
+                         "to":  [
+                                    10,
+                                    16,
+                                    8.5
+                                ]
+                     }
+                 ],
+    "visible_box":  [
+                        0,
+                        0,
+                        0,
+                        16,
+                        16,
+                        16
+                    ],
+    "animations":  [
+
+                   ],
+    "outliner":  [
+                     {
+                         "uuid":  "2264a850-ffe3-4c11-9ac2-a70e5c5f1340",
+                         "name":  "追踪者钩索",
+                         "color":  0,
+                         "children":  [
+
+                                      ],
+                         "export":  true,
+                         "origin":  [
+                                        8,
+                                        8,
+                                        8
+                                    ]
+                     }
+                 ],
+    "variable_placeholder":  [
+
+                             ],
+    "display":  {
+                    "thirdperson_righthand":  {
+                                                  "translation":  [
+                                                                      0,
+                                                                      4,
+                                                                      2.5
+                                                                  ],
+                                                  "rotation":  [
+                                                                   0,
+                                                                   90,
+                                                                   55
+                                                               ],
+                                                  "scale":  [
+                                                                0.85,
+                                                                0.85,
+                                                                0.85
+                                                            ]
+                                              },
+                    "thirdperson_lefthand":  {
+                                                 "translation":  [
+                                                                     0,
+                                                                     4,
+                                                                     2.5
+                                                                 ],
+                                                 "rotation":  [
+                                                                  0,
+                                                                  -90,
+                                                                  -55
+                                                              ],
+                                                 "scale":  [
+                                                               0.85,
+                                                               0.85,
+                                                               0.85
+                                                           ]
+                                             },
+                    "firstperson_lefthand":  {
+                                                 "translation":  [
+                                                                     0,
+                                                                     1.6,
+                                                                     0.8
+                                                                 ],
+                                                 "rotation":  [
+                                                                  0,
+                                                                  -90,
+                                                                  -25
+                                                              ],
+                                                 "scale":  [
+                                                               0.68,
+                                                               0.68,
+                                                               0.68
+                                                           ]
+                                             },
+                    "firstperson_righthand":  {
+                                                  "translation":  [
+                                                                      0,
+                                                                      1.6,
+                                                                      0.8
+                                                                  ],
+                                                  "rotation":  [
+                                                                   0,
+                                                                   90,
+                                                                   25
+                                                               ],
+                                                  "scale":  [
+                                                                0.68,
+                                                                0.68,
+                                                                0.68
+                                                            ]
+                                              }
+                },
+    "name":  "追踪者钩索",
+    "model_identifier":  "",
+    "resolution":  {
+                       "height":  64,
+                       "width":  64
+                   }
+}

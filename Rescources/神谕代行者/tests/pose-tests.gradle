@@ -1,0 +1,36 @@
+// Run with Gradle -I Rescources/神谕代行者/tests/pose-tests.gradle rienPoseTest.
+// Kept outside normal builds: these tests use real client model parts without launching a game.
+allprojects {
+    afterEvaluate {
+        def poseClasses = layout.buildDirectory.dir('rien-pose-tests')
+        tasks.register('compileRienPoseTest', JavaCompile) {
+            dependsOn tasks.named('clientClasses')
+            source = files('Rescources/神谕代行者/tests/RienScythePoseTest.java','Rescources/神谕代行者/tests/RienEffectsTest.java',
+                    'Rescources/神谕代行者/tests/RienDashCollisionTest.java','Rescources/神谕代行者/tests/RienScytheReachTest.java')
+            classpath = sourceSets.client.compileClasspath + sourceSets.client.output + sourceSets.main.output
+            destinationDirectory = poseClasses
+            options.encoding = 'UTF-8'
+            options.release = 21
+        }
+        tasks.register('rienPoseTest', JavaExec) {
+            dependsOn tasks.named('compileRienPoseTest')
+            classpath = files(poseClasses) + sourceSets.client.compileClasspath + sourceSets.client.output + sourceSets.main.output
+            mainClass = 'com.mozzarella.client.RienScythePoseTest'
+        }
+        tasks.register('rienEffectsTest', JavaExec) {
+            dependsOn tasks.named('compileRienPoseTest')
+            classpath = files(poseClasses) + sourceSets.client.compileClasspath + sourceSets.client.output + sourceSets.main.output
+            mainClass = 'com.mozzarella.client.RienEffectsTest'
+        }
+        tasks.register('rienDashTest', JavaExec) {
+            dependsOn tasks.named('compileRienPoseTest')
+            classpath = files(poseClasses) + sourceSets.client.compileClasspath + sourceSets.client.output + sourceSets.main.output
+            mainClass = 'com.mozzarella.role.rien.RienDashCollisionTest'
+        }
+        tasks.register('rienReachTest', JavaExec) {
+            dependsOn tasks.named('compileRienPoseTest')
+            classpath = files(poseClasses) + sourceSets.client.compileClasspath + sourceSets.client.output + sourceSets.main.output
+            mainClass = 'com.mozzarella.role.rien.RienScytheReachTest'
+        }
+    }
+}
