@@ -72,6 +72,14 @@
       "mozzarella:meituan_new_order"
     ]
   },
+  "train_wine_bgm_1": { "subtitle": "subtitles.mozzarella.train_wine_bgm", "sounds": [ "mozzarella:train_wine_bgm_1" ] },
+  "train_wine_bgm_2": { "subtitle": "subtitles.mozzarella.train_wine_bgm", "sounds": [ "mozzarella:train_wine_bgm_2" ] },
+  "train_wine_bgm_3": { "subtitle": "subtitles.mozzarella.train_wine_bgm", "sounds": [ "mozzarella:train_wine_bgm_3" ] },
+  "train_wine_bgm_4": { "subtitle": "subtitles.mozzarella.train_wine_bgm", "sounds": [ "mozzarella:train_wine_bgm_4" ] },
+  "train_wine_bgm_5": { "subtitle": "subtitles.mozzarella.train_wine_bgm", "sounds": [ "mozzarella:train_wine_bgm_5" ] },
+  "train_wine_bgm_6": { "subtitle": "subtitles.mozzarella.train_wine_bgm", "sounds": [ "mozzarella:train_wine_bgm_6" ] },
+  "train_wine_bgm_7": { "subtitle": "subtitles.mozzarella.train_wine_bgm", "sounds": [ "mozzarella:train_wine_bgm_7" ] },
+  "train_wine_bgm_8": { "subtitle": "subtitles.mozzarella.train_wine_bgm", "sounds": [ "mozzarella:train_wine_bgm_8" ] },
   "earth_whip_crack": {
     "subtitle": "subtitles.mozzarella.earth_whip_crack",
     "sounds": [

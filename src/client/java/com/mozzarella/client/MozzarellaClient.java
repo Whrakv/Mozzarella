@@ -156,6 +156,8 @@ public class MozzarellaClient implements ClientModInitializer {
         PigBoRestrictedHud.register();
         // 【辘轳首·伸长】：状态接收、相机接管、长条头渲染
         PigBoNeckClient.register();
+        // 【列车的酒】修饰符：bgm（只在附近听得见）与果冻弹跳
+        TrainWineClient.register();
         net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT
                 .register((handler, client) -> {
                     PigBoClientState.clear();

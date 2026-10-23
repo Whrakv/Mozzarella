@@ -119,3 +119,46 @@
 开启后伸长期间仍可使用道具，道具从视角所在的头部最前端发出。
 关闭时伸长期间无法使用道具。默认：关。
 
+### announcement.star.modifier.train_wine
+
+列车的酒
+
+### info.screen.modifier.train_wine
+
+连续喝两杯酒试试呢
+
+### subtitles.mozzarella.train_wine_bgm
+
+列车的酒：音乐
+
+### text.autoconfig.mozzarella.category.train_wine
+
+列车的酒
+
+### text.autoconfig.mozzarella.option.trainWineRadius
+
+音乐范围（格）
+
+### text.autoconfig.mozzarella.option.trainWineRadius.@Tooltip
+
+这个距离内的玩家能听到音乐，再往外 1.5 格内逐渐变小，更远就听不到。
+范围：1~32。默认：3。
+
+### text.autoconfig.mozzarella.option.trainWineDurationSeconds
+
+持续时间（秒）
+
+### text.autoconfig.mozzarella.option.trainWineDurationSeconds.@Tooltip
+
+音乐与果冻弹跳持续多久。音乐每段约 5 秒，设得更长时按节拍循环。
+范围：1~60。默认：5。
+
+### text.autoconfig.mozzarella.option.trainWineWindowSeconds
+
+连喝判定（秒）
+
+### text.autoconfig.mozzarella.option.trainWineWindowSeconds.@Tooltip
+
+两杯酒水之间最多相隔多久，才算连续喝下两杯。
+范围：1~60。默认：5。
+

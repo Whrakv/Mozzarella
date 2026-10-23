@@ -50,6 +50,7 @@
     "PigBoKnifeMixin",
     "PigBoKnifeReachMixin",
     "PigBoNeckEyeMixin",
+    "TrainWineDrinkMixin",
     "PigBoNeckGunReachMixin",
     "PigBoNeckKnifeReachMixin",
     "PigBoKillGateMixin",

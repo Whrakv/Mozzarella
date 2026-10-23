@@ -94,6 +94,7 @@ public final class MozzarellaConfigScreen {
         // 第 192 项（用户 10/1）：绝境信徒是**修饰符**，之前漏登记 → 在界面上被归到"其它"。
         CATEGORY_GROUP.put("worm", Group.MODIFIER);
         CATEGORY_GROUP.put("desperate_faith", Group.MODIFIER);
+        CATEGORY_GROUP.put("train_wine", Group.MODIFIER); // 列车的酒（2.1.0-beta.7）
         // 第 216 项（用户 10/1）：富士犯也是漏登记 → 同样落到"其它"；它是独立中立，放到该分页。
         CATEGORY_GROUP.put("oil_can_apples", Group.INDEPENDENT_NEUTRAL);
         CATEGORY_GROUP.put("elevator", Group.OTHER); // Bug 修复 165：电梯冷却配置

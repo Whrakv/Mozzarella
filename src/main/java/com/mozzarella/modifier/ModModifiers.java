@@ -72,6 +72,24 @@ public final class ModModifiers {
                     false))
             .setDefaultMax(1);
 
+    public static final ResourceLocation TRAIN_WINE_ID =
+            ResourceLocation.fromNamespaceAndPath(MozzarellaMod.MOD_ID, "train_wine");
+
+    /**
+     * 【列车的酒】：短时间内连喝两杯酒水（任何能完成口渴任务的饮品）就上头——
+     * 对周围几格放一段 bgm，自己变成果冻上下弹（见 {@link TrainWineManager} 与客户端 {@code TrainWineClient}）。
+     * 每局最多 1 人随机获得。
+     */
+    public static final SREModifier TRAIN_WINE = HMLModifiers.registerModifier(
+            new SREModifier(
+                    TRAIN_WINE_ID,
+                    new Color(200, 60, 90).getRGB(),
+                    new HashSet<SRERole>(),
+                    new HashSet<SRERole>(),
+                    false,
+                    false))
+            .setDefaultMax(1);
+
     private ModModifiers() {
     }
 

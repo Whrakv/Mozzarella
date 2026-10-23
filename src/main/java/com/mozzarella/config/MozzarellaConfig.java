@@ -2430,6 +2430,29 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     public boolean wormSpectatorXray = false;
 
+    // ==================== 【列车的酒】修饰符 ====================
+
+    /** 【列车的酒】bgm 能被听见的范围（格）：这个距离内满音量，往外 1.5 格内淡出，再远就听不见。默认 3。 */
+    @ConfigEntry.Category("train_wine")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 32)
+    public int trainWineRadius = 3;
+
+    /** 【列车的酒】上头持续多久（秒）：bgm 与果冻弹跳一起持续这么久。bgm 每段 11 拍（约 5 秒），更长时按拍循环。默认 5。 */
+    @ConfigEntry.Category("train_wine")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 60)
+    public int trainWineDurationSeconds = 5;
+
+    /** 【列车的酒】两杯之间最多隔多久（秒）算"连喝"。默认 5（投稿原文"五秒内喝下两杯"）。 */
+    @ConfigEntry.Category("train_wine")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 60)
+    public int trainWineWindowSeconds = 5;
+
     /** 遁影结束时是否自动打开半径内的列车门（1.13.0.5）。默认开。 */
     @ConfigEntry.Category("judas")
     @ConfigSync

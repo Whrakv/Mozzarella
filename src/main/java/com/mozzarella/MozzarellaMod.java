@@ -272,6 +272,11 @@ public class MozzarellaMod implements ModInitializer {
 
         // 【蛆】修饰符：死亡即化蛆，死者操控这只顶着自己脑袋的虫子。见 docs/modifiers/蛆.md
         com.mozzarella.modifier.WormControlManager.register();
+        // 【列车的酒】修饰符：连喝两杯酒水 → 对周围放 bgm、自己变果冻上下弹。见 docs/modifiers/列车的酒.md
+        PayloadTypeRegistry.playS2C().register(
+                com.mozzarella.network.TrainWinePayload.TYPE,
+                com.mozzarella.network.TrainWinePayload.CODEC);
+        com.mozzarella.modifier.TrainWineManager.register();
 
         // 稀音（平民摄影师，围绕摄影车）：角色 + 回收技能 + 特质/被动 tick。见 docs/roles/稀音.md
         registerScene();

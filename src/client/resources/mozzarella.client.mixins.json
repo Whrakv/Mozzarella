@@ -5,6 +5,7 @@
   "client": [
     "TopPigInvisibleHeadMixin",
     "PigBoNeckHeadMixin",
+    "TrainWineJellyMixin",
     "RienSkillHudMixin",
     "RienSkinMixin",
     "RienHatMixin",
