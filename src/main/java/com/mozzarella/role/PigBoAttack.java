@@ -72,8 +72,9 @@ public final class PigBoAttack {
         if (!attacker.getMainHandItem().is(ModItems.EARTH_WHIP)
                 || !PigBoRole.isPigBo(attacker) || !GameUtils.isPlayerAliveAndSurvival(attacker)
                 || !GameUtils.isPlayerAliveAndSurvival(target) || attacker.hasEffect(ModEffects.SAFE_TIME)
-                || attacker.distanceTo(target) > Math.max(1, MozzarellaConfig.get().pigBoWhipLeftRange)
-                || !attacker.hasLineOfSight(target)) return;
+                // 【辘轳首·伸长】且道具从视角处发出时，距离与视线都从镜头那里算
+                || PigBoNeck.reach(attacker, target) > Math.max(1, MozzarellaConfig.get().pigBoWhipLeftRange)
+                || !PigBoNeck.canSee(attacker, target)) return;
         Level level = attacker.level();
         if (PigBoConversion.isConverted(target)) {
             playWhipSound(level, target);
@@ -86,7 +87,7 @@ public final class PigBoAttack {
         if (game == null || !game.isRunning() || game.getRole(attacker) == null
                 || !GameUtils.isPlayerAliveAndSurvival(attacker)
                 || !GameUtils.isPlayerAliveAndSurvival(target)
-                || attacker.distanceTo(target) > Math.max(1, MozzarellaConfig.get().pigBoWhipRightRange)
+                || PigBoNeck.reach(attacker, target) > Math.max(1, MozzarellaConfig.get().pigBoWhipRightRange)
                 || attacker.hasEffect(ModEffects.SAFE_TIME)
                 || attacker.hasEffect(ModEffects.USED_BANED)
                 || org.agmas.noellesroles.content.effects.StatusAilmentHandler.isIntellectLocked(attacker)

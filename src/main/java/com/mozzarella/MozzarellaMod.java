@@ -289,7 +289,12 @@ public class MozzarellaMod implements ModInitializer {
         registerFaker();
 
         // 超级无敌牛福波奇大帝：转化状态、全服皮肤同步、击杀限制与大地之鞭。见 docs/roles/波奇.md
-        TMMRoles.registerRole(new com.mozzarella.role.PigBoRole());
+        SRERole pigBo = TMMRoles.registerRole(new com.mozzarella.role.PigBoRole());
+        // 【辘轳首·伸长】：按住技能键头往前伸、视角跟着最前端，松开收回
+        PayloadTypeRegistry.playS2C().register(
+                com.mozzarella.network.PigBoNeckPayload.TYPE,
+                com.mozzarella.network.PigBoNeckPayload.CODEC);
+        com.mozzarella.role.PigBoNeck.register(pigBo);
         // 开局初始金币（100）：不写在角色的 initialCoinCount 上，改挂分配事件，避免中途换职被重置
         com.mozzarella.role.PigBoRole.register();
         PayloadTypeRegistry.playS2C().register(

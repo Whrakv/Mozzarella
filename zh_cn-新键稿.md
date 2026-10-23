@@ -79,3 +79,43 @@
 
 富士犯喂食并灌入了所有玩家！
 
+### skill.mozzarella.pig_bo.neck
+
+辘轳首·伸长
+
+### text.autoconfig.mozzarella.option.pigBoNeckMaxLength
+
+辘轳首·伸长：最长距离（格）
+
+### text.autoconfig.mozzarella.option.pigBoNeckMaxLength.@Tooltip
+
+按住技能键时头最多能伸多远，头可以穿墙。
+范围：1~64。默认：30。
+
+### text.autoconfig.mozzarella.option.pigBoNeckSpeed
+
+辘轳首·伸长：速度（格/秒）
+
+### text.autoconfig.mozzarella.option.pigBoNeckSpeed.@Tooltip
+
+头伸出与收回的速度，两个方向相同。
+范围：1~100。默认：15。
+
+### text.autoconfig.mozzarella.option.pigBoNeckCooldownSeconds
+
+辘轳首·伸长：冷却（秒）
+
+### text.autoconfig.mozzarella.option.pigBoNeckCooldownSeconds.@Tooltip
+
+头完全收回后开始计算的冷却。
+范围：0~300。默认：20。
+
+### text.autoconfig.mozzarella.option.pigBoNeckAllowItems
+
+辘轳首·伸长：伸长时可使用道具
+
+### text.autoconfig.mozzarella.option.pigBoNeckAllowItems.@Tooltip
+
+开启后伸长期间仍可使用道具，道具从视角所在的头部最前端发出。
+关闭时伸长期间无法使用道具。默认：关。
+

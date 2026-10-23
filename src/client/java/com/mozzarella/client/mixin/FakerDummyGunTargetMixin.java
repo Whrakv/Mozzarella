@@ -54,6 +54,8 @@ public class FakerDummyGunTargetMixin {
         // 非狙击枪、非穿墙弹、非凑so 时 adjust 原样返回，等于不存在。
         HitResult pierced = BadSoyokokodaTargeting.adjust(user, cir.getReturnValue());
         // 第 169 项：最后再过一道"摄影车"——宿主每把枪的筛选器同样不认小车（跟假人一个病根）
-        cir.setReturnValue(RcCarTargeting.adjust(user, FakerDummyTargeting.adjust(user, pierced, true)));
+        // 波奇【辘轳首·伸长】：射线先擦到伸出去的头 → 判成打中他本人。排在假人之后（假人挡在前面时射程已被截短）
+        cir.setReturnValue(RcCarTargeting.adjust(user, com.mozzarella.client.PigBoNeckClient.adjustTarget(user,
+                FakerDummyTargeting.adjust(user, pierced, true))));
     }
 }

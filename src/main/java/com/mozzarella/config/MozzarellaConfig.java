@@ -253,6 +253,39 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
     public int pigBoConvertedKillCooldownReturnPct = 0;
 
+    /**
+     * 【辘轳首·伸长】头最多能伸出去多远（格）。实际长度还会被视线方向上的第一堵墙截短。
+     * 默认 30 格——宿主相机接管与实体渲染距离都远大于此，不用担心伸出视野。
+     */
+    @ConfigEntry.Category("pig_bo")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 64)
+    public int pigBoNeckMaxLength = 30;
+
+    /** 【辘轳首·伸长】伸出与收回的速度（格/秒），两个方向同速。默认 15 格/秒，即伸满 30 格约 2 秒。 */
+    @ConfigEntry.Category("pig_bo")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
+    public int pigBoNeckSpeed = 15;
+
+    /** 【辘轳首·伸长】冷却（秒），从头完全收回时开始算。修改后即时生效。 */
+    @ConfigEntry.Category("pig_bo")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 300)
+    public int pigBoNeckCooldownSeconds = 20;
+
+    /**
+     * 【辘轳首·伸长】伸着头时能不能用道具。默认不能（挂宿主的 {@code USED_BANED}）。
+     * 允许时道具仍从身体那里发出（开枪、捅刀的视线起点是身体的眼睛，不是头），修改后即时生效。
+     */
+    @ConfigEntry.Category("pig_bo")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean pigBoNeckAllowItems = false;
+
     // ==================== 古怪神探【麻烦制造者】 ====================
 
     /** 【麻烦制造者】冷却（秒）。修改后即时生效（进度条比例需重进世界才完全对齐）。 */

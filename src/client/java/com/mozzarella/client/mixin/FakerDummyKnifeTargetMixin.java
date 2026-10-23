@@ -31,7 +31,8 @@ public class FakerDummyKnifeTargetMixin {
     @Inject(method = "getKnifeTarget", at = @At("RETURN"), cancellable = true, remap = false, require = 1)
     private static void mozzarella$adjustTarget(Player user, CallbackInfoReturnable<HitResult> cir) {
         // 第 169 项：最后再过一道"摄影车"——刀也要砍得中小车
-        cir.setReturnValue(RcCarTargeting.adjust(user,
-                FakerDummyTargeting.adjust(user, cir.getReturnValue(), true)));
+        // 波奇【辘轳首·伸长】：刀尖先碰到伸出去的头 → 判成捅中他本人
+        cir.setReturnValue(RcCarTargeting.adjust(user, com.mozzarella.client.PigBoNeckClient.adjustTarget(user,
+                FakerDummyTargeting.adjust(user, cir.getReturnValue(), true))));
     }
 }

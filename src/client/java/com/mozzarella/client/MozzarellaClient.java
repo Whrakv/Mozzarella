@@ -154,6 +154,8 @@ public class MozzarellaClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(com.mozzarella.network.PigBoBlockedKillPayload.TYPE,
                 (payload, context) -> context.client().execute(PigBoRestrictedHud::show));
         PigBoRestrictedHud.register();
+        // 【辘轳首·伸长】：状态接收、相机接管、长条头渲染
+        PigBoNeckClient.register();
         net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT
                 .register((handler, client) -> {
                     PigBoClientState.clear();
