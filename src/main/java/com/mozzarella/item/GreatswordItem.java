@@ -79,6 +79,19 @@ public class GreatswordItem extends Item implements ChargeableItem {
         return maxChargeTicks() / 2;
     }
 
+    /**
+     * 这把剑在这个人手里蓄满要多少刻。大剑就是配置值；黑月大剑附着了黑夜气息时会更快
+     * （{@link DarkMoonGreatswordItem#chargeTicksFor}）。蓄力条、蓄力姿势、闪光、结算都读这里。
+     */
+    public int chargeTicksFor(LivingEntity holder) {
+        return maxChargeTicks();
+    }
+
+    /** 这把剑在这个人手里蓄到多少刻才能杀人：蓄满的一半。 */
+    public int killThresholdFor(LivingEntity holder) {
+        return chargeTicksFor(holder) / 2;
+    }
+
     /** 蓄满时的最大攻击距离（格），可配。 */
     private static double maxRange() {
         return Math.max(MIN_RANGE, MozzarellaConfig.get().sansiGreatswordMaxRange);
@@ -93,7 +106,7 @@ public class GreatswordItem extends Item implements ChargeableItem {
 
     @Override
     public int getMaxChargeTime(ItemStack stack, Player player) {
-        return maxChargeTicks(); // 不含 FREEZE：蓄满即满条，定住期间保持满格
+        return chargeTicksFor(player); // 不含 FREEZE：蓄满即满条，定住期间保持满格
     }
 
     @Override
@@ -126,7 +139,7 @@ public class GreatswordItem extends Item implements ChargeableItem {
 
     @Override
     public int getUseDuration(ItemStack stack, LivingEntity entity) {
-        return maxChargeTicks() + FREEZE_TICKS;
+        return chargeTicksFor(entity) + FREEZE_TICKS;
     }
 
     @Override
@@ -139,10 +152,28 @@ public class GreatswordItem extends Item implements ChargeableItem {
         if (level.isClientSide() || !(livingEntity instanceof Player player)) {
             return;
         }
-        int maxCharge = maxChargeTicks();
+        int maxCharge = chargeTicksFor(livingEntity);
         int chargedTicks = Mth.clamp(getUseDuration(stack, livingEntity) - timeLeft, 0, maxCharge);
         double chargeFraction = (double) chargedTicks / maxCharge;
         double range = MIN_RANGE + (maxRange() - MIN_RANGE) * chargeFraction;
+        boolean lethal = chargedTicks >= maxCharge / 2;
+        try {
+            strike(player, chargedTicks, maxCharge, range);
+        } finally {
+            afterStrike(player, lethal, chargedTicks >= maxCharge);
+        }
+    }
+
+    /**
+     * 挥剑结算之后调用（不论有没有砍中人）。黑月大剑在这里消耗黑夜气息、放剑气。
+     *
+     * @param lethal    这一下蓄力够不够杀人（够了才算"一次攻击"）
+     * @param fullCharge 是否蓄满
+     */
+    protected void afterStrike(Player player, boolean lethal, boolean fullCharge) {
+    }
+
+    private void strike(Player player, int chargedTicks, int maxCharge, double range) {
 
         // 这条射线原来只认 Player，于是伪造家的【假玩家】它一刀也劈不着——
         // 假人本就是拿来骗刀的，唯独躲得过大剑就成了辨认它的最好办法。
@@ -158,7 +189,7 @@ public class GreatswordItem extends Item implements ChargeableItem {
         }
         Entity struck = entityHit.getEntity();
 
-        if (chargedTicks >= killThresholdTicks()) {
+        if (chargedTicks >= maxCharge / 2) {
             // 兜底：蓄力途中进入安全时间（如鹅鸭会议开始）也不能杀
             if (player.hasEffect(ModEffects.SAFE_TIME)) {
                 return;
@@ -180,6 +211,16 @@ public class GreatswordItem extends Item implements ChargeableItem {
             target.playSound(TMMSounds.ITEM_KNIFE_STAB, 1.0f, 1.0f);
             player.getCooldowns().addCooldown(this, killCooldownTicks());
         }
+    }
+
+    /** 击杀后的冷却刻数（黑月大剑的剑气击杀也用这个）。 */
+    public static int killCooldown() {
+        return killCooldownTicks();
+    }
+
+    /** 大剑与黑月大剑共用的死因（path 必须是 general_attack，见上）。 */
+    public static ResourceLocation deathReason() {
+        return DEATH_REASON;
     }
 
     /**

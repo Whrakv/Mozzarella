@@ -36,7 +36,7 @@ public class GreatswordSteadyPoseMixin {
         if (!(entity instanceof Player player) || !player.isUsingItem()) {
             return;
         }
-        if (!player.getUseItem().is(ModItems.GREATSWORD)) {
+        if (!(player.getUseItem().getItem() instanceof com.mozzarella.item.GreatswordItem)) {
             return;
         }
         HumanoidModel<?> model = (HumanoidModel<?>) (Object) this;

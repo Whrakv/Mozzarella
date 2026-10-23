@@ -32,16 +32,23 @@ public final class GreatswordChargeClient {
                 return;
             }
             ItemStack held = mc.player.getMainHandItem();
-            if (!held.is(ModItems.GREATSWORD)) {
+            if (!(held.getItem() instanceof GreatswordItem)) {
                 return;
             }
-            boolean fullyCharged = isFullyCharged(mc);
+            // 黑月大剑附着了黑夜气息时也换成发光那张（照截图：剑身泛淡蓝光）
+            boolean fullyCharged = isFullyCharged(mc) || (held.is(ModItems.DARK_MOON_GREATSWORD) && isInfused(mc));
             if (fullyCharged && !held.has(DataComponents.CUSTOM_MODEL_DATA)) {
                 held.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(1));
             } else if (!fullyCharged && held.has(DataComponents.CUSTOM_MODEL_DATA)) {
                 held.remove(DataComponents.CUSTOM_MODEL_DATA);
             }
         });
+    }
+
+    private static boolean isInfused(Minecraft mc) {
+        com.mozzarella.role.component.SansiPlayerComponent comp =
+                com.mozzarella.role.component.SansiPlayerComponent.KEY.getNullable(mc.player);
+        return comp != null && comp.nightInfused;
     }
 
     /** 蓄满判定（Bug 修复 78/79：用宿主蓄力进度，蓄满（攻击距离达到最大）即着火）。 */

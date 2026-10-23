@@ -182,3 +182,89 @@
 
 随机到地图：%s
 
+### announcement.star.role.sansi.nameless
+
+不得其名
+
+### skill.mozzarella.sansi.dark_moon_infuse
+
+附着黑夜气息
+
+### message.mozzarella.sansi.dark_moon_need_sword
+
+需要手持§b「黑月大剑」§r
+
+### message.mozzarella.sansi.dark_moon_already
+
+黑月大剑已附着黑夜气息
+
+### message.mozzarella.sansi.dark_moon_charging
+
+蓄力中无法附着黑夜气息
+
+### item.mozzarella.dark_moon_greatsword
+
+黑月大剑
+
+### item.mozzarella.dark_moon_greatsword.desc
+
+购买后替换“大剑”，手持黑月大剑时，小骑士三四可以按下技能键为其“附着黑夜气息”，使其下一次攻击的蓄力速度加快（%1$s%%），并且下一次满蓄攻击会将黑夜气息化作剑气发射出去，剑气会击杀其接触到的第一名玩家。
+其余属性与“大剑”相同。
+“附着黑夜气息”冷却%2$ss，剑气击杀玩家也会使“黑月大剑”进入击杀冷却。
+
+### text.autoconfig.mozzarella.option.sansiDarkMoonPrice
+
+黑月大剑：价格
+
+### text.autoconfig.mozzarella.option.sansiDarkMoonPrice.@Tooltip
+
+小骑士三四商店里黑月大剑的价格。
+范围：0~2000。默认：450。
+
+### text.autoconfig.mozzarella.option.sansiDarkMoonInfuseCooldownSeconds
+
+附着黑夜气息：冷却（秒）
+
+### text.autoconfig.mozzarella.option.sansiDarkMoonInfuseCooldownSeconds.@Tooltip
+
+附着成功后开始计算。
+范围：0~300。默认：60。
+
+### text.autoconfig.mozzarella.option.sansiDarkMoonChargeSpeedPct
+
+附着黑夜气息：蓄力加快（%）
+
+### text.autoconfig.mozzarella.option.sansiDarkMoonChargeSpeedPct.@Tooltip
+
+附着后下一次攻击的蓄力速度加快多少。
+例如 40：蓄满所需时间变为原来的 1/1.4。
+范围：0~300。默认：40。
+
+### text.autoconfig.mozzarella.option.sansiDarkMoonWaveRange
+
+剑气：射程（格）
+
+### text.autoconfig.mozzarella.option.sansiDarkMoonWaveRange.@Tooltip
+
+剑气最远飞多远，撞墙即散。
+范围：2~64。默认：24。
+
+### text.autoconfig.mozzarella.option.sansiDarkMoonWaveSpeed
+
+剑气：速度（格/秒）
+
+### text.autoconfig.mozzarella.option.sansiDarkMoonWaveSpeed.@Tooltip
+
+剑气飞行速度。
+范围：5~120。默认：30。
+
+### text.autoconfig.mozzarella.option.sansiDarkMoonNameless
+
+黑月大剑：不得其名
+
+### text.autoconfig.mozzarella.option.sansiDarkMoonNameless.@Tooltip
+
+开启后，本局小骑士三四买下黑月大剑时，其职业名显示为「不得其名」。
+只改显示：查阅、猜测职业的界面里仍显示原名，照常可以搜到、选中并完成击杀。
+默认：开。
+

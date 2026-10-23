@@ -911,6 +911,10 @@ soyo招招招。
  · 将自身水平拉向落钩点，射程 10 格。
 §b「大剑」§r§2（击杀冷却：${sansiGreatswordCooldownSeconds} 秒）§r
  · 长按 [${key:use}] 蓄力，攻击距离随蓄力时间成正比增加，至多 ${sansiGreatswordMaxRange} 格。
+§b「黑月大剑」§r§2（商店购买）§r
+ · 购买后替换“大剑”，手持黑月大剑时，小骑士三四可以按下 [${key:ability}] 为其“附着黑夜气息”，使其下一次攻击的蓄力速度加快（${sansiDarkMoonChargeSpeedPct}%），并且下一次满蓄攻击会将黑夜气息化作剑气发射出去，剑气会击杀其接触到的第一名玩家。
+ · 其余属性与“大剑”相同。
+ · “附着黑夜气息”冷却 ${sansiDarkMoonInfuseCooldownSeconds} 秒，剑气击杀玩家也会使“黑月大剑”进入击杀冷却。
 
 §e【第六感】§r
  · 受到致命伤害时，免疫此伤害，同时自身自动远离并面向攻击者。

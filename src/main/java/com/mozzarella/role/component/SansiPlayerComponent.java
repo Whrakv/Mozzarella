@@ -26,6 +26,9 @@ public class SansiPlayerComponent implements RoleComponent {
     /** 这一局有没有已经用掉第六感的免死机会。 */
     public boolean usedSixthSense;
 
+    /** 黑月大剑附着了黑夜气息：下一次攻击蓄力加快，满蓄则放剑气。用掉（或死亡/换局）即清除。 */
+    public boolean nightInfused;
+
     public SansiPlayerComponent(Player player) {
         this.player = player;
     }
@@ -49,6 +52,7 @@ public class SansiPlayerComponent implements RoleComponent {
     @Override
     public void init() {
         usedSixthSense = false;
+        nightInfused = false;
         sync();
     }
 
@@ -68,10 +72,12 @@ public class SansiPlayerComponent implements RoleComponent {
     @Override
     public void writeToSyncNbt(@NotNull CompoundTag tag, HolderLookup.Provider registryLookup) {
         tag.putBoolean("usedSixthSense", usedSixthSense);
+        tag.putBoolean("nightInfused", nightInfused);
     }
 
     @Override
     public void readFromSyncNbt(@NotNull CompoundTag tag, HolderLookup.Provider registryLookup) {
         usedSixthSense = tag.getBoolean("usedSixthSense");
+        nightInfused = tag.getBoolean("nightInfused");
     }
 }

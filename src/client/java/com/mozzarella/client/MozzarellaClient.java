@@ -158,6 +158,7 @@ public class MozzarellaClient implements ClientModInitializer {
         PigBoNeckClient.register();
         // 【列车的酒】修饰符：bgm（只在附近听得见）与果冻弹跳
         TrainWineClient.register();
+        DarkMoonClient.register();
         net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT
                 .register((handler, client) -> {
                     PigBoClientState.clear();
@@ -1250,12 +1251,12 @@ public class MozzarellaClient implements ClientModInitializer {
                 return;
             }
             ItemStack using = player.getUseItem();
-            if (!player.isUsingItem() || !using.is(ModItems.GREATSWORD)) {
+            if (!player.isUsingItem() || !(using.getItem() instanceof GreatswordItem greatsword)) {
                 greatswordFlashedThisCharge = false; // 松手/换手/切物品 → 复位，下次蓄力可再闪
                 return;
             }
             int chargedTicks = using.getUseDuration(player) - player.getUseItemRemainingTicks();
-            if (!greatswordFlashedThisCharge && chargedTicks >= GreatswordItem.killThresholdTicks()) {
+            if (!greatswordFlashedThisCharge && chargedTicks >= greatsword.killThresholdFor(player)) {
                 greatswordFlashedThisCharge = true;
                 io.wifi.starrailexpress.client.StaminaRenderer.triggerScreenEdgeEffect(
                         GREATSWORD_FLASH_COLOR, 300L, 0.5f);

@@ -73,6 +73,31 @@ public class SansiRole extends NormalRole {
         return (r << 16) | (g << 8) | b;
     }
 
+    /**
+     * 【黑月大剑】彩蛋：本局三四买下黑月大剑后，职业名显示为「不得其名」。
+     *
+     * <p>宿主所有显示职业名的地方都走 {@code getName()}；三四每局最多一人，所以按全局开关改即可。
+     * 查阅/猜测职业的界面（阴谋书页、猜职业、独裁者之书、推理者罗盘、职业介绍）里仍显示原名，
+     * 好让人照常搜到并选中小骑士三四——判定本来就只认职业 id，不受名字影响。
+     * 那几个界面由客户端通过 {@link #namelessSuppressed} 告诉这里。</p>
+     */
+    @Override
+    public net.minecraft.network.chat.Component getName() {
+        if (DarkMoon.isNameless() && !namelessSuppressed.getAsBoolean()) {
+            return net.minecraft.network.chat.Component.translatable("announcement.star.role.sansi.nameless");
+        }
+        return super.getName();
+    }
+
+    /** 客户端在"查阅职业"类界面打开时返回 true（见 {@code DarkMoonClient}）。服务端恒为 false。 */
+    public static java.util.function.BooleanSupplier namelessSuppressed = () -> false;
+
+    /** 三四的商店：黑月大剑。 */
+    @Override
+    public List<io.wifi.starrailexpress.util.ShopEntry> getShopEntries() {
+        return List.of(DarkMoon.shopEntry());
+    }
+
     @Override
     public List<ItemStack> getDefaultItems() {
         return List.of(

@@ -1,0 +1,115 @@
+{
+    "parent": "minecraft:item/iron_sword",
+    "textures": {
+        "layer0": "mozzarella:item/dark_moon_greatsword"
+    },
+    "overrides": [
+        {
+            "predicate": {
+                "custom_model_data": 1
+            },
+            "model": "mozzarella:item/dark_moon_greatsword_charged"
+        }
+    ],
+    "display": {
+        "thirdperson_righthand": {
+            "rotation": [
+                0,
+                -90,
+                55
+            ],
+            "translation": [
+                0,
+                7.5,
+                0.5
+            ],
+            "scale": [
+                1.28,
+                1.28,
+                1.28
+            ]
+        },
+        "thirdperson_lefthand": {
+            "rotation": [
+                0,
+                90,
+                -55
+            ],
+            "translation": [
+                0,
+                7.5,
+                0.5
+            ],
+            "scale": [
+                1.28,
+                1.28,
+                1.28
+            ]
+        },
+        "firstperson_righthand": {
+            "rotation": [
+                0,
+                -90,
+                25
+            ],
+            "translation": [
+                1.13,
+                5.95,
+                2.13
+            ],
+            "scale": [
+                1.02,
+                1.02,
+                1.02
+            ]
+        },
+        "firstperson_lefthand": {
+            "rotation": [
+                0,
+                90,
+                -25
+            ],
+            "translation": [
+                1.13,
+                5.95,
+                2.13
+            ],
+            "scale": [
+                1.02,
+                1.02,
+                1.02
+            ]
+        },
+        "ground": {
+            "scale": [
+                1.5,
+                1.5,
+                1.5
+            ]
+        },
+        "gui": {
+            "scale": [
+                1.5,
+                1.5,
+                1.5
+            ]
+        },
+        "head": {
+            "rotation": [
+                135,
+                90,
+                0
+            ],
+            "translation": [
+                0,
+                -0.75,
+                0
+            ],
+            "scale": [
+                3,
+                3,
+                3
+            ]
+        }
+    }
+}

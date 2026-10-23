@@ -53,6 +53,10 @@ public class ModItems {
     public static final Item GREATSWORD = register("greatsword",
             new GreatswordItem(new Item.Properties().stacksTo(1)));
 
+    /** 【黑月大剑】——三四商店购买，替换大剑；可附着黑夜气息，满蓄放剑气。 */
+    public static final Item DARK_MOON_GREATSWORD = register("dark_moon_greatsword",
+            new DarkMoonGreatswordItem(new Item.Properties().stacksTo(1)));
+
     // ==================== “镜头”小车 ====================
 
     /** 【“镜头”小车】——放置可遥控/骑乘的四轮侦察机器人（一人一台）。 */

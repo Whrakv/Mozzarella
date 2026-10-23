@@ -463,7 +463,7 @@ public class MozzarellaMod implements ModInitializer {
         TMMRoles.addRoleComponents(SoyokokodaPlayerComponent.KEY);
 
         // 三四（小骑士）：警方阵营，钩锁 + 大剑，被动第六感（一局一次免死+击退+转身）
-        TMMRoles.registerRole(
+        SRERole sansiRole = TMMRoles.registerRole(
                 new SansiRole(
                         SansiRole.ID,
                         new Color(34, 68, 255).getRGB(),
@@ -475,6 +475,9 @@ public class MozzarellaMod implements ModInitializer {
                         .setCanPickUpRevolver(false))
                 .setDefaultMax(1);
         TMMRoles.addRoleComponents(SansiPlayerComponent.KEY);
+        // 黑月大剑：商店替换大剑 + 技能【附着黑夜气息】+ 剑气 + 「不得其名」彩蛋
+        com.mozzarella.particle.ModParticles.init();
+        com.mozzarella.role.DarkMoon.register(sansiRole);
         // Bug 修复 31：第六感返还冷却的延迟队列（宿主加完冷却后再返）
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK
                 .register(com.mozzarella.role.SansiRole::tickReturns);
@@ -1212,6 +1215,7 @@ public class MozzarellaMod implements ModInitializer {
                             // 三四（小骑士）
                             output.accept(ModItems.GRAPPLE_HOOK);
                             output.accept(ModItems.GREATSWORD);
+                            output.accept(ModItems.DARK_MOON_GREATSWORD);
                             // 二阶堂希罗
                             output.accept(ModItems.HIRO_PHONE);
                             // 运动员（雪碧 / 巧乐兹是它的商店货，兼"喝点东西 / 吃点东西"任务）

@@ -896,6 +896,47 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
     public int sansiSixthSenseCooldownReturnPct = 75;
 
+    /** 【黑月大剑】商店价格。默认 450（用户口径 400~500）。 */
+    @ConfigEntry.Category("sansi")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 2000)
+    public int sansiDarkMoonPrice = 450;
+
+    /** 【附着黑夜气息】冷却（秒）。默认 60。 */
+    @ConfigSync
+    @ConfigEntry.Category("sansi")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 300)
+    public int sansiDarkMoonInfuseCooldownSeconds = 60;
+
+    /** 【附着黑夜气息】下一次攻击蓄力速度加快的百分比。默认 40（用户口径 25~50）。 */
+    @ConfigSync
+    @ConfigEntry.Category("sansi")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 300)
+    public int sansiDarkMoonChargeSpeedPct = 40;
+
+    /** 【附着黑夜气息】满蓄攻击放出的剑气最远飞多远（格）。默认 24。 */
+    @ConfigSync
+    @ConfigEntry.Category("sansi")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 2, max = 64)
+    public int sansiDarkMoonWaveRange = 24;
+
+    /** 【附着黑夜气息】剑气飞行速度（格/秒）。默认 30。 */
+    @ConfigSync
+    @ConfigEntry.Category("sansi")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 5, max = 120)
+    public int sansiDarkMoonWaveSpeed = 30;
+
+    /** 买下黑月大剑后，职业名换成「不得其名」（彩蛋，只改显示）。默认开。 */
+    @ConfigSync
+    @ConfigEntry.Category("sansi")
+    @ConfigEntry.Gui.Tooltip
+    public boolean sansiDarkMoonNameless = true;
+
     // ==================== 集群（cluster） ====================
 
     // 1.14.0.0-alpha.6 起集群的"这局有没有集群"由 ClusterSpawnControl 的闸门决定（掷骰 + 临时改写

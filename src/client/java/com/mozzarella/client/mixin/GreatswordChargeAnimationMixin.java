@@ -29,8 +29,8 @@ public class GreatswordChargeAnimationMixin {
     private float mozzarella$slowGreatswordChargePose(float original, AbstractClientPlayer player, float partialTick,
             float attackAnim, InteractionHand hand, float equipProgress, ItemStack itemStack, float handHeight,
             PoseStack poseStack, MultiBufferSource bufferSource, int light) {
-        if (itemStack.is(ModItems.GREATSWORD)) {
-            return GreatswordItem.maxChargeTicks();
+        if (itemStack.getItem() instanceof GreatswordItem greatsword) {
+            return greatsword.chargeTicksFor(player);
         }
         return original;
     }
@@ -41,7 +41,7 @@ public class GreatswordChargeAnimationMixin {
             AbstractClientPlayer player, float partialTick, float attackAnim, InteractionHand hand,
             float equipProgress, ItemStack itemStack, float handHeight, PoseStack poseStack,
             MultiBufferSource bufferSource, int light) {
-        if (itemStack.is(ModItems.GREATSWORD)) {
+        if (itemStack.getItem() instanceof GreatswordItem) {
             instance.scale(1.5f, 1.5f, 1.5f);
             return;
         }

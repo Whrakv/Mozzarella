@@ -41,7 +41,7 @@ public final class GreatswordRangeRenderer {
         }
         Player self = client.player;
         ItemStack held = self.getMainHandItem();
-        if (!held.is(ModItems.GREATSWORD) || !self.isUsingItem()
+        if (!(held.getItem() instanceof GreatswordItem) || !self.isUsingItem()
                 || !(self.getUseItem().getItem() instanceof GreatswordItem)) {
             return;
         }
