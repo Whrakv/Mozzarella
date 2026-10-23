@@ -162,3 +162,23 @@
 两杯酒水之间最多相隔多久，才算连续喝下两杯。
 范围：1~60。默认：5。
 
+### commands.mozzarella.randomstart.running
+
+游戏正在进行或正在开局，不能随机开局。
+
+### commands.mozzarella.randomstart.voting
+
+地图投票正在进行，不能随机开局。
+
+### commands.mozzarella.randomstart.no_map
+
+没有可随机的地图。
+
+### commands.mozzarella.randomstart.no_map_for_mode
+
+连随了 %2$s 次都没抽到支持%1$s的地图。
+
+### commands.mozzarella.randomstart.map
+
+随机到地图：%s
+
