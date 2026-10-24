@@ -10,7 +10,6 @@ import io.wifi.starrailexpress.cca.AreasWorldComponent;
 import io.wifi.starrailexpress.event.OnGameEnd;
 import io.wifi.starrailexpress.event.OnGameStarted;
 import io.wifi.starrailexpress.event.OnGameTrueStarted;
-import net.exmo.sre.repair.role.RepairRole;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -306,14 +305,13 @@ public final class ClusterSpawnControl {
 
     /**
      * 判断某职业会不会进杀手池（抄自 {@code RoleAssignmentPool.create("Killer", …)} 的过滤条件）：
-     * {@code isKiller()}（{@code canUseKiller} 且非平民/中立/杀手中立）、非原版职业、非特殊模式职业、
-     * 非"维修"职业。
+     * {@code isKiller()}（{@code canUseKiller} 且非平民/中立/杀手中立）、非原版职业、非特殊模式职业。
+     * （宿主 2026/10 起删掉了"维修"模式，那条 {@code RepairRole} 排除随之去掉。）
      */
     private static boolean isKillerPoolRole(SRERole role) {
         return role.isKiller()
                 && !Harpymodloader.VANNILA_ROLES.contains(role)
-                && !role.isOtherModeRole()
-                && !(role instanceof RepairRole);
+                && !role.isOtherModeRole();
     }
 
     /**

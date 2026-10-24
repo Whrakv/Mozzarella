@@ -228,7 +228,7 @@ public final class RoleVoteManager {
         if (Harpymodloader.VANNILA_ROLES.contains(role)) {
             return false;
         }
-        if (role.isOtherModeRole() || role instanceof net.exmo.sre.repair.role.RepairRole) {
+        if (role.isOtherModeRole()) {
             return false;
         }
         return !SREDisableManager.isRoleDisabled(role);

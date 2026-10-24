@@ -96,8 +96,7 @@ public final class FogShadowLogic {
     private static final Set<ResourceLocation> ALWAYS_LETHAL = Set.of(
             GameConstants.DeathReasons.VOTED_OUT,
             GameConstants.DeathReasons.EXECUTE,
-            GameConstants.DeathReasons.GOD_COMMAND,
-            GameConstants.DeathReasons.REPAIR_TRIAL_EXECUTION);
+            GameConstants.DeathReasons.GOD_COMMAND);
 
     /** 雾影 UUID → 状态。一局至多一位，但按 UUID 存着更省心。 */
     private static final Map<UUID, State> states = new HashMap<>();

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "mozzarella-2.2.1.jar",
+    "bytes": 23732486,
+    "sha256": "5a796bdf40338be574151bf37a07c32ab480f861a7efb2bd591c4592985f844a"
+  },
+  {
+    "file": "mozzarella-2.2.1-sources.jar",
+    "bytes": 23456143,
+    "sha256": "956f684e2f1f3aa5f2f80ca3f78ef7e6ae6b12e60730f64de03767c6e86c9ef3"
+  }
+]
