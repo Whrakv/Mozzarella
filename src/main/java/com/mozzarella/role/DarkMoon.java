@@ -1,5 +1,6 @@
 package com.mozzarella.role;
 
+import com.mozzarella.ModSounds;
 import com.mozzarella.MozzarellaMod;
 import com.mozzarella.config.MozzarellaConfig;
 import com.mozzarella.entity.FakerDummyEntity;
@@ -196,9 +197,11 @@ public final class DarkMoon {
             fail(player, "message.mozzarella.sansi.dark_moon_charging");
             return false;
         }
-        comp.nightInfused = true;
-        comp.sync();
         ServerLevel level = player.serverLevel();
+        int duration = Math.max(0, MozzarellaConfig.get().sansiDarkMoonInfuseDurationSeconds);
+        comp.nightInfused = true;
+        comp.nightInfusedUntil = duration > 0 ? level.getGameTime() + duration * 20L : 0;
+        comp.sync();
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.0f, 0.7f);
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
@@ -218,6 +221,7 @@ public final class DarkMoon {
         SansiPlayerComponent comp = SansiPlayerComponent.KEY.get(player);
         if (comp.nightInfused) {
             comp.nightInfused = false;
+            comp.nightInfusedUntil = 0;
             comp.sync();
         }
     }
@@ -267,9 +271,7 @@ public final class DarkMoon {
         WAVES.add(new Wave(player, start, dir));
         ServerLevel level = player.serverLevel();
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.2f, 0.5f);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.0f, 1.3f);
+                ModSounds.DARK_MOON_WAVE, SoundSource.PLAYERS, 1.5f, 1.0f);
     }
 
     private static void tick(MinecraftServer server) {
@@ -282,7 +284,25 @@ public final class DarkMoon {
             }
         }
         if (server.getTickCount() % 2 == 0) {
+            expireInfusions(server);
             sparkleInfused(server);
+        }
+    }
+
+    /** 黑夜气息到时没用掉就消散（时长见配置 sansiDarkMoonInfuseDurationSeconds）。 */
+    private static void expireInfusions(MinecraftServer server) {
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            SansiPlayerComponent comp = SansiPlayerComponent.KEY.getNullable(p);
+            if (comp == null || !comp.nightInfused || comp.nightInfusedUntil <= 0
+                    || p.serverLevel().getGameTime() < comp.nightInfusedUntil) {
+                continue;
+            }
+            consumeInfusion(p);
+            fail(p, "message.mozzarella.sansi.dark_moon_faded");
+            Vec3 c = bladeCenter(p);
+            p.serverLevel().sendParticles(ModParticles.DARK_MOON_MIST, c.x, c.y, c.z, 6, 0.3, 0.3, 0.3, 0.01);
+            p.serverLevel().playSound(null, p.getX(), p.getY(), p.getZ(),
+                    SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.PLAYERS, 0.6f, 0.6f);
         }
     }
 
@@ -392,14 +412,14 @@ public final class DarkMoon {
     private static void drawSlab(Wave w, Vec3 from, Vec3 to) {
         RandomSource rnd = w.level.getRandom();
         double len = from.distanceTo(to);
-        int stars = 14 + (int) (len * 10);
+        int stars = 26 + (int) (len * 18);
         for (int i = 0; i < stars; i++) {
             Vec3 p = point(w, from, to, rnd, 1.0);
             // count = 0：后面三个数是速度；星光随剑气方向稍稍漂移
             w.level.sendParticles(ModParticles.DARK_MOON_STAR, p.x, p.y, p.z, 0,
                     w.dir.x, w.dir.y, w.dir.z, 0.03 + rnd.nextDouble() * 0.05);
         }
-        int mist = 2 + (int) (len * 1.5);
+        int mist = 5 + (int) (len * 3);
         for (int i = 0; i < mist; i++) {
             Vec3 p = point(w, from, to, rnd, 0.8);
             w.level.sendParticles(ModParticles.DARK_MOON_MIST, p.x, p.y, p.z, 0, 0, 1, 0, 0.02);
@@ -414,8 +434,8 @@ public final class DarkMoon {
     }
 
     private static void burst(Wave w, Vec3 at) {
-        w.level.sendParticles(ModParticles.DARK_MOON_STAR, at.x, at.y, at.z, 45, 0.8, 0.8, 0.8, 0.06);
-        w.level.sendParticles(ModParticles.DARK_MOON_MIST, at.x, at.y, at.z, 12, 0.6, 0.5, 0.6, 0.02);
+        w.level.sendParticles(ModParticles.DARK_MOON_STAR, at.x, at.y, at.z, 70, 0.9, 0.9, 0.9, 0.06);
+        w.level.sendParticles(ModParticles.DARK_MOON_MIST, at.x, at.y, at.z, 20, 0.7, 0.6, 0.7, 0.02);
         w.level.playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 1.0f, 0.6f);
     }
 }

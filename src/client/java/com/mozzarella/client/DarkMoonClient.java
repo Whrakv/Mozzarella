@@ -25,6 +25,8 @@ import net.minecraft.util.Mth;
  *
  * <p>外观照用户给的两张截图：剑气是一面由大量<b>蓝白四芒星</b>（横向光芒更长、全亮、会闪）
  * 组成的墙，夹着<b>紫色烟雾</b>；附着黑夜气息时剑身周围也是这种星光，少数偏暖金色。</p>
+ *
+ * <p>用户 2026/10/24 嫌太亮，整体压暗——星光颜色约降到原来的六成、最高不透明度 0.8，紫雾更深更淡。</p>
  */
 @Environment(EnvType.CLIENT)
 public final class DarkMoonClient {
@@ -58,6 +60,11 @@ public final class DarkMoonClient {
 
     // ==================== 四芒星 ====================
 
+    /** 星光最高不透明度（压暗用）。 */
+    private static final float STAR_MAX_ALPHA = 0.8f;
+    /** 紫雾最高不透明度。 */
+    private static final float MIST_MAX_ALPHA = 0.42f;
+
     static final class StarParticle extends TextureSheetParticle {
         private final float baseSize;
         private final float phase;
@@ -77,13 +84,13 @@ public final class DarkMoonClient {
             float roll = random.nextFloat();
             if (roll < 0.10f) {
                 // 少数暖金色
-                setColor(1.0f, 0.86f, 0.62f);
+                setColor(0.66f, 0.55f, 0.38f);
             } else if (roll < 0.45f) {
-                setColor(0.86f, 0.92f, 1.0f);
+                setColor(0.56f, 0.62f, 0.78f);
             } else if (roll < 0.80f) {
-                setColor(0.55f, 0.70f, 1.0f);
+                setColor(0.32f, 0.42f, 0.74f);
             } else {
-                setColor(0.62f, 0.55f, 1.0f);
+                setColor(0.38f, 0.32f, 0.72f);
             }
             pickSprite(sprites);
         }
@@ -95,7 +102,7 @@ public final class DarkMoonClient {
             // 闪烁：大小随正弦起伏，后段渐隐
             float twinkle = 0.65f + 0.35f * Mth.sin(phase + age * 0.9f);
             this.quadSize = baseSize * twinkle * (life < 0.15f ? life / 0.15f : 1f);
-            this.alpha = life > 0.6f ? 1f - (life - 0.6f) / 0.4f : 1f;
+            this.alpha = STAR_MAX_ALPHA * (life > 0.6f ? 1f - (life - 0.6f) / 0.4f : 1f);
         }
 
         @Override
@@ -142,7 +149,7 @@ public final class DarkMoonClient {
             this.roll = random.nextFloat() * Mth.TWO_PI;
             this.oRoll = roll;
             float shade = random.nextFloat();
-            setColor(0.36f + 0.14f * shade, 0.16f + 0.08f * shade, 0.78f + 0.2f * shade);
+            setColor(0.20f + 0.10f * shade, 0.09f + 0.05f * shade, 0.42f + 0.14f * shade);
             pickSprite(sprites);
         }
 
@@ -151,7 +158,7 @@ public final class DarkMoonClient {
             super.tick();
             float life = (float) age / lifetime;
             this.quadSize = baseSize * (1f + life * 0.8f);
-            this.alpha = 0.55f * (life < 0.2f ? life / 0.2f : 1f - (life - 0.2f) / 0.8f);
+            this.alpha = MIST_MAX_ALPHA * (life < 0.2f ? life / 0.2f : 1f - (life - 0.2f) / 0.8f);
             this.oRoll = roll;
             this.roll += 0.02f;
         }

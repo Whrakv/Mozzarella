@@ -910,6 +910,13 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 0, max = 300)
     public int sansiDarkMoonInfuseCooldownSeconds = 60;
 
+    /** 附着黑夜气息的持续时间（秒），到时没用掉就消散；0 = 不限时（用户 2026/10/24 定 30 秒）。 */
+    @ConfigSync
+    @ConfigEntry.Category("sansi")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 300)
+    public int sansiDarkMoonInfuseDurationSeconds = 30;
+
     /** 【附着黑夜气息】下一次攻击蓄力速度加快的百分比。默认 40（用户口径 25~50）。 */
     @ConfigSync
     @ConfigEntry.Category("sansi")

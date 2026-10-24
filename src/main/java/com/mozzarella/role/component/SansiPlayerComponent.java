@@ -29,6 +29,9 @@ public class SansiPlayerComponent implements RoleComponent {
     /** 黑月大剑附着了黑夜气息：下一次攻击蓄力加快，满蓄则放剑气。用掉（或死亡/换局）即清除。 */
     public boolean nightInfused;
 
+    /** 黑夜气息到期的游戏刻（只在服务端用、不同步）；0 = 不限时。 */
+    public long nightInfusedUntil;
+
     public SansiPlayerComponent(Player player) {
         this.player = player;
     }
@@ -53,6 +56,7 @@ public class SansiPlayerComponent implements RoleComponent {
     public void init() {
         usedSixthSense = false;
         nightInfused = false;
+        nightInfusedUntil = 0;
         sync();
     }
 

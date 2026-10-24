@@ -133,5 +133,6 @@
         "stream": true
       }
     ]
-  }
+  },
+  "dark_moon_wave": { "subtitle": "subtitles.mozzarella.dark_moon_wave", "sounds": [ "mozzarella:dark_moon_wave" ] }
 }

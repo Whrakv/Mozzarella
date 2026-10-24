@@ -202,6 +202,10 @@
 
 蓄力中无法附着黑夜气息
 
+### message.mozzarella.sansi.dark_moon_faded
+
+黑夜气息消散了
+
 ### item.mozzarella.dark_moon_greatsword
 
 黑月大剑
@@ -211,6 +215,10 @@
 购买后替换“大剑”，手持黑月大剑时，小骑士三四可以按下技能键为其“附着黑夜气息”，使其下一次攻击的蓄力速度加快（%1$s%%），并且下一次满蓄攻击会将黑夜气息化作剑气发射出去，剑气会击杀其接触到的第一名玩家。
 其余属性与“大剑”相同。
 “附着黑夜气息”冷却%2$ss，剑气击杀玩家也会使“黑月大剑”进入击杀冷却。
+
+### subtitles.mozzarella.dark_moon_wave
+
+黑月大剑：剑气
 
 ### text.autoconfig.mozzarella.option.sansiDarkMoonPrice
 
@@ -229,6 +237,16 @@
 
 附着成功后开始计算。
 范围：0~300。默认：60。
+
+### text.autoconfig.mozzarella.option.sansiDarkMoonInfuseDurationSeconds
+
+附着黑夜气息：持续时间（秒）
+
+### text.autoconfig.mozzarella.option.sansiDarkMoonInfuseDurationSeconds.@Tooltip
+
+附着后多久内没用掉，黑夜气息就会消散。
+0 = 不限时，直到下一次攻击。
+范围：0~300。默认：30。
 
 ### text.autoconfig.mozzarella.option.sansiDarkMoonChargeSpeedPct
 

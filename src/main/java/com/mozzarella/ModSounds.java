@@ -44,6 +44,8 @@ public final class ModSounds {
     /** Bug 176：外卖摩托行驶中的引擎音（定点循环播放，见 {@code MotorcycleEntity#tick}）。 */
     public static final ResourceLocation MEITUAN_MOTORCYCLE_MOVE_ID =
             ResourceLocation.fromNamespaceAndPath(MozzarellaMod.MOD_ID, "meituan_motorcycle_move");
+    public static final ResourceLocation DARK_MOON_WAVE_ID =
+            ResourceLocation.fromNamespaceAndPath(MozzarellaMod.MOD_ID, "dark_moon_wave");
 
     public static final SoundEvent NATSUME_MAGIC = SoundEvent.createVariableRangeEvent(NATSUME_MAGIC_ID);
     /** 【暗仪刺刀】开始蓄力（遁入暗影的那一刻），在犹大脚下播放。 */
@@ -73,6 +75,8 @@ public final class ModSounds {
     /** Bug 176：外卖摩托行驶中的引擎音（替代移动时误触发的脚步类声音）。 */
     public static final SoundEvent MEITUAN_MOTORCYCLE_MOVE =
             SoundEvent.createVariableRangeEvent(MEITUAN_MOTORCYCLE_MOVE_ID);
+    /** 【黑月大剑】满蓄放出剑气的那一声（约 1.7 秒，截自用户给的示范视频）。 */
+    public static final SoundEvent DARK_MOON_WAVE = SoundEvent.createVariableRangeEvent(DARK_MOON_WAVE_ID);
 
     private ModSounds() {
     }
@@ -89,5 +93,6 @@ public final class ModSounds {
         Registry.register(BuiltInRegistries.SOUND_EVENT, FAKER_DECEPTION_HIT_ID, FAKER_DECEPTION_HIT);
         Registry.register(BuiltInRegistries.SOUND_EVENT, MEITUAN_NEW_ORDER_ID, MEITUAN_NEW_ORDER);
         Registry.register(BuiltInRegistries.SOUND_EVENT, MEITUAN_MOTORCYCLE_MOVE_ID, MEITUAN_MOTORCYCLE_MOVE);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, DARK_MOON_WAVE_ID, DARK_MOON_WAVE);
     }
 }
