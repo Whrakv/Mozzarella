@@ -64,6 +64,7 @@
     "RcCarSniperHitMixin",
     "RoleDescriptionMixin",
     "ShopInitMixin",
+    "MapManagerRandomPoolMixin",
     "TonoHannaFloatSpeedMixin",
     "XiaonaoHandlerMixin",
     "XiaonaoGameUtilsMixin",

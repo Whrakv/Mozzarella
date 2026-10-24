@@ -182,6 +182,8 @@ public final class MozzarellaConfigSync {
         com.mozzarella.command.TaskCommand.register(dispatcher, "mzrl:task");
         // /mzrl:randomstart [模式] [分钟]：随机换图并立即开局（= tmm:switchmap random + tmm:start，OP 限定）
         com.mozzarella.command.RandomStartCommand.register(dispatcher, "mzrl:randomstart");
+        // /mzrl:mappool：给执行者打开随机地图池勾选界面，关掉即生效（OP 限定）
+        com.mozzarella.map.RandomMapPool.registerCommand(dispatcher, "mzrl:mappool");
                 // /mzrl:setmode <模式id>：只设置"下一局"的模式（写入 MapVoting 预设，
                 // 等下一次投票轮/开局生效），不立即开始游戏。参考宿主 /tmm:votemap setmode（op 限定）。
         dispatcher.register(Commands.literal("mzrl:setmode")

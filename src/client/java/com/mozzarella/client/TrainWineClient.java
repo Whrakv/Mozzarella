@@ -27,7 +27,7 @@ import net.minecraft.world.phys.Vec3;
  *   <li>脚始终贴地（以脚底为支点缩放）；压到最扁时高度 55%、宽度 121%，接近正弦，回弹比下压略快；</li>
  *   <li>压得最扁的那一刻比鼓点晚约 56 毫秒。</li>
  * </ul>
- * 8 段 bgm 都是从鼓点处截起的整 11 拍，所以这里从 bgm 开播那一刻起按同一节拍推相位，弹跳就对着鼓点。
+ * 每段 bgm 都是从鼓点处截起的整 24 拍，所以这里从 bgm 开播那一刻起按同一节拍推相位，弹跳就对着鼓点。
  *
  * <h3>只有附近听得见</h3>
  * 声音不用原版的距离衰减（原版至少 16 格开外才听不见，没法配置）：设成不衰减，
@@ -58,12 +58,23 @@ public final class TrainWineClient {
             1.209f, 1.212f, 1.214f, 1.186f, 1.157f, 1.129f, 1.102f, 1.074f, 1.058f, 1.032f, 1.025f, 1.005f };
 
     private static final class Session {
-        final int durationTicks;
+        /** 从开始算起的总时长；延长时改大。跟着弹的人不用它（看领头那位的）。 */
+        int durationTicks;
         int ticks;
+        /** 放的是第几段 bgm；跟着弹的人为 0。 */
+        final int clip;
+        /** 跟着弹时领头那位的实体 id；自己上头为 -1。 */
+        final int leaderId;
         BgmSound sound;
 
-        Session(int durationTicks) {
+        Session(int durationTicks, int clip, int leaderId) {
             this.durationTicks = durationTicks;
+            this.clip = clip;
+            this.leaderId = leaderId;
+        }
+
+        boolean following() {
+            return leaderId >= 0;
         }
     }
 
@@ -90,9 +101,26 @@ public final class TrainWineClient {
     }
 
     private static void accept(TrainWinePayload payload) {
+        Session current = SESSIONS.get(payload.entityId());
+        // 同一人、同一段 bgm 再来一条开始包 = 延长：只改总时长，音乐和节拍接着走
+        if (payload.clip() > 0 && current != null && !current.following() && current.clip == payload.clip()
+                && payload.durationTicks() > 0) {
+            current.durationTicks = payload.durationTicks();
+            if (current.sound != null) {
+                current.sound.durationTicks = payload.durationTicks();
+            }
+            return;
+        }
         Session old = SESSIONS.remove(payload.entityId());
         if (old != null && old.sound != null) {
             old.sound.finish();
+        }
+        if (payload.clip() == TrainWinePayload.FOLLOW) {
+            // 跟着领头那位的 bgm 弹，不放音乐；领头那段结束时一起停
+            if (payload.leaderId() >= 0) {
+                SESSIONS.put(payload.entityId(), new Session(0, 0, payload.leaderId()));
+            }
+            return;
         }
         if (payload.clip() <= 0 || payload.durationTicks() <= 0) {
             return; // 提前结束
@@ -102,7 +130,7 @@ public final class TrainWineClient {
             return;
         }
         Entity drinker = mc.level.getEntity(payload.entityId());
-        Session s = new Session(payload.durationTicks());
+        Session s = new Session(payload.durationTicks(), payload.clip(), -1);
         SESSIONS.put(payload.entityId(), s);
         if (drinker != null) {
             int clip = Mth.clamp(payload.clip(), 1, TrainWineManager.CLIP_COUNT);
@@ -119,7 +147,14 @@ public final class TrainWineClient {
             clear();
             return;
         }
-        SESSIONS.values().removeIf(s -> ++s.ticks >= s.durationTicks);
+        SESSIONS.values().removeIf(s -> {
+            s.ticks++;
+            if (s.following()) {
+                Session leader = SESSIONS.get(s.leaderId);
+                return leader == null || leader.following() || leader.ticks >= leader.durationTicks;
+            }
+            return s.ticks >= s.durationTicks;
+        });
     }
 
     // ==================== 弹跳 ====================
@@ -136,9 +171,18 @@ public final class TrainWineClient {
         if (s == null) {
             return null;
         }
-        float t = (s.ticks + partialTick) / 20f;
-        float total = s.durationTicks / 20f;
-        float env = Math.min(smooth(t / EASE_IN), smooth((total - t) / EASE_OUT));
+        // 跟着弹：节拍与收势跟领头那位的 bgm，起势从自己喝下那一刻算
+        Session clock = s;
+        float sinceStart = (s.ticks + partialTick) / 20f;
+        if (s.following()) {
+            clock = SESSIONS.get(s.leaderId);
+            if (clock == null || clock.following()) {
+                return null;
+            }
+        }
+        float t = (clock.ticks + partialTick) / 20f;
+        float total = clock.durationTicks / 20f;
+        float env = Math.min(smooth(sinceStart / EASE_IN), smooth((total - t) / EASE_OUT));
         if (env <= 0f) {
             return null;
         }
@@ -162,10 +206,11 @@ public final class TrainWineClient {
 
     // ==================== bgm ====================
 
-    /** 跟着喝酒那人走、只在附近听得见的 bgm。11 拍一段，循环播放直到时长用完（节拍不断）。 */
+    /** 跟着喝酒那人走、只在附近听得见的 bgm。24 拍一段，循环播放直到时长用完（节拍不断）。 */
     private static final class BgmSound extends AbstractTickableSoundInstance {
         private final Entity drinker;
-        private final int durationTicks;
+        /** 总时长；延长时由 accept 改大。 */
+        int durationTicks;
         private final float radius;
         private int age;
 

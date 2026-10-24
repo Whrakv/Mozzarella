@@ -277,6 +277,8 @@ public class MozzarellaMod implements ModInitializer {
                 com.mozzarella.network.TrainWinePayload.TYPE,
                 com.mozzarella.network.TrainWinePayload.CODEC);
         com.mozzarella.modifier.TrainWineManager.register();
+        // /mzrl:mappool：随机地图池（勾选界面 + 宿主随机换图的过滤）
+        com.mozzarella.map.RandomMapPool.register();
 
         // 稀音（平民摄影师，围绕摄影车）：角色 + 回收技能 + 特质/被动 tick。见 docs/roles/稀音.md
         registerScene();

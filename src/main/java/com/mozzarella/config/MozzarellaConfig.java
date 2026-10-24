@@ -2487,12 +2487,26 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 1, max = 32)
     public int trainWineRadius = 3;
 
-    /** 【列车的酒】上头持续多久（秒）：bgm 与果冻弹跳一起持续这么久。bgm 每段 11 拍（约 5 秒），更长时按拍循环。默认 5。 */
+    /** 【列车的酒】上头持续多久（秒）：bgm 与果冻弹跳一起持续这么久。bgm 每段 24 拍（约 11 秒），更长时按拍循环。默认 7（用户 2026/10/24）。 */
     @ConfigEntry.Category("train_wine")
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 1, max = 60)
-    public int trainWineDurationSeconds = 5;
+    public int trainWineDurationSeconds = 7;
+
+    /** 【列车的酒】上头期间每再喝一杯，延长多少秒（0 = 不延长）。默认 3（用户 2026/10/24）。 */
+    @ConfigEntry.Category("train_wine")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 30)
+    public int trainWineExtendSeconds = 3;
+
+    /** 【列车的酒】一次上头最多能延长几次：0 = 不限（默认），1~10 = 次数（用户 2026/10/24）。 */
+    @ConfigEntry.Category("train_wine")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 10)
+    public int trainWineMaxExtends = 0;
 
     /** 【列车的酒】两杯之间最多隔多久（秒）算"连喝"。默认 5（投稿原文"五秒内喝下两杯"）。 */
     @ConfigEntry.Category("train_wine")

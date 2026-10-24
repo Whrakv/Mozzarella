@@ -346,6 +346,11 @@ public class MozzarellaClient implements ClientModInitializer {
                 });
 
         // 古怪神探觉醒后的【麻烦制造者】 → 弹出二选一窗口
+        ClientPlayNetworking.registerGlobalReceiver(com.mozzarella.network.OpenMapPoolPayload.TYPE,
+                (payload, context) -> {
+                    Minecraft mc = context.client();
+                    mc.execute(() -> mc.setScreen(new RandomMapPoolScreen(payload)));
+                });
         ClientPlayNetworking.registerGlobalReceiver(com.mozzarella.network.OpenFannyChoicePayload.TYPE,
                 (payload, context) -> {
                     Minecraft mc = context.client();

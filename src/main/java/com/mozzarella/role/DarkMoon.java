@@ -329,7 +329,7 @@ public final class DarkMoon {
         }
         double move = Math.min(w.step, w.range - w.traveled);
         if (move <= 0) {
-            burst(w, w.pos);
+            // 飞满射程：直接消失，不放爆散（用户 2026/10/24：末端那团爆散看着像剑气停在那里）
             return false;
         }
         Vec3 from = w.pos;

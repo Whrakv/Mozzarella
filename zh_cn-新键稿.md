@@ -153,6 +153,26 @@
 音乐与果冻弹跳持续多久。音乐每段约 5 秒，设得更长时按节拍循环。
 范围：1~60。默认：5。
 
+### text.autoconfig.mozzarella.option.trainWineExtendSeconds
+
+延长时间（秒）
+
+### text.autoconfig.mozzarella.option.trainWineExtendSeconds.@Tooltip
+
+上头期间每再喝一杯酒水，音乐与果冻弹跳延长多久。
+0 = 不延长。
+范围：0~30。默认：3。
+
+### text.autoconfig.mozzarella.option.trainWineMaxExtends
+
+最多延长次数
+
+### text.autoconfig.mozzarella.option.trainWineMaxExtends.@Tooltip
+
+一次上头最多能靠再喝酒延长几次。
+0 = 不限次数。
+范围：0~10。默认：0（不限）。
+
 ### text.autoconfig.mozzarella.option.trainWineWindowSeconds
 
 连喝判定（秒）
@@ -181,6 +201,58 @@
 ### commands.mozzarella.randomstart.map
 
 随机到地图：%s
+
+### commands.mozzarella.mappool.player_only
+
+只有玩家能打开随机地图池界面。
+
+### commands.mozzarella.mappool.saved
+
+随机地图池已更新：%s / %s 张地图参与随机
+
+### commands.mozzarella.mappool.saved_empty
+
+没有勾选任何地图：随机时照常使用全部地图
+
+### screen.mozzarella.mappool.title
+
+随机地图池
+
+### screen.mozzarella.mappool.hint
+
+勾选的地图参与随机换图，关闭界面即生效
+
+### screen.mozzarella.mappool.count
+
+已勾选 %s / %s
+
+### screen.mozzarella.mappool.all
+
+全选
+
+### screen.mozzarella.mappool.none
+
+全不选
+
+### screen.mozzarella.mappool.done
+
+完成
+
+### screen.mozzarella.mappool.empty
+
+没有找到任何地图
+
+### screen.mozzarella.mappool.host_not_in_config
+
+[未列入地图配置，宿主不会随机到]
+
+### screen.mozzarella.mappool.host_disabled
+
+[地图配置设为不可选，宿主不会随机到]
+
+### screen.mozzarella.mappool.host_players
+
+[人数限制 %s~%s]
 
 ### announcement.star.role.sansi.nameless
 
