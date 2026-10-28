@@ -15,6 +15,7 @@
     "RienKillGateMixin",
     "AthleteItemMixin",
     "BadSoyokokodaSniperMixin",
+    "BasicRoleFallbackMixin",
     "ChangeRoleCommandMixin",
     "ClusterChangeBlockMixin",
     "ClusterPoolGateMixin",
