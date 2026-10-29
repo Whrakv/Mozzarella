@@ -114,6 +114,13 @@ public class HaiqingRole extends NormalRole {
         // 所以商店里原来那一行被移除（配置项 haiqingGuidancePrice 也一并删除）。
         // 刀（走宿主动态刀条目：murder 模式带耐久、耗尽可替换、首购 -50%）
         entries.add(new KillerKnifeShopEntry(SREConfig.instance().knifePrice));
+        // 假左轮手枪（2.2.8，用户 10/29）：宿主的 noellesroles:fake_revolver，能开枪但杀不了人；0 = 不上架
+        int fakeRevolverPrice = MozzarellaConfig.get().haiqingFakeRevolverPrice;
+        if (fakeRevolverPrice > 0) {
+            entries.add(new ShopEntry(
+                    org.agmas.noellesroles.init.ModItems.FAKE_REVOLVER.getDefaultInstance(),
+                    fakeRevolverPrice, ShopEntry.Type.WEAPON));
+        }
         // 开锁器 / 撬棍 / 鞭炮 / 便签（价格与提交表一致，即宿主默认价）
         entries.add(new ShopEntry(TMMItems.LOCKPICK.getDefaultInstance(),
                 SREConfig.instance().lockpickPrice, ShopEntry.Type.TOOL));

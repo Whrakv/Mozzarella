@@ -362,3 +362,13 @@
 
 画板作画
 
+### text.autoconfig.mozzarella.option.haiqingFakeRevolverPrice
+
+商店：假左轮手枪售价
+
+### text.autoconfig.mozzarella.option.haiqingFakeRevolverPrice.@Tooltip
+
+命运少女商店中【假左轮手枪】的售价。
+0 = 不上架。
+范围：0~1000。默认：80。
+

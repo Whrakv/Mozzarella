@@ -698,6 +698,18 @@ public class MozzarellaConfig implements ConfigData {
     public int haiqingBlackoutPrice = 110;
 
     /**
+     * 命运少女商店：【假左轮手枪】售价（金币）。默认 80（2.2.8 新增，用户 10/29），0 = 不上架。
+     *
+     * <p>卖的是宿主自己的 {@code noellesroles:fake_revolver}（外观像真枪、能开五枪、杀不了人；
+     * 小丑开局自带的那把），与宿主魔术师、灵梦等商店里那件同一个物品，不是本模组的「伪装左轮」。</p>
+     */
+    @ConfigEntry.Category("haiqing")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 1000)
+    public int haiqingFakeRevolverPrice = 80;
+
+    /**
      * 【命运的指引】互换时是否连金币一起交换。默认关（只换职业与整包物品，金币各自保留，为 1.6.28.0 之前的既有行为）。
      * 开启后双方的余额也对调——互换即完整接手对方的处境。
      */

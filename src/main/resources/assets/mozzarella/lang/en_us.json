@@ -800,6 +800,8 @@
   "text.autoconfig.mozzarella.option.haiqingTraumaAutoItemCooldownSeconds.@Tooltip": "Item cooldown handed out when the Fate Maiden loses her last kill-capable teammate and the Trauma is excited automatically.\nIn that mode the mute and the sanity pin are permanent (until the Trauma is lifted).\nRange: 0-300. Default: 30.",
   "text.autoconfig.mozzarella.option.haiqingBlackoutPrice": "Blackout: Price (Fate Maiden shop)",
   "text.autoconfig.mozzarella.option.haiqingBlackoutPrice.@Tooltip": "Price of Blackout in the Fate Maiden's shop; buying it darkens the whole map at once and gives no item.\nRange: 0-1000. Default: 110.",
+  "text.autoconfig.mozzarella.option.haiqingFakeRevolverPrice": "Fake Revolver: Price (Fate Maiden shop)",
+  "text.autoconfig.mozzarella.option.haiqingFakeRevolverPrice.@Tooltip": "Price of the Fake Revolver in the Fate Maiden's shop.\n0 = not sold.\nRange: 0-1000. Default: 80.",
   "text.autoconfig.mozzarella.option.haiqingSwapBalance": "Fate's Guidance: swap coins",
   "text.autoconfig.mozzarella.option.haiqingSwapBalance.@Tooltip": "When enabled, swapping also exchanges coin balances.\nDefault: off.",
   "text.autoconfig.mozzarella.option.haiqingSwapItemLockSeconds": "Fate's Guidance: item lock after swap (s)",
