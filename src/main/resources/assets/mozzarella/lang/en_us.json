@@ -1685,6 +1685,7 @@
   "message.mozzarella.nikaido_hiro.deja_vu_strong": "...Someone is behind that wall. This is where I died last time.",
   "screen.mozzarella.hiro_phone.title": "Hiro's Phone",
   "task.mozzarella.painting": "paint on an easel",
+  "scene_task.noellesroles.painting": "paint on an easel",
   "screen.mozzarella.painting.title": "Easel",
   "screen.mozzarella.painting.progress": "Filled %s / %s",
   "screen.mozzarella.painting.hint": "Hold left mouse to paint, right mouse to erase; fill half of the 16x16 cells to finish",

@@ -50,8 +50,8 @@ import net.minecraft.world.phys.BlockHitResult;
  *       我们只在本局"该发"时，把 {@code Task.CUSTOM} 追加进宿主那次抽签的候选池
  *       （{@link #taskPoolWithPainting}），<b>频率、权重、{@code timesGotten} 递减、地图禁用名单、
  *       职业能否刷新，全部交给宿主那套逻辑</b>；我们不再自己掷骰，也不加"不连着给同一个人"之类的额外规则。
- *       "该不该发"是<b>硬开关</b>：地图想关就在自己的禁用任务名单里写 {@link #DISABLE_FLAG}
- *       （默认会发，与 {@code DRINK}/{@code EAT} 那些任务一个待遇），再加上"本局扫到画板"这条兜底。
+ *       "该不该发"：<b>2.2.7 起是场景任务</b>——地图要在场景任务启用名单里写 {@link #SCENE_TASK_FLAG}
+ *       才发（默认不发，与取暖、祷告那些场景任务一个待遇），再加上"本局扫到画板"这条兜底。
  *       玩家<b>不能</b>自己接：右键画板只开画，不再顺手接一条。</li>
  *   <li><b>完成</b>：16×16 的格子里<b>涂到 50%（128 格）</b>就算完成（用户 2026/10/3 口径：
  *       "不需要画满，50% 即可"；画面照旧不保存）——客户端回报坐标，这里复核
@@ -102,22 +102,21 @@ public final class PaintingQuest {
     public static final int HIGHLIGHT_COLOR = 0xFFA53C;
 
     /**
-     * 第 248 项（用户 10/1 收尾）：<b>这张地图要不要发绘画任务的"硬开关"</b>——
-     * 写在宿主地图自己的禁用任务名单（{@code AreasWorldComponent#disabledTasks}）里的条目名。
+     * 2.2.7（用户 10/29）：绘画任务改成<b>场景任务</b>——写在地图场景任务启用名单
+     * （{@code AreasSettings#enableSceneTask}，地图 JSON 根级 {@code enableSceneTask}）里的条目名。
      *
-     * <p>用户口径："我觉得使用硬开关更合适……毕竟我很难保证会不会有地图是，有画板作为装饰，
-     * 但是不希望画板是任务方块。" 所以判据不再靠"扫到画板就发"，而是<b>和别的任务完全一样</b>：
-     * 默认会发，不想要的地图在自己的禁用名单里写上 {@code PAINTING}（大小写不敏感，
-     * 也接受 {@code mozzarella:painting} 这种带命名空间的写法）。</p>
+     * <p>和宿主自己的场景任务（取暖、清扫灰尘、祷告……）同一个规矩：<b>默认不发</b>，
+     * 只有地图把 {@code PAINTING} 写进启用名单才发（大小写不敏感，也接受 {@code mozzarella:painting}）。
+     * 写法：{@code /sre:area_manager set enableSceneTask add PAINTING}，或直接改地图 JSON。
+     * 宿主地图介绍里的"启用的场景任务"会按 {@code scene_task.noellesroles.painting} 显示它的名字。</p>
      *
-     * <p>名单入口与宿主判定同源：宿主 {@code SREPlayerTaskComponent#generateTaskInternal()} 里那句
-     * {@code if (disabledTasks.contains(task.name())) continue;}，其 {@code disabledTasks} 就是
-     * {@code AreasWorldComponent#getDisabledTasks()}。我们读的是同一份，只是关的是我们自己这条。</p>
+     * <p>2.2.6 及之前是常规任务：默认就发，地图在禁用任务名单（{@code disabledTasks}）里写
+     * {@code PAINTING} 才关。那条禁用名单现在不再看——没启用就不发，已经足够。</p>
      */
-    public static final String DISABLE_FLAG = "PAINTING";
+    public static final String SCENE_TASK_FLAG = "PAINTING";
 
     /** 同一个开关的带命名空间写法（顺手接受，免得有人照抄我们的任务 id 写进去）。 */
-    private static final String DISABLE_FLAG_NAMESPACED = "mozzarella:painting";
+    private static final String SCENE_TASK_FLAG_NAMESPACED = "mozzarella:painting";
 
     private static Block easel;
     private static Block easelWithCanvas;
@@ -193,8 +192,8 @@ public final class PaintingQuest {
      * </ul>
      *
      * <p><b>本局发不发由两条判据决定（见 {@link #paintingEnabled()}）</b>：
-     * ① 这张地图的禁用任务名单里没有 {@link #DISABLE_FLAG}（硬开关，和宿主禁别的任务同一份名单）；
-     * ② 本局确实扫到 ≥1 个画板（兜底——名单没禁、可地图上没画板时，发了也是做不完的任务）。
+     * ① 这张地图的场景任务启用名单里有 {@link #SCENE_TASK_FLAG}（场景任务，默认不发）；
+     * ② 本局确实扫到 ≥1 个画板（兜底——启用了、可地图上没画板时，发了也是做不完的任务）。
      * 另外这里是"先扫后发"的补扫点（宿主第一次刷任务可能比我们那趟 20 tick 的扫描还早）。</p>
      *
      * <p>为什么由 mixin 只改<b>抽签那一处</b>的入参，而不是去改 {@code Task#getAvailableTasksList()} 本身：
@@ -224,9 +223,9 @@ public final class PaintingQuest {
      *
      * <p>两条判据，缺一不发：</p>
      * <ol>
-     *   <li><b>硬开关</b>：这张地图的禁用任务名单里<b>没有</b> {@link #DISABLE_FLAG} ——读的是宿主
-     *       {@code AreasWorldComponent#getDisabledTasks()}，和它禁 {@code DRINK}/{@code EAT} 用的是同一份名单；</li>
-     *   <li><b>画板兜底</b>：本局确实扫到 ≥1 个画板 ——名单没禁、可地图上一个画板都没有时，
+     *   <li><b>场景任务开关</b>：这张地图的场景任务启用名单里<b>有</b> {@link #SCENE_TASK_FLAG} ——读的是宿主
+     *       {@code AreasWorldComponent#getEnabledSceneTasks()}，和它启用取暖、祷告等场景任务用的是同一份名单；</li>
+     *   <li><b>画板兜底</b>：本局确实扫到 ≥1 个画板 ——启用了、可地图上一个画板都没有时，
      *       发了也是一条做不完的任务，所以干脆不发。</li>
      * </ol>
      */
@@ -234,41 +233,34 @@ public final class PaintingQuest {
         if (paintingEnabledThisRound != null) {
             return paintingEnabledThisRound;
         }
-        boolean disabledByMap = disabledByMapFlag();
+        if (roundLevel == null) {
+            return false; // 还没开局：读不到地图设置，不判（也不记住结果，开局后再判）
+        }
+        boolean enabledByMap = enabledBySceneTaskList();
         boolean hasEasels = !easels.isEmpty();
-        boolean enabled = !disabledByMap && hasEasels;
+        boolean enabled = enabledByMap && hasEasels;
         paintingEnabledThisRound = enabled;
         // 一行把两条判据都摊开，方便用户自查（每局只打一次）
         MozzarellaMod.LOGGER.info(
-                "Painting quest this round: map disables '{}' = {}, easels found = {} -> {}",
-                DISABLE_FLAG, disabledByMap, easels.size(),
+                "Painting quest this round: map enables scene task '{}' = {}, easels found = {} -> {}",
+                SCENE_TASK_FLAG, enabledByMap, easels.size(),
                 enabled ? "added to the task pool" : "not offered");
         return enabled;
     }
 
-    /** 地图的禁用任务名单里有没有 {@link #DISABLE_FLAG}（大小写不敏感，也认带命名空间的写法）。 */
-    private static boolean disabledByMapFlag() {
-        if (roundLevel == null) {
-            return false; // 还没开局：读不到地图设置，交给"扫到几个画板"那一条把关
-        }
+    /** 地图的场景任务启用名单里有没有 {@link #SCENE_TASK_FLAG}（大小写不敏感，也认带命名空间的写法）。 */
+    private static boolean enabledBySceneTaskList() {
         io.wifi.starrailexpress.cca.AreasWorldComponent areas =
                 io.wifi.starrailexpress.cca.AreasWorldComponent.KEY.get(roundLevel);
         if (areas == null) {
             return false;
         }
-        // 4.4.5（宿主 API 变动）：地图设定整体挪进了 AreasSettings，AreasWorldComponent#getDisabledTasks()
-        // 已经不存在，现在直接读公开字段 areasSettings.disabledTasks（宿主的 SREPlayerTaskComponent 也是这么读的）。
-        java.util.Set<String> disabled =
-                areas.areasSettings == null ? null : areas.areasSettings.disabledTasks;
-        if (disabled == null) {
-            return false;
-        }
-        for (String entry : disabled) {
+        for (String entry : areas.getEnabledSceneTasks()) {
             if (entry == null) {
                 continue;
             }
             String name = entry.trim();
-            if (name.equalsIgnoreCase(DISABLE_FLAG) || name.equalsIgnoreCase(DISABLE_FLAG_NAMESPACED)) {
+            if (name.equalsIgnoreCase(SCENE_TASK_FLAG) || name.equalsIgnoreCase(SCENE_TASK_FLAG_NAMESPACED)) {
                 return true;
             }
         }

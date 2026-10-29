@@ -1685,6 +1685,7 @@
   "message.mozzarella.nikaido_hiro.deja_vu_strong": "……不应该继续向前了",
   "screen.mozzarella.hiro_phone.title": "玩家信息记录",
   "task.mozzarella.painting": "画板作画",
+  "scene_task.noellesroles.painting": "画板作画",
   "screen.mozzarella.painting.title": "画板",
   "screen.mozzarella.painting.progress": "已填满 %s / %s",
   "screen.mozzarella.painting.hint": "左键拖动上色，右键擦除；把 16×16 的格子半数填满以完成",

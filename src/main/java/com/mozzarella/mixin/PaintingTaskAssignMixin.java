@@ -20,8 +20,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * <ol>
  *   <li><b>把 {@code Task.CUSTOM} 加进这次抽签的候选池</b>：{@code @Redirect} 掉
  *       {@code generateTaskInternal()} 里那句 {@code Task.getAvailableTasksList()}。
- *       之后权重（{@code 1 / timesGotten}）、情绪加权、地图禁用名单、职业 {@code canRefreshTask}、
- *       "手上已有就不再抽"——全是宿主自己的代码在跑。</li>
+ *       之后权重（{@code 1 / timesGotten}）、情绪加权、职业 {@code canRefreshTask}、
+ *       "手上已有就不再抽"——全是宿主自己的代码在跑。
+ *       2.2.7 起绘画任务是<b>场景任务</b>：只有地图的场景任务启用名单里有 {@code PAINTING} 才会加进池子
+ *       （判定在 {@link PaintingQuest#taskPoolWithPainting}）。之所以仍挂在常规任务这一轮而不是宿主的
+ *       场景任务那一轮：那一轮按 {@code task.name()} 查启用名单，我们这条在宿主眼里叫 {@code CUSTOM}，
+ *       放进去会被筛掉。</li>
  *   <li><b>抽中 {@code CUSTOM} 时产出我们的任务实例</b>：{@code @Inject} 到
  *       {@code createTaskInstance(Task)} 的 HEAD。宿主抽到类型后调的是这个方法（一个 switch 表达式），
  *       而 {@code CUSTOM} 在那里落到 {@code default -> null}——它<b>不用</b>枚举里的
