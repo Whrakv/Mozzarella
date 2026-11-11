@@ -1043,18 +1043,19 @@ public class MozzarellaMod implements ModInitializer {
      * 见 {@link com.mozzarella.role.NikaidoHiroLogic}、{@link com.mozzarella.role.HiroIntel}。
      */
     private void registerNikaidoHiro() {
-        io.wifi.starrailexpress.api.SRERole hiro =
-                TMMRoles.registerRole(new com.mozzarella.role.NikaidoHiroRole());
-        com.mozzarella.role.NikaidoHiroLogic.register(hiro);
-
-        // 手机界面（S2C）：服务端把「上周目」的快照整块发给本人
+        // ⚠️ 顺序很重要：所有 payload 类型必须在**挂接收器之前**注册（Fabric 的
+        // registerGlobalReceiver 会校验类型已注册，顺序反了会在模组初始化时直接抛异常、服务端起不来）。
+        // 2.4.1 的 2.4.2 修复：这里原先是"先 NikaidoHiroLogic.register（内含 C2S 接收器）再注册类型"，正好踩中。
         PayloadTypeRegistry.playS2C().register(
                 com.mozzarella.network.HiroPhonePayload.TYPE,
                 com.mozzarella.network.HiroPhonePayload.CODEC);
-        // 2.4.1 存活状况查询（C2S）：客户端上报"我看见谁的尸体 / 看见谁还活着"
         PayloadTypeRegistry.playC2S().register(
                 com.mozzarella.network.HiroSightPayload.TYPE,
                 com.mozzarella.network.HiroSightPayload.CODEC);
+
+        io.wifi.starrailexpress.api.SRERole hiro =
+                TMMRoles.registerRole(new com.mozzarella.role.NikaidoHiroRole());
+        com.mozzarella.role.NikaidoHiroLogic.register(hiro);
     }
 
     /**
