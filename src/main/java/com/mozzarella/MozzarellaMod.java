@@ -1069,7 +1069,7 @@ public class MozzarellaMod implements ModInitializer {
                 ResourceLocation.fromNamespaceAndPath(MOD_ID, "main"),
                 FabricItemGroup.builder()
                         .title(Component.translatable("itemGroup.mozzarella.main"))
-                        .icon(() -> new ItemStack(Items.BAKED_POTATO))
+                        .icon(() -> new ItemStack(ModItems.MOZZARELLA_BUN))
                         .displayItems((params, output) -> {
                             // ========== ① 职业特色物品：按职业分组，平民 → 中立 → 杀手 ==========
 
@@ -1134,6 +1134,8 @@ public class MozzarellaMod implements ModInitializer {
                             output.accept(com.mozzarella.item.RienFuriosoItem.INSTANCE);
                             // 任务食物：汉堡是古怪神探【天降之物】发的普通食物，无附加效果
                             output.accept(ModItems.HAMBURGER);
+                            // 2.4.8：马苏里拉奶酪包（与面包同级的食物，也可完成"吃点东西"任务）
+                            output.accept(ModItems.MOZZARELLA_BUN);
                             // 地图作者工具（原挂原版【管理员用品】，第 230 项起只在这里出现）
                             output.accept(com.mozzarella.block.ModBlocks.ELEVATOR_ITEM);
                             output.accept(com.mozzarella.block.ModBlocks.ELEVATOR_BINDING_TOOL);

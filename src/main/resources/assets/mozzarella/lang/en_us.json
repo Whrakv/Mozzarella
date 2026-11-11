@@ -373,6 +373,8 @@
   "item.mozzarella.qiaolezi": "Qiaolezi",
   "item.mozzarella.hamburger": "Hamburger",
   "item.mozzarella.hamburger.desc": "Plain food with no extra effects.\nEating one fulfills the 「eat something」 quest; it is also what the Eccentric Detective's [Gift From Above] hands out.",
+  "item.mozzarella.mozzarella_bun": "Mozzarella Bun",
+  "item.mozzarella.mozzarella_bun.desc": "A warm cheese bun; restores the same hunger and saturation as bread.\nEating one fulfills the 「eat something」 quest.",
   "item.mozzarella.qiaolezi.desc1": "\"Sweet youthful energy, together with Qiaolezi.\"",
   "item.mozzarella.qiaolezi.desc2": "Can fulfill the \"eat something\" quest.",
   "item.mozzarella.grapple_hook": "Grapple Hook",

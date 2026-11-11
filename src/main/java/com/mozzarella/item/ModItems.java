@@ -43,6 +43,16 @@ public class ModItems {
                     .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6f).build()),
                     "item.mozzarella.hamburger.desc"));
 
+    /**
+     * 2.4.8【马苏里拉奶酪包】——饱食度与饱和度<b>与面包完全相同</b>（面包 = nutrition 5 / saturationModifier 0.6，
+     * 即 5 点饱食、6.0 饱和度），吃完照常完成"吃点东西"任务（任务判定走宿主对"吃"这一动作的统计，
+     * 与【汉堡】、【巧乐兹】同一条路，所以本物品不需要额外代码）。
+     */
+    public static final Item MOZZARELLA_BUN = register("mozzarella_bun",
+            new DescItem(new Item.Properties().stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6f).build()),
+                    "item.mozzarella.mozzarella_bun.desc"));
+
     // ==================== 三四（小骑士）的开局武器（整合自 Whrakv's Extra Roles）====================
 
     /** 【钩锁】——右键抛钩，命中后把自己拉过去；三四开局携带。 */
