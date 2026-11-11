@@ -12,10 +12,12 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * 服务端 → 客户端：命运少女右键【命运的指引】后，把<b>可以邀请的杀手名单</b>推给她开选择窗口。
+ * 服务端 → 客户端：命运少女右键【命运的指引】后，把<b>可以选择的存活玩家名单</b>推给她开选择窗口
+ * （2.4.0 起要选 2 人；名单含她自己，"她的 + 杀手队友"那条例外流程需要先选中她本人）。
  *
- * <p>名单由服务端算（宿主 {@code isKillerTeam}：杀手阵营 + 杀手方中立、存活、非自己），
- * 客户端只负责画和点；点完回 {@link HaiqingGuidanceSelectPayload}，服务端还会再校验一遍。</p>
+ * <p>名单由服务端算（{@code GameUtils.isPlayerAliveAndSurvival} 的存活玩家），
+ * 客户端只负责画和点；点完回 {@link HaiqingGuidanceSelectPayload}（两个 UUID），服务端还会再校验一遍
+ * （存活 / 阵营互斥矩阵 / 是否走旧版邀请函）。</p>
  */
 public record OpenHaiqingGuidanceSelectPayload(List<Entry> candidates) implements CustomPacketPayload {
 

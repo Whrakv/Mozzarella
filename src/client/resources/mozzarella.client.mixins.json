@@ -31,7 +31,6 @@
     "GreatswordChargeAnimationMixin",
     "GreatswordSteadyPoseMixin",
     "HaiqingKnifeSoundMixin",
-    "HaiqingSkillNameMixin",
     "HeartRacingFovMixin",
     "HoushouMargoTraceCandidateMixin",
     "HoushouMargoTraceInstinctMixin",

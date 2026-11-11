@@ -710,6 +710,18 @@ public class MozzarellaConfig implements ConfigData {
     public int haiqingFakeRevolverPrice = 80;
 
     /**
+     * 命运少女商店：【宿命回响·追加次数】售价（金币）。默认 120（2.4.0 新增），0 = 不上架。
+     *
+     * <p>买下<b>即生效</b>：直接走 {@code HaiqingState#addSwap()}（与"互换身份"同一个次数容器），
+     * 【宿命回响】可用次数 <b>+1</b>；不发道具、不消耗、不占背包，也不设购买冷却（有钱就能一直买）。</p>
+     */
+    @ConfigEntry.Category("haiqing")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 1000)
+    public int haiqingEchoBuyPrice = 120;
+
+    /**
      * 【命运的指引】互换时是否连金币一起交换。默认关（只换职业与整包物品，金币各自保留，为 1.6.28.0 之前的既有行为）。
      * 开启后双方的余额也对调——互换即完整接手对方的处境。
      */
@@ -725,12 +737,12 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
     public int haiqingSwapItemLockSeconds = 5;
 
-    /** 【宿命回响】标记后，被标记玩家多久后得知自己被标记（秒）。默认 66。 */
+    /** 【宿命回响】标记后，被标记玩家多久后得知自己被标记（秒）。默认 30（2.4.0 由 66 下调）。 */
     @ConfigEntry.Category("haiqing")
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 0, max = 300)
-    public int haiqingMarkRevealSeconds = 66;
+    public int haiqingMarkRevealSeconds = 30;
 
     /** 【宿命回响】每有一名被标记玩家连锁死亡，命运少女获得的金币。默认 30。 */
     @ConfigEntry.Category("haiqing")
@@ -826,7 +838,7 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 1, max = 256)
-    public int soyokokodaBulletCount = 64;
+    public int soyokokodaBulletCount = 34;
 
     /** 【免疫】技能花费的金币。默认 343。 */
     @ConfigEntry.Category("soyokokoda")
@@ -1837,12 +1849,24 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 0, max = 5)
     public int badSoyokokodaHeldSlownessLevel = 1;
 
-    /** 用狙击枪击杀之后，枪要冷却多久（秒）。默认 60。0 = 不额外冷却（只剩宿主那 4 秒）。 */
+    /** 用狙击枪击杀之后，枪要冷却多久（秒）。默认 30。0 = 不额外冷却（只剩宿主那 4 秒）。 */
     @ConfigEntry.Category("bad_soyokokoda")
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 0, max = 300)
-    public int badSoyokokodaKillCooldownSeconds = 60;
+    public int badSoyokokodaKillCooldownSeconds = 30;
+
+    /**
+     * 2.4.6：一枪<b>多杀</b>时，每多击杀 1 人追加的冷却（秒）。默认 10。
+     *
+     * <p>用户在 2.4.6 的口径："如若使用特殊弹药同时击杀多名玩家，则每多击杀一名玩家就增加 10 秒冷却。"
+     * 实际冷却 = {@link #badSoyokokodaKillCooldownSeconds} + 本项 ×（本枪击杀数 − 1）。</p>
+     */
+    @ConfigEntry.Category("bad_soyokokoda")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
+    public int badSoyokokodaMultiKillCooldownBonusSeconds = 10;
 
     /** 普通马格南开火后自身高亮几秒（全场穿墙可见）。默认 3。0 = 不高亮。 */
     @ConfigEntry.Category("bad_soyokokoda")
@@ -2764,7 +2788,7 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 0, max = 2000)
-    public int tonoHannaBroomPrice = 100;
+    public int tonoHannaBroomPrice = 75;
 
     /**
      * 商店里【为扫帚附魔】的价格。默认 250。0 = 不上架。
@@ -2776,7 +2800,7 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 0, max = 2000)
-    public int tonoHannaBroomEnchantPrice = 250;
+    public int tonoHannaBroomEnchantPrice = 125;
 
     /** 持魔法扫帚飘浮时，能把多少格内最近的一名玩家一起抬起来。默认 2。0 = 关掉连带。 */
     @ConfigEntry.Category("tono_hanna")

@@ -147,6 +147,30 @@ public class HaiqingRole extends NormalRole {
                             && HaiqingTrauma.exciteAll(sp.getServer()),
                     cfg.haiqingTraumaExciteCooldownSeconds));
         }
+        // 【宿命回响·追加次数】（2.4.0）：花 haiqingEchoBuyPrice（默认 120）金币把【宿命回响】的
+        // 使用次数 +1，买下即生效、不发道具、不占背包；不设购买冷却（有钱就能一直买）。
+        // 次数走与"互换身份"同一个入口 HaiqingState#addSwap()，所以 HUD 的 ×N 立刻 +1。
+        if (cfg.haiqingEchoBuyPrice > 0) {
+            net.minecraft.world.item.ItemStack icon =
+                    net.minecraft.world.item.Items.ECHO_SHARD.getDefaultInstance();
+            icon.set(net.minecraft.core.component.DataComponents.ITEM_NAME,
+                    net.minecraft.network.chat.Component.translatable("item.mozzarella.haiqing_echo"));
+            entries.add(ModShopEntries.instantAction(icon, cfg.haiqingEchoBuyPrice,
+                    ShopEntry.Type.TOOL,
+                    p -> {
+                        if (!(p instanceof net.minecraft.server.level.ServerPlayer sp)) {
+                            return false;
+                        }
+                        HaiqingState.get().addSwap();
+                        // 立刻把新次数推到技能栏（echo_swaps 也决定 maxCharges，refreshHud 幂等）
+                        com.mozzarella.skill.DestinyEchoSkill.refreshHud(sp);
+                        sp.displayClientMessage(net.minecraft.network.chat.Component
+                                .translatable("message.mozzarella.haiqing.echo_refreshed")
+                                .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE), true);
+                        return true;
+                    },
+                    0));
+        }
         return entries;
     }
 }

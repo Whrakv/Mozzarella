@@ -220,6 +220,19 @@ public final class BadSoyokokodaLogic {
             // 这里只统计命中请求供日志使用，代偿与收益等实际死亡事件确认。
             hitRequests += BadSoyokokodaExplosion.detonate(player, level, blastAt);
         }
+        // 2.4.6：击杀冷却按"这一枪总共放倒几人"结算 = 基础 + 每多杀 1 人的追加（默认 30 + 10×n）。
+        // 原先是在 resolveHit 里每杀一个人调一次 addCooldown —— 多杀时后一次会把前一次覆盖掉，
+        // 于是串/炸死三个和杀一个的冷却完全一样。现在挪到整枪结算之后按总数算一次。
+        if (hitRequests > 0 && !player.isCreative() && !LooseSoyokokodaRole.isLooseSoyokokoda(player)) {
+            MozzarellaConfig killCfg = MozzarellaConfig.get();
+            int base = Math.max(0, killCfg.badSoyokokodaKillCooldownSeconds);
+            int bonus = Math.max(0, killCfg.badSoyokokodaMultiKillCooldownBonusSeconds)
+                    * Math.max(0, hitRequests - 1);
+            int cooldown = base + bonus;
+            if (cooldown > 0) {
+                player.getCooldowns().addCooldown(TMMItems.SNIPER_RIFLE, cooldown * 20);
+            }
+        }
         // Only FINAL_EVENT confirms a kill. The host can settle death after killPlayer returns,
         // and its alive predicate also includes special spectator states; neither is a shot result.
         if (!LooseSoyokokodaRole.isLooseSoyokokoda(player)) {
@@ -394,12 +407,6 @@ public final class BadSoyokokodaLogic {
         // 这里<b>不</b>走宿主那条"打中平民就掉左轮 + 理智清零"——那是特警的误杀惩罚，
         // 凑so 是杀手，杀平民正是他的活。
         GameUtils.killPlayer(victim, true, player, GameConstants.DeathReasons.SNIPER_RIFLE);
-
-        int cooldown = Math.max(0, cfg.badSoyokokodaKillCooldownSeconds);
-        // 亡命凑so（1.13）：击杀后也没有 1 分钟冷却
-        if (cooldown > 0 && !player.isCreative() && !LooseSoyokokodaRole.isLooseSoyokokoda(player)) {
-            player.getCooldowns().addCooldown(TMMItems.SNIPER_RIFLE, cooldown * 20);
-        }
         return true;
     }
 
