@@ -281,6 +281,11 @@ public class ModItems {
             }
         }
 
+        // 2.4.7：伪造家的初始道具【欺诈】同样"手持时他人不可见"（用户点名，和防御药剂那批一致）。
+        if (!io.wifi.starrailexpress.index.TMMItems.INVISIBLE_ITEMS.contains(DECEPTION)) {
+            io.wifi.starrailexpress.index.TMMItems.INVISIBLE_ITEMS.add(DECEPTION);
+        }
+
         // 大地之鞭的蓄力视觉：宿主用 ChargeableItemRegistry 决定"哪些物品有蓄力条"，
         // 命中后 StaminaRenderer 会画蓄力进度条，蓄满那一刻还会把屏幕边缘红色提示点亮
         // （各 StaminaXxxRenderer 在 chargePercentage >= 1 时置 screenRedEffectStartTime）。
