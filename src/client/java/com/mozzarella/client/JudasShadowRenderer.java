@@ -95,6 +95,20 @@ public final class JudasShadowRenderer {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
+        // 2.4.0【不可隔墙目击】：影子是贴地的一片，必须让<b>深度测试</b>挡住它——
+        // 墙、地板、列车门挡在前面时这片就不该出现。只关深度写入（depthMask=false），
+        // 因为一片半透明贴地面的东西写深度会把它后面的水/烟/粒子剔掉。
+        //
+        // 刻意<b>不用</b>射线视线判定：射线会被方块形状与吸附点搞出假阴性，而假阴性意味着
+        // "人看不见但他仍能被打"——那正是需求点名的漏洞。深度测试是"看得见"与"能不能被看见"
+        // 天然一致的判据，且与 Sodium/Iris 无关（那是 GL 状态，不走它们的事件）。
+        boolean occluded = com.mozzarella.config.MozzarellaConfig.get().judasShadowOccludedByWalls;
+        if (occluded) {
+            RenderSystem.enableDepthTest();
+            RenderSystem.depthFunc(org.lwjgl.opengl.GL11.GL_LEQUAL);
+        } else {
+            RenderSystem.disableDepthTest();
+        }
         // 半透明贴地面片：不写深度，免得和地面互相剔除。
         RenderSystem.depthMask(false);
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
@@ -112,6 +126,7 @@ public final class JudasShadowRenderer {
         BufferUploader.drawWithShader(buffer.buildOrThrow());
 
         RenderSystem.depthMask(true);
+        RenderSystem.enableDepthTest();
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
         poseStack.popPose();

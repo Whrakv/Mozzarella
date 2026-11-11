@@ -571,31 +571,37 @@ public class MozzarellaMod implements ModInitializer {
     }
 
     /**
-     * 堕化犹大（tainted_judas）：杀手阵营，核心是【暗仪刺刀】的遁影形态。
+     * 噬影者（role id 仍是 tainted_judas，2026/11 改名）：杀手阵营，
+     * 核心是【暗仪刺刀】的遁影形态。
      * 见 {@link com.mozzarella.role.JudasRole} 与 {@link com.mozzarella.role.JudasShadow}。
      */
     private void registerJudas() {
         SRERole judas = TMMRoles.registerRole(new com.mozzarella.role.JudasRole());
         // 【遁影】技能键开关（1.13 新增入口，右键蓄力保留）：手持刺刀按技能键进/出遁影。
         com.mozzarella.role.JudasShadowSkill.register(judas);
-        // 遁影期间的接触判定、黑烟区域。
+        // 遁影期间的接触判定、禁锢、噬影 debuff 计时。
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK
                 .register(com.mozzarella.role.JudasShadow::serverTick);
+        // 2.4.0：被禁锢者不能说话 / 不能使用物品（宿主效果 + Fabric 事件双管）。
+        com.mozzarella.role.JudasCaptiveLock.register();
         // 暗仪刺刀左键击退。
         com.mozzarella.role.JudasBayonetKnockback.register();
         // 遁影状态广播（隐形判定跑在别人客户端上，原版效果不会同步过去）。
         net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C().register(
                 com.mozzarella.network.JudasShadowStatePayload.TYPE,
                 com.mozzarella.network.JudasShadowStatePayload.CODEC);
-        // 暗影标记层数（只发给犹大本人，用于直觉预警着色）。
+        // 噬影层数（发给噬影者本人做直觉预警，也发给被噬影者本人算体力上限）。
         net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C().register(
                 com.mozzarella.network.JudasMarkSyncPayload.TYPE,
                 com.mozzarella.network.JudasMarkSyncPayload.CODEC);
-        // 被标记者被别的杀手做掉 → 犹大分赃（判定见 JudasShadow#onPlayerDeath）。
+        // 被标记者被别的杀手做掉 → 噬影者分赃（判定见 JudasShadow#onPlayerDeath）。
         io.wifi.starrailexpress.event.OnPlayerDeathWithKiller.EVENT
                 .register(com.mozzarella.role.JudasShadow::onPlayerDeath);
         io.wifi.starrailexpress.event.OnGameStarted.EVENT
                 .register(com.mozzarella.role.JudasShadow::reset);
+        // 2.4.0：对局结束后也把噬影留下的缓慢摘干净（结算界面里还看得到人）。
+        io.wifi.starrailexpress.event.OnGameEnd.EVENT
+                .register((level, cca) -> com.mozzarella.role.JudasMarkDebuff.clearAll(level));
     }
 
     /**

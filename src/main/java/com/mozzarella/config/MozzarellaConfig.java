@@ -1491,19 +1491,12 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 0, max = 50)
     public int judasBirthrightTouchBonus = 5;
 
-    /** 暗影标记致死所需层数。默认 3。 */
+    /** 噬影致死所需层数。默认 3。 */
     @ConfigEntry.Category("judas")
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 1, max = 10)
     public int judasMarksToKill = 3;
-
-    /** 持有长子名分时的致死层数。默认 2。 */
-    @ConfigEntry.Category("judas")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 1, max = 10)
-    public int judasBirthrightMarksToKill = 2;
 
     /** 暗仪刺刀左键的击退等级。默认 1。 */
     @ConfigEntry.Category("judas")
@@ -1511,20 +1504,6 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 0, max = 5)
     public int judasBayonetKnockback = 1;
-
-    /** 长子名分黑烟的持续时间（秒）。默认 3。 */
-    @ConfigEntry.Category("judas")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 1, max = 30)
-    public int judasSmokeSeconds = 3;
-
-    /** 长子名分黑烟的半径（格）。默认 3。 */
-    @ConfigEntry.Category("judas")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 1, max = 16)
-    public int judasSmokeRadius = 3;
 
     /** 被标记者被<b>其他杀手</b>击杀时，堕化犹大获得的金币。默认 50，设为 0 关闭。 */
     @ConfigEntry.Category("judas")
@@ -1588,6 +1567,178 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 1, max = 80)
     public int judasShadowBorderThickness = 14;
+
+    // ---------- 2.4.0 噬影者改版（堕化犹大 → 噬影者）----------
+
+    /**
+     * 遁影状态下的<b>视角高度</b>，按站姿 eyeHeight 的百分比算。默认 75（＝降到原来的四分之三）。
+     *
+     * <p>只动眼睛高度，<b>判定箱照旧贴地 0.6 高</b>——"能被打中的那块"不跟着变，
+     * 见 {@code JudasPoseMixin} 与 {@code JudasEyeHeightMixin} 的注释。</p>
+     */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 10, max = 100)
+    public int judasShadowEyeHeightPercent = 75;
+
+    /**
+     * 刺刀三个事件音（起手 / 噬影到人 / 收尾）的<b>传播半径</b>，单位格。默认 8 格。
+     *
+     * <p>原版"可变范围音效"的传播半径等于 {@code 16 × 音量}，所以缩小范围只能靠降音量实现
+     * ——"范围变小但一样响"在原版声音系统里做不到（详见 {@code JudasShadow#playBayonetSound}）。</p>
+     *
+     * <p>这一项再乘上 {@link #judasBayonetSoundVolume} 的百分比，两者是串联关系。</p>
+     */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 32)
+    public int judasSoundRangeBlocks = 8;
+
+    /** 遁影收尾的冷却是否按"本次噬影人数 / 场上杀手数"动态浮动。默认开。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean judasCooldownDynamicEnabled = true;
+
+    /** 动态冷却：本次噬影人数<b>少于</b>该值时减冷却。默认 3。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 10)
+    public int judasCooldownFewThreshold = 3;
+
+    /** 动态冷却：人数过少时<b>减</b>多少秒。默认 5。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
+    public int judasCooldownFewVictimsSeconds = 5;
+
+    /** 动态冷却：本次噬影人数<b>多于</b>该值时加冷却。默认 4。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 10)
+    public int judasCooldownManyThreshold = 4;
+
+    /** 动态冷却：人数过多时<b>加</b>多少秒。默认 5。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
+    public int judasCooldownManyVictimsSeconds = 5;
+
+    /** 动态冷却：场上没有其他杀手时<b>减</b>多少秒。默认 5。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
+    public int judasCooldownSoloKillerSeconds = 5;
+
+    /** 噬影层数是否施加永久缓慢。默认开（1 层缓慢 I、2 层缓慢 II）。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean judasMarkSlowEnabled = true;
+
+    /** 每 1 层噬影削减的体力上限百分比。默认 20（1 层 −20%、2 层 −40%）。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 50)
+    public int judasMarkStaminaPenaltyPercentPerMark = 20;
+
+    /** 体力上限削减的上限百分比（防止配置叠出 0 上限）。默认 40。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
+    public int judasMarkMaxStaminaPenaltyPercent = 40;
+
+    /** 被禁锢的玩家脚下是否持续冒黑色粒子。默认开。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean judasCaptiveParticlesEnabled = true;
+
+    /** 被禁锢的玩家脚下每刻撒几颗黑色粒子。默认 2，0 = 不冒。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 8)
+    public int judasCaptiveParticleRate = 2;
+
+    /** 被禁锢的玩家是否无法发送聊天消息。默认开。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean judasCaptiveBlockChat = true;
+
+    /** 被禁锢的玩家是否无法使用物品 / 攻击。默认开（同时套上宿主的失语与禁物品效果）。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean judasCaptiveBlockItems = true;
+
+    /** 持有长子名分时，遁影期间是否给自身附近的玩家施加失明。默认开。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean judasBirthrightBlindEnabled = true;
+
+    /** 长子名分失明光环的半径（格）。默认 15。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 32)
+    public int judasBirthrightBlindRadius = 15;
+
+    /** 长子名分失明光环每次刷新的时长（秒）。默认 2（每刻续期，所以是"持续失明"）。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 10)
+    public int judasBirthrightBlindSeconds = 2;
+
+    /** 长子名分失明光环是否也糊住杀手阵营（默认否：自己人不盲）。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean judasBirthrightBlindIncludeKillerTeam = false;
+
+    /** 持有长子名分时，每噬影 1 名玩家追加的对局时间（秒）。默认 10。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
+    public int judasBirthrightMarkTimeBonusSeconds = 10;
+
+    /** 手持暗仪刺刀时是否把皮肤换成「里犹大」。默认开（只对噬影者本人生效）。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean judasSkinReplacementEnabled = true;
+
+    /** 遁影期间是否画拖尾。默认开。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean judasShadowTrailEnabled = true;
+
+    /** 拖尾的每刻采样点数。默认 4，越大越浓。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 12)
+    public int judasShadowTrailDensity = 4;
+
+    /** 遁影的影子是否被墙挡住（关掉 = 回到"隔墙可见"，仅调试用）。默认开。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean judasShadowOccludedByWalls = true;
 
     // ==================== 伪造家（faker）====================
 

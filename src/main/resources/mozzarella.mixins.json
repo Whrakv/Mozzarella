@@ -53,6 +53,7 @@
     "JudasEyeHeightMixin",
     "JudasPoseMixin",
     "JudasReleaseSwallowMixin",
+    "JudasStaminaCapMixin",
     "KoishiKnifeCooldownMixin",
     "LooseCrowbarCooldownMixin",
     "LivingEntityUseItemAccessor",

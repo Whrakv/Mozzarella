@@ -1,6 +1,6 @@
 {
 	"parent": "minecraft:item/handheld",
 	"textures": {
-		"layer0": "mozzarella:item/shadow_bayonet"
+		"layer0": "mozzarella:item/shadow_bayonet_held"
 	}
 }

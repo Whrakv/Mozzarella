@@ -14,6 +14,7 @@ import com.mozzarella.network.JudasMarkSyncPayload;
 import com.mozzarella.network.JudasShadowStatePayload;
 
 import io.wifi.starrailexpress.cca.SREArmorPlayerComponent;
+import io.wifi.starrailexpress.cca.SREGameTimeComponent;
 import io.wifi.starrailexpress.cca.SREGameWorldComponent;
 import io.wifi.starrailexpress.game.GameUtils;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -32,7 +33,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.agmas.noellesroles.init.ModEffects;
-import org.agmas.noellesroles.packet.CreateClientSmokeAreaPacket;
 
 /**
  * 堕化犹大的【遁入暗影】形态与暗影标记系统。
@@ -65,14 +65,8 @@ public final class JudasShadow {
      */
     private static final Set<UUID> PENDING_USE = new HashSet<>();
 
-    /** 暗影标记：玩家 UUID → 层数。 */
+    /** 暗影标记（噬影）：玩家 UUID → 层数。 */
     private static final Map<UUID, Integer> marks = new HashMap<>();
-
-    /** 黑烟区域：中心 + 失效时刻。 */
-    private static final Map<UUID, Smoke> smokes = new HashMap<>();
-
-    private record Smoke(double x, double y, double z, long expireAt) {
-    }
 
     /** 暗影标记致死的死亡原因。 */
     public static final ResourceLocation SHADOW_DEATH_REASON =
@@ -251,7 +245,12 @@ public final class JudasShadow {
      */
     private static void playBayonetSound(net.minecraft.world.entity.Entity at,
             net.minecraft.sounds.SoundEvent sound) {
-        float volume = Math.max(0, MozzarellaConfig.get().judasBayonetSoundVolume) / 100.0F;
+        MozzarellaConfig cfg = MozzarellaConfig.get();
+        // 2.4.0：音效传播范围独立成项。原版可变范围音效的传播半径 = 16 × 音量，
+        // 所以"半径（格）÷16"就是基础音量，再乘既有的音量百分比——两项串联。
+        // 这也是原版声音系统的硬限制：想"范围更小但一样响"得逐人发 ClientboundSoundPacket，本版不做。
+        float volume = Math.max(0, cfg.judasSoundRangeBlocks) / 16.0F
+                * (Math.max(0, cfg.judasBayonetSoundVolume) / 100.0F);
         if (volume <= 0f || !(at.level() instanceof ServerLevel level)) {
             return;
         }
@@ -358,15 +357,15 @@ public final class JudasShadow {
             }
             victim.removeEffect(ModEffects.MOVE_BANED);
             victim.removeEffect(ModEffects.TURN_BANED);
+            // 2.4.0：禁锢解除——物品/攻击与语音的封锁一并摘掉（只摘我们自己套的那两份，
+            // 别人给的同类效果由宿主效果栈自己管，removeEffect 按效果 id 摘，不会误伤）。
+            victim.removeEffect(ModEffects.USED_BANED);
+            victim.removeEffect(ModEffects.VOICE_SILENCE);
             victim.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
             if (blindTicks > 0) {
                 applyBlind(victim, blindTicks);
             }
             addMark(judas, victim);
-        }
-
-        if (hasBirthright(judas)) {
-            releaseSmoke(judas, level);
         }
     }
 
@@ -401,7 +400,6 @@ public final class JudasShadow {
 
     public static void serverTick(MinecraftServer server) {
         tickShadows(server);
-        tickSmokes(server);
     }
 
     private static void tickShadows(MinecraftServer server) {
@@ -484,6 +482,8 @@ public final class JudasShadow {
             if (server.getTickCount() % 20 == 0) {
                 applyShadowSpeed(judas);
             }
+            // 2.4.0【长子名分】：遁影期间自身半径内的玩家持续失明（延迟 2 秒起效的软光环）。
+            tickBirthrightBlindAura(judas, level);
             // 接触判定盒：与碰撞箱无关，所以放大它不会让影子更好打。
             double reach = MozzarellaConfig.get().judasTouchRadius / 10.0;
             if (hasBirthright(judas)) {
@@ -567,6 +567,46 @@ public final class JudasShadow {
         victim.addEffect(new MobEffectInstance(ModEffects.MOVE_BANED, hold, 0, false, false, true));
         victim.addEffect(new MobEffectInstance(ModEffects.TURN_BANED, hold, 0, false, false, true));
         victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, hold, 9, false, false, false));
+        applyCaptiveLock(victim, hold);
+        spawnCaptiveParticles(victim);
+    }
+
+    /**
+     * 2.4.0：被禁锢者的"不能说话 / 不能使用物品"。
+     *
+     * <p>不自己造轮子——直接套宿主现成的两个效果：{@code USED_BANED}（宿主 60 多个职业数据在用的
+     * "禁止使用物品"）与 {@code VOICE_SILENCE}（宿主语音插件的静音通道，沉默者职业就在用它）。
+     * 效果每刻续期，{@link #exitShadow} 里摘掉，所以"直到噬影者解除遁影"这条是硬的。</p>
+     *
+     * <p>文字聊天由 {@code JudasCaptiveLock} 在服务端拦，因为效果只覆盖语音那半边。</p>
+     */
+    private static void applyCaptiveLock(ServerPlayer victim, int hold) {
+        MozzarellaConfig cfg = MozzarellaConfig.get();
+        if (cfg.judasCaptiveBlockItems) {
+            victim.addEffect(new MobEffectInstance(ModEffects.USED_BANED, hold, 0, false, false, true));
+        }
+        if (cfg.judasCaptiveBlockChat) {
+            victim.addEffect(new MobEffectInstance(ModEffects.VOICE_SILENCE, hold, 0, false, false, true));
+        }
+    }
+
+    /**
+     * 2.4.0：被禁锢者脚下持续冒的黑色粒子。
+     *
+     * <p>走服务端 {@code sendParticles}（而不是客户端事件）：既省掉一份"谁被禁锢"的下发，
+     * 又天然只有附近的客户端收得到、且带距离剔除。</p>
+     */
+    private static void spawnCaptiveParticles(ServerPlayer victim) {
+        MozzarellaConfig cfg = MozzarellaConfig.get();
+        if (!cfg.judasCaptiveParticlesEnabled || cfg.judasCaptiveParticleRate <= 0) {
+            return;
+        }
+        if (!(victim.level() instanceof ServerLevel level)) {
+            return;
+        }
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.SQUID_INK,
+                victim.getX(), victim.getY() + 0.05, victim.getZ(),
+                cfg.judasCaptiveParticleRate, 0.25, 0.02, 0.25, 0.0);
     }
 
     /**
@@ -584,86 +624,57 @@ public final class JudasShadow {
         victim.addEffect(new MobEffectInstance(ModEffects.MOVE_BANED, hold, 0, false, false, true));
         victim.addEffect(new MobEffectInstance(ModEffects.TURN_BANED, hold, 0, false, false, true));
         victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, hold, 9, false, false, false));
+        applyCaptiveLock(victim, hold);
         // y 只截正数：下落照旧，别让人卡在半空。
         Vec3 motion = victim.getDeltaMovement();
         victim.setDeltaMovement(0, Math.min(0, motion.y), 0);
         victim.hurtMarked = true;
     }
 
-    private static void tickSmokes(MinecraftServer server) {
-        if (smokes.isEmpty()) {
-            return;
-        }
-        double radius = MozzarellaConfig.get().judasSmokeRadius;
-        smokes.entrySet().removeIf(entry -> {
-            Smoke s = entry.getValue();
-            ServerLevel level = server.overworld();
-            if (level.getGameTime() >= s.expireAt()) {
+    /**
+     * 2.4.0：这名玩家此刻是否被某位噬影者禁锢着（在任一 {@link #touched} 集合里）。
+     *
+     * <p>供 {@code JudasCaptiveLock} 拦聊天 / 用物品；只认受害者集合，
+     * <b>绝不会把噬影者本人算进去</b>。</p>
+     */
+    public static boolean isCaptive(ServerPlayer player) {
+        UUID id = player.getUUID();
+        for (Set<UUID> set : touched.values()) {
+            if (set.contains(id)) {
                 return true;
             }
-            AABB area = new AABB(s.x() - radius, s.y() - radius, s.z() - radius,
-                    s.x() + radius, s.y() + radius, s.z() + radius);
-            SREGameWorldComponent gw = SREGameWorldComponent.KEY.get(level);
-            for (ServerPlayer p : level.players()) {
-                if (!GameUtils.isPlayerAliveAndSurvival(p) || !p.getBoundingBox().intersects(area)) {
-                    continue;
-                }
-                // 自己人不减速，与暗影标记同一条线：黑烟是犹大自己脚下留的，蓄力一结束他就站在
-                // 烟心里；杀手阵营与杀手方中立也一并放行，免得自家人被自家烟粘住。
-                if (p.getUUID().equals(entry.getKey())
-                        || SREGameWorldComponent.isKillerTeamRoleStatic(gw.getRole(p))) {
-                    continue;
-                }
-                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0, true, false, true));
-            }
-            return false;
-        });
-    }
-
-    /**
-     * 【长子名分】：蓄力结束时在原地留一团黑烟。
-     *
-     * <p>视觉直接借宿主烟雾弹那套（{@code CreateClientSmokeAreaPacket}，客户端
-     * {@code ClientSmokeAreaManager} 会渲染），但<b>不</b>走 {@code ServerSmokeAreaManager}——
-     * 它的 tick 自带失明效果，而设计要的是缓慢 I，所以减速判定仍由我们自己每 tick 做。</p>
-     */
-    private static void releaseSmoke(ServerPlayer judas, ServerLevel level) {
-        MozzarellaConfig cfg = MozzarellaConfig.get();
-        int duration = cfg.judasSmokeSeconds * 20;
-        smokes.put(judas.getUUID(), new Smoke(judas.getX(), judas.getY(), judas.getZ(),
-                level.getGameTime() + duration));
-
-        Vec3 center = judas.position();
-        CreateClientSmokeAreaPacket packet =
-                new CreateClientSmokeAreaPacket(center, cfg.judasSmokeRadius, duration);
-        for (ServerPlayer p : level.players()) {
-            ServerPlayNetworking.send(p, packet);
         }
+        return false;
     }
 
-    // ==================== 暗影标记 ====================
+    // ==================== 暗影标记 / 噬影 ====================
 
     /**
-     * 给目标加一层标记。攒够层数即死；若目标有盾，则改为消耗这些层数击碎护盾。
+     * 给目标加一层噬影。攒够层数即死；若目标有盾，则改为消耗这些层数击碎护盾。
      *
-     * <p>致死门槛在持有【长子名分】时从 3 层降到 2 层。投稿注明"先前已经拥有 2 层标记的玩家不受
-     * 影响"，所以只在<b>本次加满</b>时判定，不追溯已经躺在 2 层上的人。</p>
+     * <p>2.4.0 起<b>致死层数恒为 {@code judasMarksToKill}</b>：长子名分不再把门槛降到 2 层
+     * （改版后它的收益挪到"失明光环"与"噬影加时"上）。投稿注明"先前已经拥有 2 层标记的玩家
+     * 不受影响"，所以只在<b>本次加满</b>时判定，不追溯已经躺在 2 层上的人。</p>
      */
     private static void addMark(ServerPlayer judas, ServerPlayer victim) {
         int before = marks.getOrDefault(victim.getUUID(), 0);
         int now = before + 1;
-        int threshold = hasBirthright(judas)
-                ? MozzarellaConfig.get().judasBirthrightMarksToKill
-                : MozzarellaConfig.get().judasMarksToKill;
+        int threshold = MozzarellaConfig.get().judasMarksToKill;
 
-        // 门槛降低不追溯：本次之前就已达标的，这一刀才让他跨过去。
+        // 门槛不追溯：本次之前就已达标的，这一刀才让他跨过去。
         if (now < threshold) {
             marks.put(victim.getUUID(), now);
             syncMarks(judas, victim.getUUID(), now);
             victim.displayClientMessage(Component.translatable(
                     "message.mozzarella.judas.marked", now, threshold), true);
+            // 2.4.0：被噬影的次数越多越虚弱（缓慢升级 + 体力上限削减）。
+            JudasMarkDebuff.apply(victim, now);
+            // 2.4.0【长子名分】：每噬影 1 名玩家，对局时间 +N 秒。
+            grantBirthrightTime(judas);
             return;
         }
+
+        JudasMarkDebuff.clear(victim);
 
         SREArmorPlayerComponent armor = SREArmorPlayerComponent.KEY.get(victim);
         if (armor.hasArmor()) {
@@ -688,10 +699,34 @@ public final class JudasShadow {
     }
 
     /**
-     * 把某人的标记层数同步给<b>所有</b>堕化犹大。
+     * 2.4.0【长子名分】：每噬影 1 名玩家，对局时间 +N 秒。
      *
-     * <p>发给所有犹大而不只是下手那个：层数是全局的，同局若有多个犹大，谁都该看到同一份情报。
-     * 标记层数只对犹大可见，所以不广播给其他人。</p>
+     * <p>只在<b>已经开钟</b>（{@code time > 0}）时加：大厅与轮抽阶段时钟是 0，
+     * 那时加时等于凭空给对局塞 200 刻，守卫一下。</p>
+     */
+    private static void grantBirthrightTime(ServerPlayer judas) {
+        MozzarellaConfig cfg = MozzarellaConfig.get();
+        if (cfg.judasBirthrightMarkTimeBonusSeconds <= 0 || !hasBirthright(judas)) {
+            return;
+        }
+        if (!(judas.level() instanceof ServerLevel level)) {
+            return;
+        }
+        SREGameTimeComponent clock = SREGameTimeComponent.KEY.get(level);
+        if (clock == null || clock.getTime() <= 0) {
+            return;
+        }
+        clock.setTime(clock.getTime() + cfg.judasBirthrightMarkTimeBonusSeconds * 20);
+        clock.sync();
+    }
+
+    /**
+     * 把某人的噬影层数同步给<b>所有</b>噬影者<b>以及他本人</b>。
+     *
+     * <p>发给所有噬影者而不只是下手那个：层数是全局的，同局若有多个，谁都该看到同一份情报。
+     * 2.4.0 起也发给<b>本人</b>——体力上限削减要在他的客户端 HUD 上生效
+     * （客户端靠 {@code JudasShadowClientState.marksOn} 反推上限倍率），而这件事不泄露情报：
+     * 他本来就会收到 {@code message.mozzarella.judas.marked} 的层数提示。</p>
      */
     private static void syncMarks(ServerPlayer judas, UUID target, int count) {
         if (!(judas.level() instanceof ServerLevel level)) {
@@ -700,7 +735,7 @@ public final class JudasShadow {
         SREGameWorldComponent gw = SREGameWorldComponent.KEY.get(level);
         JudasMarkSyncPayload payload = new JudasMarkSyncPayload(target, count);
         for (ServerPlayer p : level.players()) {
-            if (isJudasRole(gw.getRole(p))) {
+            if (isJudasRole(gw.getRole(p)) || p.getUUID().equals(target)) {
                 ServerPlayNetworking.send(p, payload);
             }
         }
@@ -727,6 +762,8 @@ public final class JudasShadow {
             return;
         }
         marks.remove(victim.getUUID());
+        // 2.4.0：人死了就别再挂着"噬影缓慢"，效果栈本来会随死亡清空，这里只是把我们的记账表同步掉。
+        JudasMarkDebuff.clear(victim);
 
         SREGameWorldComponent gw = SREGameWorldComponent.KEY.get(level);
         JudasMarkSyncPayload clear = new JudasMarkSyncPayload(victim.getUUID(), 0);
@@ -755,6 +792,95 @@ public final class JudasShadow {
     }
 
     // ==================== 工具 ====================
+
+    /**
+     * 2.4.0【长子名分】：遁影期间，自身附近半径内的玩家持续失明。
+     *
+     * <p>每刻续期一份短时长失明（默认 2 秒），所以人一走远就自然恢复，不需要收尾清理。</p>
+     *
+     * <p><b>口径</b>：默认不糊杀手阵营（与"自己人不噬影"同一套口径），
+     * 由 {@code judasBirthrightBlindIncludeKillerTeam} 放开。</p>
+     */
+    private static void tickBirthrightBlindAura(ServerPlayer judas, ServerLevel level) {
+        MozzarellaConfig cfg = MozzarellaConfig.get();
+        if (!cfg.judasBirthrightBlindEnabled || cfg.judasBirthrightBlindRadius <= 0) {
+            return;
+        }
+        if (!hasBirthright(judas)) {
+            return;
+        }
+        double radiusSqr = (double) cfg.judasBirthrightBlindRadius * cfg.judasBirthrightBlindRadius;
+        int ticks = Math.max(1, cfg.judasBirthrightBlindSeconds) * 20;
+        SREGameWorldComponent gw = SREGameWorldComponent.KEY.get(level);
+        for (ServerPlayer other : level.players()) {
+            if (other.getUUID().equals(judas.getUUID())
+                    || !GameUtils.isPlayerAliveAndSurvival(other)
+                    || other.distanceToSqr(judas) > radiusSqr) {
+                continue;
+            }
+            if (!cfg.judasBirthrightBlindIncludeKillerTeam
+                    && SREGameWorldComponent.isKillerTeamRoleStatic(gw.getRole(other))) {
+                continue;
+            }
+            other.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, ticks, 0, true, false, true));
+        }
+    }
+
+    /** 本次遁影已经噬影了几个人（必须在 {@link #exitShadow} 之前取——那一步会把记录删掉）。 */
+    public static int victimCount(ServerPlayer judas) {
+        Set<UUID> set = touched.get(judas.getUUID());
+        return set == null ? 0 : set.size();
+    }
+
+    /**
+     * 2.4.0：遁影收尾的<b>动态冷却</b>。
+     *
+     * <pre>
+     * base = judasBayonetCooldownSeconds
+     * 人数 &lt; fewThreshold   → −fewVictimsSeconds      （默认 &lt;3 人 −5s）
+     * 人数 &gt; manyThreshold  → +manyVictimsSeconds     （默认 &gt;4 人 +5s）
+     * 场上无其他杀手        → −soloKillerSeconds      （默认 −5s）
+     * 结果夹到 [0, +∞)
+     * </pre>
+     *
+     * <p>两档人数天然互斥（<3 与 >4 不可能同时成立），所以最多是"人数档 + 独狼档"叠加：
+     * 最少 45−5−5=35 秒，最多 45+5−5=45 秒（默认配置下）。</p>
+     */
+    public static int dynamicCooldownSeconds(ServerPlayer judas, int victims) {
+        MozzarellaConfig cfg = MozzarellaConfig.get();
+        int base = Math.max(0, cfg.judasBayonetCooldownSeconds);
+        if (!cfg.judasCooldownDynamicEnabled) {
+            return base;
+        }
+        int delta = 0;
+        if (victims < cfg.judasCooldownFewThreshold) {
+            delta -= Math.max(0, cfg.judasCooldownFewVictimsSeconds);
+        } else if (victims > cfg.judasCooldownManyThreshold) {
+            delta += Math.max(0, cfg.judasCooldownManyVictimsSeconds);
+        }
+        if (noOtherKillerOnField(judas)) {
+            delta -= Math.max(0, cfg.judasCooldownSoloKillerSeconds);
+        }
+        return Math.max(0, base + delta);
+    }
+
+    /** 场上是否已经<b>没有别的杀手</b>（自己不算；杀手方中立按"杀手"计，与"自己人不噬影"一致）。 */
+    private static boolean noOtherKillerOnField(ServerPlayer judas) {
+        if (!(judas.level() instanceof ServerLevel level)) {
+            return false;
+        }
+        SREGameWorldComponent gw = SREGameWorldComponent.KEY.get(level);
+        for (ServerPlayer other : level.players()) {
+            if (other.getUUID().equals(judas.getUUID())
+                    || !GameUtils.isPlayerAliveAndSurvival(other)) {
+                continue;
+            }
+            if (SREGameWorldComponent.isKillerTeamRoleStatic(gw.getRole(other))) {
+                return false;
+            }
+        }
+        return true;
+    }
 
     /** 背包里是否有【长子名分】。 */
     private static boolean hasBirthright(ServerPlayer judas) {
@@ -798,10 +924,11 @@ public final class JudasShadow {
     public static void reset(ServerLevel level) {
         touched.clear();
         marks.clear();
-        smokes.clear();
         toggleEndAt.clear();
         rmbSkillPressAt.clear();
         rmbRemaining.clear();
+        // 2.4.0：噬影层数带来的缓慢与体力上限削减必须一起清（否则会跨局带到下一把）。
+        JudasMarkDebuff.clearAll(level);
         // 上一局若有人是在遁影中间下线/结算的，加速还挂着，开局摘干净。
         // 只动"确实进过遁影"的那几个人——clearShadowSpeed 现在会 removeEffect(MOVEMENT_SPEED)，
         // 对全场无差别调用会把别人正常喝到的速度也一并清掉。

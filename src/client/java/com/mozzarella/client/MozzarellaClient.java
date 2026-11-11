@@ -408,6 +408,8 @@ public class MozzarellaClient implements ClientModInitializer {
 
         // 遁影中犹大脚下的影子（模型隐去后这是他唯一的可见标识）。
         JudasShadowRenderer.register();
+        // 2.4.0：遁影状态的拖尾（纯客户端，读的是同一份"谁在遁影"本地表）。
+        JudasShadowTrail.register();
         // 调试：遁影中犹大（含自己）的受击判定箱轮廓（配置 judasShadowHitboxDebug，默认关）
         com.mozzarella.client.JudasShadowHitboxRenderer.register();
         // Bug 修复 33：技能键遁影的持续时间进度条（物品栏上方）
@@ -1599,9 +1601,9 @@ public class MozzarellaClient implements ClientModInitializer {
             return TrueFalseAndCustomResult.pass();
         }
 
-        int threshold = birthrightOf(self)
-                ? com.mozzarella.config.MozzarellaConfig.get().judasBirthrightMarksToKill
-                : com.mozzarella.config.MozzarellaConfig.get().judasMarksToKill;
+        // 2.4.0：长子名分不再把致死层数降到 2，预警阈值恒等于 judasMarksToKill。
+        // 这里必须跟着服务端一起改，否则"黄色预警"会比实际致死早起一层，成了假情报。
+        int threshold = com.mozzarella.config.MozzarellaConfig.get().judasMarksToKill;
         int marks = com.mozzarella.role.JudasShadowClientState.marksOn(targetPlayer.getUUID());
         if (marks >= Math.max(1, threshold - 1)) {
             return TrueFalseAndCustomResult.custom(JUDAS_MARK_WARNING);
@@ -1610,9 +1612,10 @@ public class MozzarellaClient implements ClientModInitializer {
     }
 
     /**
-     * 背包里是否有【长子名分】。刻意只比对物品本身，与服务端
-     * {@code JudasShadow#hasBirthright} 同一口径——{@code Inventory#contains} 会连
-     * components 一起比，两边判据一旦分叉，预警颜色就会和实际致死层数对不上。
+     * 背包里是否有【长子名分】。
+     *
+     * <p>2.4.0 起直觉预警不再看这一项（致死层数恒为 {@code judasMarksToKill}，长子名分的收益
+     * 挪到失明光环与噬影加时上），原有的一整套"按 tick 缓存扫描"随之删除。</p>
      */
     private static boolean hasBirthright(LocalPlayer player) {
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
@@ -1636,6 +1639,7 @@ public class MozzarellaClient implements ClientModInitializer {
         }
         return birthrightCached;
     }
+
 
     private static TrueFalseAndCustomResult<Integer> koishiInstinctColor(
             LocalPlayer self, Entity target, boolean isInstinctEnabled) {
