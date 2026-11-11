@@ -230,11 +230,20 @@ public class ModItems {
     /**
      * 【希罗的钢笔】（二阶堂希罗，2.4.1）：放在物品栏里就生效，每 15 秒报一次"最近的存活玩家有多远"。
      *
-     * <p>与手机一样<b>对其他人不可见</b>（见 {@code HiroOwnedItemHideMixin}：别人看你手上是空的）。
+     * <p>与手机一样<b>对其他人不可见</b>——走宿主的 {@code TMMItems.INVISIBLE_ITEMS} 静态表
+     * （2.4.4 起，见 {@link #init()}），不再自带客户端注入。
      * 计时与播报在 {@code NikaidoHiroLogic#tickPen}，数值走配置 {@code hiroPenIntervalSeconds}。</p>
      */
     public static final Item HIRO_PEN = register("hiro_pen",
-            new DescItem(new Item.Properties().stacksTo(1), "item.mozzarella.hiro_pen.desc"));
+            new DescItem(new Item.Properties().stacksTo(1), "item.mozzarella.hiro_pen.desc") {
+                @Override
+                public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context,
+                        java.util.List<net.minecraft.network.chat.Component> tooltip,
+                        net.minecraft.world.item.TooltipFlag flag) {
+                    super.appendHoverText(stack, context, tooltip, flag);
+                    ModTooltips.addInvisibleTip(tooltip);
+                }
+            });
 
     /**
      * 【模仿·痕迹】的商店图标（宝生玛格）：只当图标——商店条目是"买下即生效、不发道具"，
@@ -258,6 +267,17 @@ public class ModItems {
         // PlayerRenderer 的 getArmPose）命中即画成 ItemStack.EMPTY；自己第一人称照常可见，
         // 物品本体、拾取、交互、箱子里的显示都不受影响——正是我们要的"手持时别人看不见"。
         for (Item item : new Item[] { FATE_GUIDANCE, FATE_GUIDANCE_INVITE }) {
+            if (!io.wifi.starrailexpress.index.TMMItems.INVISIBLE_ITEMS.contains(item)) {
+                io.wifi.starrailexpress.index.TMMItems.INVISIBLE_ITEMS.add(item);
+            }
+        }
+
+        // 2.4.4：希罗的手机 / 钢笔沿用同一套宿主机制（用户指出：应当照「防御药剂」那类物品的做法）。
+        // 之前我给它们单独写了客户端 ItemInHandLayer 注入，那是绕远路——宿主早就把这件事做成了
+        // 一张静态表，防御药剂、便签、水晶球、游记、记录笔记都在里面，表现完全一致：
+        // 手部渲染命中即画成 EMPTY，物品本体/拾取/交互/箱子里的显示都不受影响。
+        // ⚠️ 别再把这两件物品塞回自带 mixin（那只管看着的人，管不了"谁看"的语义，还多一条注入要维护）。
+        for (Item item : new Item[] { HIRO_PHONE, HIRO_PEN }) {
             if (!io.wifi.starrailexpress.index.TMMItems.INVISIBLE_ITEMS.contains(item)) {
                 io.wifi.starrailexpress.index.TMMItems.INVISIBLE_ITEMS.add(item);
             }

@@ -57,6 +57,8 @@ public class HiroPhoneItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         ModTooltips.addDesc(tooltip, "item.mozzarella.hiro_phone.desc");
+        // 2.4.4：它进了宿主的"他人不可见"表，这里补上那一行说明（与防御药剂等宿主物品一致）
+        ModTooltips.addInvisibleTip(tooltip);
         super.appendHoverText(stack, context, tooltip, flag);
     }
 }
