@@ -3583,6 +3583,39 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 0, max = 16)
     public int hiroDejaVuVerticalToleranceBlocks = 2;
 
+    // ---------- 2.4.1：手机存活状况查询 / 钢笔 / 正确的行动 ----------
+
+    /**
+     * 2.4.1【正确的行动】：二阶堂希罗每完成一个任务额外获得多少金币。默认 10。
+     *
+     * <p>宿主的平民任务奖励照发，这一笔是<b>额外</b>加上去的（见 {@code NikaidoHiroRole#onFinishQuest}）。
+     * 0 = 关闭这条被动。</p>
+     */
+    @ConfigEntry.Category("nikaido_hiro")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
+    public int hiroQuestCoinBonus = 10;
+
+    /** 2.4.1【希罗的钢笔】：每隔多少秒报一次"最近的存活玩家有多远"。默认 15。 */
+    @ConfigEntry.Category("nikaido_hiro")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 120)
+    public int hiroPenIntervalSeconds = 15;
+
+    /**
+     * 2.4.1【存活状况查询】：算"目击"的最大距离（格）。默认 16。
+     *
+     * <p>客户端据此判定"我看见了一具尸体 / 看见某个人还活着"：距离内 + 落在视线正前方约 30° 的
+     * 锥形里 + 中间没有方块遮挡，三条同时成立才算。</p>
+     */
+    @ConfigEntry.Category("nikaido_hiro")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 48)
+    public int hiroSkullSightRange = 16;
+
     /**
      * 第 145 项（用户 9/30）：`hiroDejaVuWarningIndependent` 已删除——
      * 口径改成"警告永久为提醒的升级，不再独立触发"，这个开关没有意义了。

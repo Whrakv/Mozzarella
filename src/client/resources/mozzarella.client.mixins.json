@@ -35,6 +35,7 @@
     "HaiqingKnifeSoundMixin",
     "HaiqingSkillNameMixin",
     "HeartRacingFovMixin",
+    "HiroOwnedItemHideMixin",
     "HoushouMargoTraceCandidateMixin",
     "HoushouMargoTraceInstinctMixin",
     "InstantHotbarSelectMixin",

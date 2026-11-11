@@ -228,6 +228,15 @@ public class ModItems {
             new HiroPhoneItem(new Item.Properties().stacksTo(1)));
 
     /**
+     * 【希罗的钢笔】（二阶堂希罗，2.4.1）：放在物品栏里就生效，每 15 秒报一次"最近的存活玩家有多远"。
+     *
+     * <p>与手机一样<b>对其他人不可见</b>（见 {@code HiroOwnedItemHideMixin}：别人看你手上是空的）。
+     * 计时与播报在 {@code NikaidoHiroLogic#tickPen}，数值走配置 {@code hiroPenIntervalSeconds}。</p>
+     */
+    public static final Item HIRO_PEN = register("hiro_pen",
+            new DescItem(new Item.Properties().stacksTo(1), "item.mozzarella.hiro_pen.desc"));
+
+    /**
      * 【模仿·痕迹】的商店图标（宝生玛格）：只当图标——商店条目是"买下即生效、不发道具"，
      * 所以这件东西永远进不了任何人的背包（它同时充当购买冷却键）。
      * 贴图 {@code Rescources/宝生玛格/玛格·痕迹模仿改良.png}。

@@ -1,14 +1,21 @@
 package com.mozzarella.role;
 
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+
 import com.mozzarella.MozzarellaMod;
 import com.mozzarella.config.MozzarellaConfig;
 import com.mozzarella.item.ModItems;
 import com.mozzarella.network.HiroPhonePayload;
+import com.mozzarella.network.HiroSightPayload;
 
 import io.wifi.starrailexpress.api.SRERole;
+import io.wifi.starrailexpress.cca.SREGameWorldComponent;
 import io.wifi.starrailexpress.game.GameUtils;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -56,6 +63,15 @@ public final class NikaidoHiroLogic {
     /** 既视感判定间隔（刻）：每 10 刻（半秒）判一次；<b>倒计时按每刻累加</b>，与它无关。 */
     private static final int DEJA_VU_INTERVAL = 10;
 
+    /**
+     * 2.4.1【存活状况查询】：手机里打上骷髅头的玩家（＝"被目击到了尸体"）。
+     *
+     * <p>判据是<b>被人看见的尸体</b>而不是"死了没有"：假尸体（葬仪 / 亡语杀手 / 任何能造假尸的职业）
+     * 也会把主人打进这张表，而希罗<b>亲眼看见本人还活着</b>时再把对应条目摘掉——
+     * 这正是需求里"假尸体也算、看到真人就解除"的那套规则。</p>
+     */
+    private static final Set<UUID> SKULLS = new HashSet<>();
+
     private NikaidoHiroLogic() {
     }
 
@@ -67,6 +83,13 @@ public final class NikaidoHiroLogic {
     public static ItemStack phone() {
         ItemStack stack = ModItems.HIRO_PHONE.getDefaultInstance();
         stack.set(DataComponents.ITEM_NAME, Component.translatable("item.mozzarella.hiro_phone"));
+        return stack;
+    }
+
+    /** 2.4.1 新增的初始物品「希罗的钢笔」（同样对他人不可见）。 */
+    public static ItemStack pen() {
+        ItemStack stack = ModItems.HIRO_PEN.getDefaultInstance();
+        stack.set(DataComponents.ITEM_NAME, Component.translatable("item.mozzarella.hiro_pen"));
         return stack;
     }
 
@@ -87,9 +110,11 @@ public final class NikaidoHiroLogic {
         // 2) 每刻：既视感（判定每 10 刻一次）+ 情报采样节拍
         ServerTickEvents.END_SERVER_TICK.register(NikaidoHiroLogic::serverTick);
 
-        // 3) 开局翻页 / 结算收尾
-        io.wifi.starrailexpress.event.OnGameStarted.EVENT.register(
-                level -> HiroIntel.onGameStart(level.getServer()));
+        // 3) 开局翻页 / 结算收尾（2.4.1：同时清空「存活状况查询」的骷髅头记录）
+        io.wifi.starrailexpress.event.OnGameStarted.EVENT.register(level -> {
+            HiroIntel.onGameStart(level.getServer());
+            SKULLS.clear();
+        });
 
         // 4) 用户 2026/9/30 追加的检查：轮选类模式（闪电轮抽 / 单选轮抽 / 自定义职业 / 志愿者）
         //    在 initializeGame 里先给全员塞 CUSTOM_PENDING 占位角色、轮选结束才发真职业，
@@ -98,6 +123,11 @@ public final class NikaidoHiroLogic {
         //    （普通模式它等于"安全时间结束"，那时早已定稿，回调里会直接 return）。
         io.wifi.starrailexpress.event.OnGameTrueStarted.EVENT.register(
                 level -> HiroIntel.onTrueStarted(level.getServer()));
+
+        // 5) 2.4.1 存活状况查询：客户端目击上报（真尸体 / 隐匿假尸 / 目击活人三条走同一条包）
+        ServerPlayNetworking.registerGlobalReceiver(HiroSightPayload.TYPE,
+                (payload, context) -> context.server().execute(
+                        () -> onSight(context.player(), payload.target(), payload.alive())));
     }
 
     private static void serverTick(MinecraftServer server) {
@@ -129,6 +159,107 @@ public final class NikaidoHiroLogic {
             }
         }
         HiroIntel.tick(server);
+        tickPen(server);
+    }
+
+    // ==================== 2.4.1【希罗的钢笔】 ====================
+
+    /**
+     * 钢笔：放在物品栏里就生效，每 {@code hiroPenIntervalSeconds}（默认 15）秒报一次
+     * 「最近的存活玩家距离自己多远」。
+     *
+     * <p>只报距离、不报名：需求要的是"知道附近有没有人、离多远"，报名字等于白送一堆情报。
+     * 判定只认<b>存活且在场</b>的玩家（旁观/死亡/掉线都不算）。</p>
+     */
+    private static void tickPen(MinecraftServer server) {
+        MozzarellaConfig cfg = MozzarellaConfig.get();
+        int interval = Math.max(1, cfg.hiroPenIntervalSeconds) * 20;
+        if (server.getTickCount() % interval != 0) {
+            return;
+        }
+        for (ServerPlayer hiro : server.getPlayerList().getPlayers()) {
+            if (!HiroIntel.isHiro(hiro) || !GameUtils.isPlayerAliveAndSurvival(hiro)
+                    || !carries(hiro, ModItems.HIRO_PEN)) {
+                continue;
+            }
+            ServerPlayer nearest = null;
+            double best = Double.MAX_VALUE;
+            for (ServerPlayer other : server.getPlayerList().getPlayers()) {
+                if (other == hiro || !GameUtils.isPlayerAliveAndSurvival(other)) {
+                    continue;
+                }
+                double d = other.distanceTo(hiro);
+                if (d < best) {
+                    best = d;
+                    nearest = other;
+                }
+            }
+            Component text = nearest == null
+                    ? Component.translatable("message.mozzarella.nikaido_hiro.pen_no_one")
+                    : Component.translatable("message.mozzarella.nikaido_hiro.pen_nearest",
+                            Math.round(best));
+            hiro.displayClientMessage(text.copy().withStyle(ChatFormatting.GRAY), true);
+        }
+    }
+
+    /** 背包里有没有这件东西（只看物品本身，不碰 components）。 */
+    private static boolean carries(ServerPlayer player, net.minecraft.world.item.Item item) {
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            if (player.getInventory().getItem(i).is(item)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // ==================== 2.4.1【存活状况查询】 ====================
+
+    /**
+     * 收到一次目击上报。
+     *
+     * @param alive false = 看见某个人的尸体（真尸/假尸都算）；true = 希罗本人看见这个人还活着
+     */
+    public static void onSight(ServerPlayer witness, UUID target, boolean alive) {
+        if (witness == null || target == null || !GameUtils.isPlayerAliveAndSurvival(witness)) {
+            return;
+        }
+        if (!(witness.level() instanceof net.minecraft.server.level.ServerLevel level)) {
+            return;
+        }
+        if (alive) {
+            // 解除骷髅头：只有希罗本人看到"本人还活着"才算，而且服务端要复核（别让客户端瞎报）
+            if (!HiroIntel.isHiro(witness)) {
+                return;
+            }
+            ServerPlayer alivePlayer = level.getServer().getPlayerList().getPlayer(target);
+            if (alivePlayer == null || !GameUtils.isPlayerAliveAndSurvival(alivePlayer)) {
+                return;
+            }
+            if (SKULLS.remove(target)) {
+                pushPhone(level.getServer());
+            }
+            return;
+        }
+        // 打上骷髅头：目击者不能是杀手阵营 / 杀手方中立（需求原话）
+        SREGameWorldComponent gw = SREGameWorldComponent.KEY.get(level);
+        if (SREGameWorldComponent.isKillerTeamRoleStatic(gw.getRole(witness))) {
+            return;
+        }
+        if (SKULLS.add(target)) {
+            pushPhone(level.getServer());
+        }
+    }
+
+    /** 骷髅头有变化时，把新数据推给在线的希罗（她的手机重开时也是读这份）。 */
+    private static void pushPhone(MinecraftServer server) {
+        if (server == null) {
+            return;
+        }
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            if (HiroIntel.isHiro(p)) {
+                sendPhone(p);
+            }
+        }
     }
 
     // ==================== 手机 ====================
@@ -162,6 +293,8 @@ public final class NikaidoHiroLogic {
                 mods.add(mo);
             }
             item.put("mods", mods);
+            // 2.4.1【存活状况查询】：这位玩家是否已经被目击到尸体（客户端据此画骷髅头）
+            item.putBoolean("dead", SKULLS.contains(entry.uuid()));
             list.add(item);
         }
         tag.put("players", list);

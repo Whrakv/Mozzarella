@@ -1051,6 +1051,10 @@ public class MozzarellaMod implements ModInitializer {
         PayloadTypeRegistry.playS2C().register(
                 com.mozzarella.network.HiroPhonePayload.TYPE,
                 com.mozzarella.network.HiroPhonePayload.CODEC);
+        // 2.4.1 存活状况查询（C2S）：客户端上报"我看见谁的尸体 / 看见谁还活着"
+        PayloadTypeRegistry.playC2S().register(
+                com.mozzarella.network.HiroSightPayload.TYPE,
+                com.mozzarella.network.HiroSightPayload.CODEC);
     }
 
     /**

@@ -1445,6 +1445,8 @@ public class MozzarellaClient implements ClientModInitializer {
 
         // 二阶堂希罗（1.14.0.0 B4）：既视感 HUD + 「希罗的手机」界面（数据整块由服务端发来）
         com.mozzarella.client.HiroDejaVuHud.register();
+        // 2.4.1：目击上报（尸体 / 活人）——手机的骷髅头靠它
+        com.mozzarella.client.HiroSightWatcher.register();
         // 手机的情报包：解析成条目后开界面（上一局的名字 / 房间号 / 修饰符）
         ClientPlayNetworking.registerGlobalReceiver(com.mozzarella.network.HiroPhonePayload.TYPE,
                 (payload, context) -> {

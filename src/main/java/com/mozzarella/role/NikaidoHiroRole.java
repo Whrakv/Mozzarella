@@ -56,6 +56,36 @@ public class NikaidoHiroRole extends NormalRole {
      */
     @Override
     public java.util.List<net.minecraft.world.item.ItemStack> getDefaultItems() {
-        return java.util.List.of(NikaidoHiroLogic.phone());
+        return java.util.List.of(NikaidoHiroLogic.phone(), NikaidoHiroLogic.pen());
+    }
+
+    /**
+     * 2.4.1【正确的行动】：每完成一个任务额外获得若干金币（默认 10）。
+     *
+     * <p>宿主 {@code RoleMethodDispatcher#callOnFinishQuest} 是<b>先发平民任务奖励金币、再调这个钩子</b>
+     * （见 {@code FannyRole} 的同一处合同），所以到这儿钱包已经到账，这里只是再加一笔。</p>
+     */
+    @Override
+    public void onFinishQuest(net.minecraft.world.entity.player.Player player, String quest) {
+        super.onFinishQuest(player, quest);
+        if (!(player instanceof net.minecraft.server.level.ServerPlayer serverPlayer)) {
+            return;
+        }
+        int bonus = com.mozzarella.config.MozzarellaConfig.get().hiroQuestCoinBonus;
+        if (bonus <= 0) {
+            return;
+        }
+        io.wifi.starrailexpress.cca.SREPlayerShopComponent shop =
+                io.wifi.starrailexpress.cca.SREPlayerShopComponent.KEY.get(serverPlayer);
+        if (shop == null) {
+            return;
+        }
+        shop.addToBalance(bonus);
+        shop.sync();
+        serverPlayer.displayClientMessage(
+                net.minecraft.network.chat.Component
+                        .translatable("message.mozzarella.nikaido_hiro.quest_coin", bonus)
+                        .withStyle(net.minecraft.ChatFormatting.GOLD),
+                true);
     }
 }
