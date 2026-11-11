@@ -1448,6 +1448,10 @@ public class MozzarellaClient implements ClientModInitializer {
         // 2.4.1：目击上报（尸体 / 活人）——手机的骷髅头靠它
         com.mozzarella.client.HiroSightWatcher.register();
         // 手机的情报包：解析成条目后开界面（上一局的名字 / 房间号 / 修饰符）
+        //
+        // ⚠️ 这条接收器是"收到就开界面"——所以服务端<b>只允许在希罗自己右键手机时</b>发这个包
+        //    （NikaidoHiroLogic#sendPhone）。2.4.1 里曾在"骷髅头状态变化"时主动推过一份，
+        //    结果任何一次目击都会替她把手机界面弹开（用户实测报的 bug），2.4.3 起已删掉那个推送。
         ClientPlayNetworking.registerGlobalReceiver(com.mozzarella.network.HiroPhonePayload.TYPE,
                 (payload, context) -> {
                     Minecraft mc = context.client();

@@ -217,6 +217,11 @@ public final class NikaidoHiroLogic {
     /**
      * 收到一次目击上报。
      *
+     * <p><b>这里刻意不推送手机数据</b>（2.4.3 修）：客户端的 {@code HiroPhonePayload} 接收器是
+     * "收到就把界面弹出来"——那是希罗<b>自己右键手机</b>时才该发生的事。早先这里在骷髅头变化时
+     * 主动推了一份包，结果任何一次目击都会替她把手机界面弹开（用户实测报的就是这个）。
+     * 现在只记状态，等她自己打开手机时由 {@link #sendPhone} 现算一份带最新骷髅头的快照。</p>
+     *
      * @param alive false = 看见某个人的尸体（真尸/假尸都算）；true = 希罗本人看见这个人还活着
      */
     public static void onSight(ServerPlayer witness, UUID target, boolean alive) {
@@ -235,9 +240,7 @@ public final class NikaidoHiroLogic {
             if (alivePlayer == null || !GameUtils.isPlayerAliveAndSurvival(alivePlayer)) {
                 return;
             }
-            if (SKULLS.remove(target)) {
-                pushPhone(level.getServer());
-            }
+            SKULLS.remove(target);
             return;
         }
         // 打上骷髅头：目击者不能是杀手阵营 / 杀手方中立（需求原话）
@@ -245,21 +248,7 @@ public final class NikaidoHiroLogic {
         if (SREGameWorldComponent.isKillerTeamRoleStatic(gw.getRole(witness))) {
             return;
         }
-        if (SKULLS.add(target)) {
-            pushPhone(level.getServer());
-        }
-    }
-
-    /** 骷髅头有变化时，把新数据推给在线的希罗（她的手机重开时也是读这份）。 */
-    private static void pushPhone(MinecraftServer server) {
-        if (server == null) {
-            return;
-        }
-        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-            if (HiroIntel.isHiro(p)) {
-                sendPhone(p);
-            }
-        }
+        SKULLS.add(target);
     }
 
     // ==================== 手机 ====================
