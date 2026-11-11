@@ -387,8 +387,7 @@ public final class DarkMoon {
             return true;
         }
         return e instanceof Player target && target != owner
-                && GameUtils.isPlayerAliveAndSurvival(target)
-                && !FogShadowLogic.isHidden(target);
+                && GameUtils.isPlayerAliveAndSurvival(target);
     }
 
     private static void strike(ServerPlayer owner, Entity victim) {

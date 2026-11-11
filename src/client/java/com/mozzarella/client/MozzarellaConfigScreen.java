@@ -87,7 +87,7 @@ public final class MozzarellaConfigScreen {
                 "cluster" }) {
             CATEGORY_GROUP.put(c, Group.KILLER);
         }
-        for (String c : new String[] { "coco", "fog_shadow", "fog_shadow2", "meituan",
+        for (String c : new String[] { "meituan",
                 "loose_soyokokoda" }) { // Bug 191：亡命凑so 配置移到独立中立分页
             CATEGORY_GROUP.put(c, Group.INDEPENDENT_NEUTRAL);
         }

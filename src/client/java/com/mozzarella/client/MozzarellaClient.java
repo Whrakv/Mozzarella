@@ -401,11 +401,6 @@ public class MozzarellaClient implements ClientModInitializer {
         // 堕化犹大遁影期间自己屏幕四边的暗影边框（只画给他自己看）。
         JudasShadowHud.register();
 
-        // 泽渡可可【千里眼魔法】的注视者面板（右侧分区列出正在看照片/出镜直播的人）。
-        CocoGazeHud.register();
-        // 凝视/观看直播的视角接管（Shift 退出、目标消失自动收回）。
-        CocoGazeCamera.register();
-
         // 遁影中犹大脚下的影子（模型隐去后这是他唯一的可见标识）。
         JudasShadowRenderer.register();
         // 2.4.0：遁影状态的拖尾（纯客户端，读的是同一份"谁在遁影"本地表）。
@@ -462,38 +457,6 @@ public class MozzarellaClient implements ClientModInitializer {
                     });
                 });
 
-        // 魔女化状态：期间全场所有人都进她的千里眼。
-        ClientPlayNetworking.registerGlobalReceiver(com.mozzarella.network.CocoWitchStatePayload.TYPE,
-                (payload, context) -> {
-                    Minecraft mc = context.client();
-                    mc.execute(() -> CocoGazeHud.setWitchActive(payload.active()));
-                });
-
-        // Shift+技能键：弹出【千里眼·凝视】选人界面。名单用客户端本地的千里眼结果。
-        ClientPlayNetworking.registerGlobalReceiver(com.mozzarella.network.OpenGazeSelectPayload.TYPE,
-                (payload, context) -> {
-                    Minecraft mc = context.client();
-                    mc.execute(() -> mc.setScreen(
-                            new CocoGazeSelectScreen(CocoGazeHud.currentWatchers())));
-                });
-
-        // 进/出直播间：服务端通知接管或归还视角。
-        ClientPlayNetworking.registerGlobalReceiver(com.mozzarella.network.LivestreamViewPayload.TYPE,
-                (payload, context) -> {
-                    Minecraft mc = context.client();
-                    mc.execute(() -> {
-                        if (!payload.enable()) {
-                            CocoGazeCamera.stop(mc);
-                            return;
-                        }
-                        if (mc.level != null) {
-                            net.minecraft.world.entity.Entity device = mc.level.getEntity(payload.entityId());
-                            if (device != null) {
-                                CocoGazeCamera.watch(device);
-                            }
-                        }
-                    });
-                });
         registerGreatswordFlash();
 
         // 钩爪（三四用）：沿飞行方向朝向渲染，粒子尾迹由实体 tick 发出模拟索线
@@ -538,11 +501,6 @@ public class MozzarellaClient implements ClientModInitializer {
         // 准星指着假人时，照宿主那套在准星下方显示它冒充的名字（头顶名牌已在渲染器里关掉）。
         FakerDummyNameHud.register();
 
-        // 直播设备：复用照片物品的渲染，出镜时转得更快
-        net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(
-                com.mozzarella.entity.ModEntities.LIVESTREAM,
-                com.mozzarella.client.render.LivestreamRenderer::new);
-
         // 【卫！】修饰符：给玩家脸上叠一层表情包面具的特性渲染层（挂到所有玩家渲染器上）
         net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback.EVENT.register(
                 (entityType, entityRenderer, registrationHelper, context) -> {
@@ -552,8 +510,6 @@ public class MozzarellaClient implements ClientModInitializer {
                 });
 
         registerFaker();
-        registerFogShadow();
-        registerFogShadow2();
         registerLooseKoishiSkin();
         registerSaekiMiria();
     }
@@ -618,110 +574,6 @@ public class MozzarellaClient implements ClientModInitializer {
         // 第 261 项（用户 10/2）：这里原有 189 那套 {@code OnResolveDisplayedSkinOwner} 登记
         // （"准星显示脸主人的名字"），已按用户口径**撤销**——ID 与名字一律走真实身份，
         // 宿主的这个扩展点就此交回宿主自己（窃皮者 / 入殓师等照旧）。
-    }
-
-    /**
-     * 雾影·改：残像的可见性（模型交给 {@code FogShadow2AfterimageInvisibleMixin}，
-     * 这里管手持物）、本相 / 散形换皮、被显形时的强制转头。
-     */
-    private void registerFogShadow2() {
-        ClientPlayNetworking.registerGlobalReceiver(com.mozzarella.network.FogShadow2StatePayload.TYPE,
-                (payload, context) -> context.client().execute(
-                        () -> FogShadow2ClientState.accept(payload)));
-        ClientPlayNetworking.registerGlobalReceiver(com.mozzarella.network.FogShadow2StarePayload.TYPE,
-                (payload, context) -> context.client().execute(
-                        () -> FogShadow2ClientState.setStare(payload.shadowEntityId(), payload.ticks())));
-        // Bug 修复 146：雾影·改 本人右下角两行 HUD 数据（恐惧累计 / 蔓延剩余）
-        ClientPlayNetworking.registerGlobalReceiver(com.mozzarella.network.FogShadow2HudPayload.TYPE,
-                (payload, context) -> context.client().execute(() ->
-                        FogShadow2Hud.accept(payload.fear(), payload.winThreshold(),
-                                payload.spreadLeft(), payload.manifesting())));
-        FogShadow2Hud.register();
-
-        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK
-                .register(FogShadow2ClientState::clientTick);
-        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT
-                .register((handler, client) -> FogShadow2ClientState.reset());
-
-        // 本相（只有被显形的那个人看得见）与散形换皮（所有人都看得见）。
-        io.wifi.starrailexpress.event.OnGettingPlayerSkin.EVENT.register((player, originalSkin) -> {
-            net.minecraft.client.resources.PlayerSkin swapped = FogShadow2ClientState.skinFor(player);
-            if (swapped == null) {
-                return io.wifi.starrailexpress.event.OnGettingPlayerSkin.PlayerSkinResult.SKIP;
-            }
-            return io.wifi.starrailexpress.event.OnGettingPlayerSkin.PlayerSkinResult.playerSkin(swapped);
-        });
-
-        // 残像看不见时手上的东西也别露出来（原版隐身只藏身体）。
-        io.wifi.starrailexpress.event.AllowItemShowInHand.EVENT.register((player, stack, mainHand) -> {
-            if (FogShadow2ClientState.isHiddenFromLocal(player)) {
-                return net.minecraft.world.item.ItemStack.EMPTY;
-            }
-            return null;
-        });
-    }
-
-    /**
-     * 雾影：隐匿态的可见性（模型交给 {@code FogShadowInvisibleMixin}，这里管手持物与名字牌）、
-     * 纯黑本相皮肤、显形时的强制转头。
-     */
-    private void registerFogShadow() {
-        ClientPlayNetworking.registerGlobalReceiver(com.mozzarella.network.FogShadowStatePayload.TYPE,
-                (payload, context) -> context.client().execute(() -> FogShadowClientState.set(
-                        payload.player(), payload.active(), payload.manifest(), payload.skinVariant())));
-        ClientPlayNetworking.registerGlobalReceiver(com.mozzarella.network.FogShadowStarePayload.TYPE,
-                (payload, context) -> context.client().execute(() ->
-                        FogShadowClientState.setStare(payload.fogShadowId(), payload.ticks())));
-
-        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK
-                .register(FogShadowClientState::clientTick);
-        // 皮肤换位表在 tick 里维护：隐回去时洗一次牌，显形期间撤掉。
-        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK
-                .register(FogShadowScrambledSkins::clientTick);
-        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT
-                .register((handler, client) -> {
-                    FogShadowClientState.reset();
-                    FogShadowScrambledSkins.reset();
-                });
-
-        // 本相：纯黑人形。走宿主的皮肤事件而不是自己 mixin——事件内不能调 player.getSkin()（会崩），
-        // 但我们本来就不需要原皮肤，直接给材质即可。
-        //
-        // 必须用 playerSkin(...) 而不是 texture(...)：唯一消费这个事件的
-        // AbstractClientPlayerSkinMixin 只认 type == 2（playerSkin），type == 1（texture）
-        // 被它原样丢掉了（源码里那句"材质还是会变，在 PlayerEntityRendererMixin 中"是过时的，
-        // 那个 mixin 里根本没有换材质的代码）。1.9.1.0 就栽在这上面——皮肤压根没变黑。
-        io.wifi.starrailexpress.event.OnGettingPlayerSkin.EVENT.register((player, originalSkin) -> {
-            ResourceLocation texture = FogShadowClientState.skinTexture(player.getUUID());
-            if (texture != null) {
-                net.minecraft.client.resources.PlayerSkin.Model model = originalSkin != null
-                        ? originalSkin.model()
-                        : net.minecraft.client.resources.PlayerSkin.Model.WIDE;
-                return io.wifi.starrailexpress.event.OnGettingPlayerSkin.PlayerSkinResult
-                        .playerSkin(texture, model);
-            }
-            // 隐匿中的雾影看别人：整张皮肤换成另一个人的，谁都不是自己（见 FogShadowScrambledSkins）。
-            // 本相那张黑皮优先，所以他看自己仍然是黑的。
-            net.minecraft.client.resources.PlayerSkin swapped =
-                    FogShadowScrambledSkins.skinFor(player);
-            if (swapped != null) {
-                return io.wifi.starrailexpress.event.OnGettingPlayerSkin.PlayerSkinResult
-                        .playerSkin(swapped);
-            }
-            return io.wifi.starrailexpress.event.OnGettingPlayerSkin.PlayerSkinResult.SKIP;
-        });
-
-        // 隐匿时连手上的东西也别露出来（原版隐身只藏身体，手持物照画——宿主的亡魂刺客同样要单独处理）。
-        io.wifi.starrailexpress.event.AllowItemShowInHand.EVENT.register((player, stack, mainHand) -> {
-            if (FogShadowClientState.isHiddenFrom(player, Minecraft.getInstance().player)) {
-                return net.minecraft.world.item.ItemStack.EMPTY;
-            }
-            return null;
-        });
-
-        // 名字牌同理：它不受 isInvisible 影响，得单独关掉。
-        io.wifi.starrailexpress.event.AllowNameRender.EVENT.register(
-                player -> !FogShadowClientState.isHiddenFrom(player, Minecraft.getInstance().player));
     }
 
     /** 伪造家：假玩家渲染 + 三份"只改画面"的状态（持枪伪装 / 换皮 / 盯脸惩罚）。 */
@@ -1645,7 +1497,6 @@ public class MozzarellaClient implements ClientModInitializer {
         }
         return birthrightCached;
     }
-
 
     private static TrueFalseAndCustomResult<Integer> koishiInstinctColor(
             LocalPlayer self, Entity target, boolean isInstinctEnabled) {

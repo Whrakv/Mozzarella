@@ -26,14 +26,7 @@
       "mozzarella:judas_charge_end"
     ]
   },
-  "fog_shadow_egg": {
-    "subtitle": "subtitles.mozzarella.fog_shadow_egg",
-    "sounds": [
-      {
-        "name": "mozzarella:fog_shadow_egg",
-        "stream": true
-      }
-    ]
+      ]
   },
   "faker_sneer": {
     "subtitle": "subtitles.mozzarella.faker_sneer",

@@ -12,7 +12,6 @@ import net.minecraft.sounds.SoundEvent;
  *   <li>{@code natsume_magic}——夏目安安【魔法失控】背景音（约 23 秒）；</li>
  *   <li>{@code judas_charge_start} / {@code judas_mark} / {@code judas_charge_end}
  *       ——堕化犹大【暗仪刺刀】的开始蓄力 / 标记到人 / 结束蓄力；</li>
- *   <li>{@code fog_shadow_egg}——雾影抽到彩蛋皮肤时顶替全部显形音效的那一段。</li>
  * </ul>
  *
  * <p>全部是<b>单声道</b> ogg。这三个是定点事件音，立体声在 Minecraft 里不带方位、
@@ -29,8 +28,6 @@ public final class ModSounds {
             ResourceLocation.fromNamespaceAndPath(MozzarellaMod.MOD_ID, "judas_mark");
     public static final ResourceLocation JUDAS_CHARGE_END_ID =
             ResourceLocation.fromNamespaceAndPath(MozzarellaMod.MOD_ID, "judas_charge_end");
-    public static final ResourceLocation FOG_SHADOW_EGG_ID =
-            ResourceLocation.fromNamespaceAndPath(MozzarellaMod.MOD_ID, "fog_shadow_egg");
     public static final ResourceLocation FAKER_SNEER_ID =
             ResourceLocation.fromNamespaceAndPath(MozzarellaMod.MOD_ID, "faker_sneer");
     public static final ResourceLocation FAKER_DECEPTION_USE_ID =
@@ -55,7 +52,6 @@ public final class ModSounds {
     /** 蓄力结束（现身）时在犹大脚下播放。 */
     public static final SoundEvent JUDAS_CHARGE_END = SoundEvent.createVariableRangeEvent(JUDAS_CHARGE_END_ID);
     /** 雾影抽到彩蛋皮肤时的整段配乐（约 4.7 秒，正好盖住 5 秒的显形）。 */
-    public static final SoundEvent FOG_SHADOW_EGG = SoundEvent.createVariableRangeEvent(FOG_SHADOW_EGG_ID);
 
     /**
      * 伪造家的那声嗤笑：<b>咬到伪造食物</b>、以及<b>打到假玩家</b>时都是它。
@@ -86,7 +82,6 @@ public final class ModSounds {
         Registry.register(BuiltInRegistries.SOUND_EVENT, JUDAS_CHARGE_START_ID, JUDAS_CHARGE_START);
         Registry.register(BuiltInRegistries.SOUND_EVENT, JUDAS_MARK_ID, JUDAS_MARK);
         Registry.register(BuiltInRegistries.SOUND_EVENT, JUDAS_CHARGE_END_ID, JUDAS_CHARGE_END);
-        Registry.register(BuiltInRegistries.SOUND_EVENT, FOG_SHADOW_EGG_ID, FOG_SHADOW_EGG);
         Registry.register(BuiltInRegistries.SOUND_EVENT, FAKER_SNEER_ID, FAKER_SNEER);
         Registry.register(BuiltInRegistries.SOUND_EVENT, FAKER_DECEPTION_USE_ID, FAKER_DECEPTION_USE);
         Registry.register(BuiltInRegistries.SOUND_EVENT, FAKER_DECEPTION_VANISH_ID, FAKER_DECEPTION_VANISH);

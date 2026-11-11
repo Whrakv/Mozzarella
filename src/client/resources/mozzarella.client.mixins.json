@@ -28,8 +28,6 @@
     "FakerGunPoseMixin",
     "FakerSkinSwapMixin",
     "FakerStareFovMixin",
-    "FogShadow2AfterimageInvisibleMixin",
-    "FogShadowInvisibleMixin",
     "GreatswordChargeAnimationMixin",
     "GreatswordSteadyPoseMixin",
     "HaiqingKnifeSoundMixin",

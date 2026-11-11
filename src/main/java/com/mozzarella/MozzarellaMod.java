@@ -286,8 +286,7 @@ public class MozzarellaMod implements ModInitializer {
         // 夏目安安（平民，骨架对齐作家 + 专属【洗脑】技能）。
         registerNatsume();
 
-        // 泽渡可可（中立实况博主）：角色 + 被动/魔女化 tick + 魔女爪。
-        registerCoco();
+        // 泽渡可可（中立实况博主）已于 2.4.5 按用户裁定删除（实测被当失败品）。
 
         // 堕化犹大（杀手，噬影背叛者）：角色 + 暗仪刺刀遁影 tick。
         registerJudas();
@@ -324,10 +323,8 @@ public class MozzarellaMod implements ModInitializer {
         com.mozzarella.role.PigBoConversion.register();
         com.mozzarella.role.PigBoAttack.register();
 
-        // 雾影（中立，恐吓者）：本相隐匿 + 显形 + 恐惧值独立胜利。见 docs/roles/雾影.md
-        registerFogShadow();
+        // 雾影（fog_shadow）/ 雾影·改 / 雾影残像已于 2.4.5 按用户裁定删除。
         registerBadSoyokokoda();
-        registerFogShadow2();
 
         // 佐伯米莉亚（平民，交换身份）：按住技能键与人互换四样东西。见 docs/roles/佐伯米莉亚.md
         registerSaekiMiria();
@@ -543,32 +540,6 @@ public class MozzarellaMod implements ModInitializer {
         });
     }
 
-    /**
-     * 泽渡可可（coco）：中立阵营实况博主，独立胜利条件走宿主
-     * {@link io.wifi.starrailexpress.api.CustomWinnerRole}。见 {@link com.mozzarella.role.CocoRole}。
-     */
-    private void registerCoco() {
-        SRERole coco = TMMRoles.registerRole(new com.mozzarella.role.CocoRole());
-        // 主动技能【直播】（技能键）与【千里眼·凝视】（Shift+技能键）。
-        com.mozzarella.role.CocoLivestream.register(coco);
-        // 嘴臭 / 捉迷藏创伤综合征 / 魔女化倒计时与碎盾恢复 / 被动收入。
-        net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK
-                .register(com.mozzarella.role.CocoLogic::serverTick);
-        // 魔女爪（左键击退 + 三下致死）。
-        com.mozzarella.role.CocoClawHandler.register();
-        // 魔女化时徒手右键门 = 撬棍效果。
-        com.mozzarella.role.CocoWitchDoor.register();
-        // 魔女化期间她自己倒下 → 时间回溯，全场拨回魔女化之前。
-        com.mozzarella.role.CocoRewind.register();
-        // 开局重置跨局状态（含清掉上一局遗留的直播设备）。
-        io.wifi.starrailexpress.event.OnGameStarted.EVENT.register(w -> {
-            com.mozzarella.role.CocoLogic.onGameStart(w);
-            com.mozzarella.role.CocoLivestream.reset();
-        });
-        // 初始金币在角色真正分配时发（轮抽模式下 OnGameStarted 早于分配，见 CocoLogic#onRoleAssigned）。
-        org.agmas.harpymodloader.events.ModdedRoleAssigned.EVENT
-                .register(com.mozzarella.role.CocoLogic::onRoleAssigned);
-    }
 
     /**
      * 噬影者（role id 仍是 tainted_judas，2026/11 改名）：杀手阵营，
@@ -711,56 +682,6 @@ public class MozzarellaMod implements ModInitializer {
                 });
     }
 
-    /**
-     * 雾影（fog_shadow）：中立阵营。开局即隐去本相（不可见、无碰撞），只有"刚做完任务"的那几秒能显形，
-     * 靠被人注视攒恐惧值独立获胜。见 {@link com.mozzarella.role.FogShadowRole}。
-     */
-    private void registerFogShadow() {
-        SRERole fogShadow = TMMRoles.registerRole(new com.mozzarella.role.FogShadowRole());
-        // 主动技能【显形】（技能键）。
-        com.mozzarella.role.FogShadowSkill.register(fogShadow);
-
-        // 形态广播：隐形判定与刀枪射线都跑在观察者自己的客户端上，状态必须自己发过去。
-        PayloadTypeRegistry.playS2C().register(
-                com.mozzarella.network.FogShadowStatePayload.TYPE,
-                com.mozzarella.network.FogShadowStatePayload.CODEC);
-        // 显形时的强制转头。
-        PayloadTypeRegistry.playS2C().register(
-                com.mozzarella.network.FogShadowStarePayload.TYPE,
-                com.mozzarella.network.FogShadowStarePayload.CODEC);
-
-        // 状态机 / 注视扫描 / 恐惧累加 / 胜利判定。
-        net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK
-                .register(com.mozzarella.role.FogShadowLogic::serverTick);
-
-        // 开局按人数算出获胜线、清掉上一局残留，并让本相当场显现（含安全时间内）。
-        io.wifi.starrailexpress.event.OnGameStarted.EVENT
-                .register(com.mozzarella.role.FogShadowLogic::onGameStart);
-
-        // 隐匿时没有碰撞体积。挂着的原版隐身效果其实已经命中宿主自带的两条规则了，
-        // 这里再按角色状态补一条，免得哪次效果被别的机制摘掉就露馅。
-        io.wifi.starrailexpress.rules.CollisionRules.cantCollide
-                .add(com.mozzarella.role.FogShadowLogic::isHidden);
-        io.wifi.starrailexpress.rules.CollisionRules.cantPushableBy
-                .add(entity -> entity instanceof net.minecraft.world.entity.player.Player p
-                        && com.mozzarella.role.FogShadowLogic.isHidden(p));
-
-        // 结算：把隐形广播撤干净，别留到下一局。
-        io.wifi.starrailexpress.event.OnGameEnd.EVENT
-                .register((serverLevel, gameCCA) -> com.mozzarella.role.FogShadowLogic
-                        .clearAll(serverLevel.getServer()));
-
-        // 免疫玩家伤害；显形中挨打则改走"打断 + 补偿"支线（裁定 1 / 12）。
-        // 只注册"有击杀者"这一支：掉出列车 / 毒 / AFK 那类没有击杀者的死法走另一个事件，
-        // 不注册就天然照常生效。
-        io.wifi.starrailexpress.event.AllowPlayerDeathWithKiller.EVENT
-                .register(com.mozzarella.role.FogShadowLogic::allowDeath);
-        io.wifi.starrailexpress.event.OnPlayerDeath.EVENT.register((victim, reason) -> {
-            if (victim instanceof net.minecraft.server.level.ServerPlayer sp) {
-                com.mozzarella.role.FogShadowLogic.onDeath(sp);
-            }
-        });
-    }
 
     /**
      * 凑so（bad_soyokokoda）：杀手阵营的狙击手。只有一把狙击枪 + 三种马格南，
@@ -784,10 +705,6 @@ public class MozzarellaMod implements ModInitializer {
                         .clearAll(serverLevel.getServer()));
     }
 
-    /** 注册好的雾影·改与雾影残像，{@code RoleUtils.changeRole} 要用。 */
-    private static SRERole fogShadow2Role;
-    private static SRERole afterimageRole;
-
     private static SRERole fakerRole;
 
     /** 伪造家。客户端注册背包界面扩展要用（{@code FakerRoleScreenExtension}）。 */
@@ -809,68 +726,6 @@ public class MozzarellaMod implements ModInitializer {
         return haiqingRole;
     }
 
-    public static SRERole fogShadow2Role() {
-        return fogShadow2Role;
-    }
-
-    public static SRERole afterimageRole() {
-        return afterimageRole;
-    }
-
-    /**
-     * 雾影·改（fog_shadow_v2）与雾影残像（fog_shadow_afterimage）：投稿「雾影（修改方案A+B）」。
-     * 与旧雾影（fog_shadow）<b>并存</b>，按用户裁定做成两个独立职业，便于对照着玩。
-     * 见 {@link com.mozzarella.role.FogShadow2Role}。
-     */
-    private void registerFogShadow2() {
-        fogShadow2Role = TMMRoles.registerRole(new com.mozzarella.role.FogShadow2Role());
-        afterimageRole = TMMRoles.registerRole(new com.mozzarella.role.FogShadowAfterimageRole());
-        // 残像只能由【蔓延】变出来，永远不进随机分配池。
-        // 注册时设一次，SERVER_STARTED 再强制一次：宿主的职业配置（数量上限）在服务端启动时才加载，
-        // 可能把注册时设的 0 覆盖回去（Bug 84：残像仍会被分配）。
-        org.agmas.harpymodloader.Harpymodloader.setRoleMaximum(
-                com.mozzarella.role.FogShadowAfterimageRole.ID, 0);
-        net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(server ->
-                org.agmas.harpymodloader.Harpymodloader.setRoleMaximum(
-                        com.mozzarella.role.FogShadowAfterimageRole.ID, 0));
-
-        com.mozzarella.role.FogShadow2Skills.register(fogShadow2Role);
-
-        // 外观账本（谁在对谁显本相 / 谁是残像 / 谁顶着谁的皮）必须广播：
-        // 隐形与换皮都跑在观察者自己的客户端上。
-        PayloadTypeRegistry.playS2C().register(
-                com.mozzarella.network.FogShadow2StatePayload.TYPE,
-                com.mozzarella.network.FogShadow2StatePayload.CODEC);
-        PayloadTypeRegistry.playS2C().register(
-                com.mozzarella.network.FogShadow2StarePayload.TYPE,
-                com.mozzarella.network.FogShadow2StarePayload.CODEC);
-        // Bug 修复 146：雾影·改 本人右下角 HUD（恐惧累计 / 蔓延次数）数据推送
-        PayloadTypeRegistry.playS2C().register(
-                com.mozzarella.network.FogShadow2HudPayload.TYPE,
-                com.mozzarella.network.FogShadow2HudPayload.CODEC);
-
-        net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK
-                .register(com.mozzarella.role.FogShadow2Logic::serverTick);
-
-        io.wifi.starrailexpress.event.OnGameStarted.EVENT
-                .register(com.mozzarella.role.FogShadow2Logic::onGameStart);
-        // clearAll 里已经"先清账本再广播"，这儿不能再补一次 clear——那样清的是广播之后的账本，
-        // 客户端还是停在旧的一份（结算画面里雾影顶着别人的皮就是这么来的）。
-        io.wifi.starrailexpress.event.OnGameEnd.EVENT.register((serverLevel, gameCCA) ->
-                com.mozzarella.role.FogShadow2Logic.clearAll(serverLevel.getServer()));
-
-        // 残像右键雾影的尸体 = 接班。残像没有技能栏，只能走实体交互。
-        net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT
-                .register(com.mozzarella.role.FogShadow2Logic::onUseBody);
-
-        // 【散形】：显形期间护盾被击破 → 中止显形、隐身遁走、顶上伤害源的皮。
-        io.wifi.starrailexpress.event.OnShieldBroken.EVENT
-                .register(com.mozzarella.role.FogShadow2Logic::onShieldBroken);
-
-        // 「受困于这片区域」：跳车不死，只送回出生房间。
-        io.wifi.starrailexpress.event.AllowPlayerDeath.EVENT
-                .register(com.mozzarella.role.FogShadow2Logic::allowDeath);
-    }
 
     /**
      * 阵营业语音频道（第 137 项后半 + 第 140 项）：雾影阵营与集群各一条 SVC 分组，
@@ -1236,8 +1091,6 @@ public class MozzarellaMod implements ModInitializer {
                             output.accept(ModItems.QIAOLEZI);
 
                             // —— 中立阵营 ——
-                            // 泽渡可可
-                            output.accept(ModItems.COCO_PHOTO);
                             // 外卖员
                             output.accept(ModItems.ORDER_MACHINE);
                             output.accept(ModItems.ORDER_ACCEPTOR);

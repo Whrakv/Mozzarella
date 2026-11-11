@@ -70,8 +70,6 @@ public class ModItems {
     // ==================== 泽渡可可 ====================
 
     /** 【泽渡可可的照片】——右键贴在任何地方的自拍照；可可商店售卖。 */
-    public static final Item COCO_PHOTO = register("coco_photo",
-            new CocoPhotoItem(new Item.Properties().stacksTo(16)));
 
     // ==================== 堕化犹大 ====================
 
