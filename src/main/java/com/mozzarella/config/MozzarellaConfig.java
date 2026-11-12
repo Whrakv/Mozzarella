@@ -2743,7 +2743,7 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = -180, max = 180)
-    public int broomHeldYawDegrees = 40;
+    public int broomHeldYawDegrees = 90;
 
     /** 扫帚第三人称的俯仰角（度）。默认 0；正值把柄往上抬。 */
     @ConfigEntry.Category("tono_hanna")
@@ -2757,7 +2757,7 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = -180, max = 180)
-    public int broomHeldRollDegrees = 0;
+    public int broomHeldRollDegrees = -45;
 
     /**
      * 扫帚第三人称的左右偏移，单位是 0.1 个模型单位（1 模型单位 = 1/16 格）。默认 31（= 3.1 单位）。
@@ -2768,21 +2768,21 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = -320, max = 320)
-    public int broomHeldOffsetXTenths = 31;
+    public int broomHeldOffsetXTenths = 0;
 
     /** 扫帚第三人称的高低偏移（0.1 模型单位）。默认 -40（= −4.0 单位，往下）。 */
     @ConfigEntry.Category("tono_hanna")
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = -320, max = 320)
-    public int broomHeldOffsetYTenths = -40;
+    public int broomHeldOffsetYTenths = -90;
 
     /** 扫帚第三人称的前后偏移（0.1 模型单位）。默认 -26（= −2.6 单位）；越小越贴向身体。 */
     @ConfigEntry.Category("tono_hanna")
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = -320, max = 320)
-    public int broomHeldOffsetZTenths = -26;
+    public int broomHeldOffsetZTenths = 8;
 
     /** 扫帚第三人称的缩放（百分比）。默认 125。 */
     @ConfigEntry.Category("tono_hanna")
@@ -2790,6 +2790,18 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 25, max = 400)
     public int broomHeldScalePercent = 125;
+
+    /**
+     * 2.5.3.3：扫帚的<b>整体大小</b>（百分比）。默认 100。
+     *
+     * <p>与上面的「姿态：缩放」分开：那个是摆姿势时用的缩放，这一项是"扫帚本身多大"，
+     * 两者相乘得到最终大小（最终 = 姿态缩放 × 大小）。想让扫帚更唬人就只动这一项。</p>
+     */
+    @ConfigEntry.Category("tono_hanna")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 25, max = 400)
+    public int broomSizePercent = 100;
 
     // 体力时长不再做成配置项（1.14.0.0-alpha.22 第 78 项）：
     // 汉娜的体力就用普通平民的标准值（TMMRoles.CIVILIAN_MAX_SPRINT_TICKS = 10 秒）。

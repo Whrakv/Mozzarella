@@ -56,7 +56,8 @@ public final class BroomHeldPose {
         poseStack.mulPose(Axis.XP.rotationDegrees(cfg.broomHeldPitchDegrees));
         poseStack.mulPose(Axis.ZP.rotationDegrees(sign * cfg.broomHeldRollDegrees));
 
-        float scale = Math.max(0.01F, cfg.broomHeldScalePercent / 100.0F);
+        float scale = Math.max(0.01F, cfg.broomHeldScalePercent / 100.0F)
+                * Math.max(0.01F, cfg.broomSizePercent / 100.0F);
         poseStack.scale(scale, scale, scale);
     }
 }
