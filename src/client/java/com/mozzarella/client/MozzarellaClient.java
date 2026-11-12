@@ -403,6 +403,8 @@ public class MozzarellaClient implements ClientModInitializer {
 
         // 遁影中犹大脚下的影子（模型隐去后这是他唯一的可见标识）。
         JudasShadowRenderer.register();
+        // 2.5.2：扫帚在别人眼里左右翻转（镜像模型），自己视角保持原样。
+        BroomMirrorModel.register();
         // 2.4.0：遁影状态的拖尾（纯客户端，读的是同一份"谁在遁影"本地表）。
         JudasShadowTrail.register();
         // 调试：遁影中犹大（含自己）的受击判定箱轮廓（配置 judasShadowHitboxDebug，默认关）

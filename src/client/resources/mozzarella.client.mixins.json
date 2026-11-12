@@ -17,6 +17,7 @@
     "RienFirstPersonMixin",
     "RienThirdPersonMixin",
     "BadSoyokokodaReloadMixin",
+    "BroomMirrorMixin",
     "ChargeBlockInteractMixin",
     "ChargeSprintMixin",
     "ClientSkinCacheFallbackMixin",
