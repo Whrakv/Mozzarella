@@ -2732,77 +2732,6 @@ public class MozzarellaConfig implements ConfigData {
 
     // ==================== 远野汉娜（tono_hanna） ====================
 
-    // ---------- 2.5.3.2：扫帚的第三人称握持姿态（运行时可调，定稿后会把数值写回模型并删掉这套）----------
-
-    /**
-     * 扫帚在<b>第三人称</b>的偏航角（度）。默认 40。
-     *
-     * <p>正负决定"柄朝前 / 朝后"：和 0 的差越小越正对前方，接近 ±90 时卡片接近侧对镜头（会变薄）。</p>
-     */
-    @ConfigEntry.Category("tono_hanna")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = -180, max = 180)
-    public int broomHeldYawDegrees = 90;
-
-    /** 扫帚第三人称的俯仰角（度）。默认 0；正值把柄往上抬。 */
-    @ConfigEntry.Category("tono_hanna")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = -180, max = 180)
-    public int broomHeldPitchDegrees = 0;
-
-    /** 扫帚第三人称的滚转角（度）。默认 0；微调"帚尾翘起来一点/压下去一点"用。 */
-    @ConfigEntry.Category("tono_hanna")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = -180, max = 180)
-    public int broomHeldRollDegrees = -45;
-
-    /**
-     * 扫帚第三人称的左右偏移，单位是 0.1 个模型单位（1 模型单位 = 1/16 格）。默认 31（= 3.1 单位）。
-     *
-     * <p>正值往玩家右手外侧挪，负值往身体方向收。</p>
-     */
-    @ConfigEntry.Category("tono_hanna")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = -320, max = 320)
-    public int broomHeldOffsetXTenths = 0;
-
-    /** 扫帚第三人称的高低偏移（0.1 模型单位）。默认 -40（= −4.0 单位，往下）。 */
-    @ConfigEntry.Category("tono_hanna")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = -320, max = 320)
-    public int broomHeldOffsetYTenths = -90;
-
-    /** 扫帚第三人称的前后偏移（0.1 模型单位）。默认 -26（= −2.6 单位）；越小越贴向身体。 */
-    @ConfigEntry.Category("tono_hanna")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = -320, max = 320)
-    public int broomHeldOffsetZTenths = 8;
-
-    /** 扫帚第三人称的缩放（百分比）。默认 125。 */
-    @ConfigEntry.Category("tono_hanna")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 25, max = 400)
-    public int broomHeldScalePercent = 125;
-
-    /**
-     * 2.5.3.3：扫帚的<b>整体大小</b>（百分比）。默认 100。
-     *
-     * <p>与上面的「姿态：缩放」分开：那个是摆姿势时用的缩放，这一项是"扫帚本身多大"，
-     * 两者相乘得到最终大小（最终 = 姿态缩放 × 大小）。想让扫帚更唬人就只动这一项。</p>
-     */
-    @ConfigEntry.Category("tono_hanna")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 25, max = 400)
-    public int broomSizePercent = 100;
-
     // 体力时长不再做成配置项（1.14.0.0-alpha.22 第 78 项）：
     // 汉娜的体力就用普通平民的标准值（TMMRoles.CIVILIAN_MAX_SPRINT_TICKS = 10 秒）。
     // 想调手感请调下面三条"消耗倍率"。
@@ -3172,6 +3101,67 @@ public class MozzarellaConfig implements ConfigData {
     // 绘画任务不再由我们掷骰决定发不发，而是把 `Task.CUSTOM` 直接加进宿主自己的任务抽签候选池
     // （见 `PaintingQuest#taskPoolWithPainting` 与 `mixin/PaintingTaskAssignMixin`），
     // 频率、权重、次数递减、地图禁用名单全部交给宿主那套逻辑。
+
+    // ==================== 冰上梅露露（hikami_meruru） ====================
+
+    /**
+     * 【主动·治疗】一次能恢复的理智百分比（相对 {@code getMoodMax()}）。默认 25。
+     *
+     * <p>投稿口径："持续为其与自身恢复最多 25% 理智值"。</p>
+     */
+    @ConfigEntry.Category("hikami_meruru")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
+    public int meruruHealPercent = 25;
+
+    /** 【主动·治疗】把上面那部分理智恢复完需要多少秒。默认 5。 */
+    @ConfigEntry.Category("hikami_meruru")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 60)
+    public int meruruHealSeconds = 5;
+
+    /** 【主动·治疗】治疗结束后的冷却（秒）。默认 90。 */
+    @ConfigEntry.Category("hikami_meruru")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 600)
+    public int meruruHealCooldownSeconds = 90;
+
+    /** 【主动·治疗】能治疗到的最远距离（格）。默认 5（与刀的近战距离一致）。 */
+    @ConfigEntry.Category("hikami_meruru")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 32)
+    public int meruruHealRange = 5;
+
+    /** 【被动·魔女体质】每局最多触发几次（超过就直接真死）。默认 1。 */
+    @ConfigEntry.Category("hikami_meruru")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 10)
+    public int meruruWitchBodyUses = 1;
+
+    /** 【被动·魔女体质】假尸体保持多久之后开始冒绿色粒子（秒）。默认 60。 */
+    @ConfigEntry.Category("hikami_meruru")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 600)
+    public int meruruFakeParticleSeconds = 60;
+
+    /** 【被动·魔女体质】假死之后多久原地复活（秒）。默认 90。 */
+    @ConfigEntry.Category("hikami_meruru")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 10, max = 600)
+    public int meruruReviveSeconds = 90;
+
+    /** 【被动·魔女体质】假死期间是否禁止移动（否＝允许灵魂状态走动，仅调试用）。默认开。 */
+    @ConfigEntry.Category("hikami_meruru")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean meruruFakeFreeze = true;
 
     // ==================== 调试 ====================
 

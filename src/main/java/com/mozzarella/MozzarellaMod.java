@@ -351,6 +351,9 @@ public class MozzarellaMod implements ModInitializer {
         // 二阶堂希罗（平民，死亡回溯）：希罗的手机（上周目情报）+ 既视感警告。见 docs/roles/二阶堂希罗.md
         registerNikaidoHiro();
 
+        // 冰上梅露露（平民，胆怯的天使）：主动·治疗 + 被动·魔女体质（假死→复活）。
+        registerHikamiMeruru();
+
         // 新职业实装后一周内权重限时 ×3（1.14.0.0 第 4 项）。
         // 挂点与集群闸门共用"建池读取点"（见 mixin.ClusterPoolGateMixin）；日期表在类里。
         com.mozzarella.role.NewRoleBoost.register();
@@ -897,8 +900,7 @@ public class MozzarellaMod implements ModInitializer {
      * 半径 12 格内至多 2 名其他玩家时会触发【死亡回溯·既视感】，5 格内隔着墙还有人则进一步增强。
      * 见 {@link com.mozzarella.role.NikaidoHiroLogic}、{@link com.mozzarella.role.HiroIntel}。
      */
-    private void registerNikaidoHiro() {
-        // ⚠️ 顺序很重要：所有 payload 类型必须在**挂接收器之前**注册（Fabric 的
+    private void registerNikaidoHiro() {        // ⚠️ 顺序很重要：所有 payload 类型必须在**挂接收器之前**注册（Fabric 的
         // registerGlobalReceiver 会校验类型已注册，顺序反了会在模组初始化时直接抛异常、服务端起不来）。
         // 2.4.1 的 2.4.2 修复：这里原先是"先 NikaidoHiroLogic.register（内含 C2S 接收器）再注册类型"，正好踩中。
         PayloadTypeRegistry.playS2C().register(
@@ -911,6 +913,18 @@ public class MozzarellaMod implements ModInitializer {
         io.wifi.starrailexpress.api.SRERole hiro =
                 TMMRoles.registerRole(new com.mozzarella.role.NikaidoHiroRole());
         com.mozzarella.role.NikaidoHiroLogic.register(hiro);
+    }
+
+    /**
+     * 冰上梅露露（hikami_meruru）：平民阵营「胆怯的天使」。
+     * 主动【治疗】见 {@code com.mozzarella.role.meruru.MeruruHeal}，
+     * 被动【魔女体质】见 {@code com.mozzarella.role.meruru.MeruruFakeDeath}。
+     */
+    private void registerHikamiMeruru() {
+        io.wifi.starrailexpress.api.SRERole meruru =
+                TMMRoles.registerRole(new com.mozzarella.role.HikamiMeruruRole());
+        com.mozzarella.role.meruru.MeruruHeal.register(meruru);
+        com.mozzarella.role.meruru.MeruruFakeDeath.register();
     }
 
     /**
