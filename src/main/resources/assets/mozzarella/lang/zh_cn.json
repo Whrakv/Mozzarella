@@ -238,6 +238,7 @@
   "skill.mozzarella.judas.shadow_toggle.unusable": "——",
   "message.mozzarella.judas.marked": "你受到暗影沾染（%1$s / %2$s）",
   "message.mozzarella.judas.shield_broken": "暗影吞噬你的护盾",
+  "message.mozzarella.judas.kill_denied": "噬影没能收走 %s——噬影层数退回 2 层",
   "message.mozzarella.judas.broke_shield": "暗影吞噬 %s 的护盾",
   "message.mozzarella.judas.ally_kill_bounty": "被标记的 %1$s 死于同伙，你分得 %2$s 金币",
   "subtitles.mozzarella.judas_charge_start": "暗仪刺刀蓄力",

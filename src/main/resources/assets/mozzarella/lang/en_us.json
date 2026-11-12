@@ -329,6 +329,7 @@
   "skill.mozzarella.judas.shadow_toggle.unusable": "Unavailable for now",
   "message.mozzarella.judas.marked": "You have been shadow-marked (%1$s/%2$s)",
   "message.mozzarella.judas.shield_broken": "The devours shattered your shield!",
+  "message.mozzarella.judas.kill_denied": "Devour failed to finish %s - stacks fell back to 2",
   "message.mozzarella.judas.broke_shield": "Your devours shattered %s's shield",
   "message.mozzarella.judas.ally_kill_bounty": "Marked %1$s was killed by an ally - you earned %2$s coins",
   "death_reason.mozzarella.shadow_mark": "was devoured by the shadow",

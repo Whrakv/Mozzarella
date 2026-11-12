@@ -676,6 +676,11 @@ public final class JudasShadow {
 
         JudasMarkDebuff.clear(victim);
 
+        // 2.6.2（用户裁定）：满层"没打死人"时不再清 0，而是回退到 threshold − 1 层。
+        // 触发情形：护盾挡下、小骑士三四的第六感闪避、保险职员的保险、无敌等一切"该死不死的"。
+        // 这样下一次只要再补 1 层就又能触发击杀，不必从头攒三层。
+        int survivedMarks = Math.max(0, threshold - 1);
+
         SREArmorPlayerComponent armor = SREArmorPlayerComponent.KEY.get(victim);
         if (armor.hasArmor()) {
             // 有盾：消耗满层破盾，人不死。
@@ -685,8 +690,10 @@ public final class JudasShadow {
             // hasArmor() 同样是按两池之和判定的。它内部不 sync，所以补一句。
             armor.consumeArmor();
             armor.sync();
-            marks.put(victim.getUUID(), 0);
-            syncMarks(judas, victim.getUUID(), 0);
+            marks.put(victim.getUUID(), survivedMarks);
+            syncMarks(judas, victim.getUUID(), survivedMarks);
+            // 层数回退了，虚弱也跟着回到那一档（1 层缓慢 I / 2 层缓慢 II）
+            JudasMarkDebuff.apply(victim, survivedMarks);
             victim.displayClientMessage(
                     Component.translatable("message.mozzarella.judas.shield_broken"), true);
             judas.displayClientMessage(
@@ -696,6 +703,16 @@ public final class JudasShadow {
         marks.remove(victim.getUUID());
         syncMarks(judas, victim.getUUID(), 0);
         GameUtils.killPlayer(victim, true, judas, SHADOW_DEATH_REASON);
+        // 击杀被别家机制挡下来（闪避 / 保险 / 无敌 / 免死）→ 层数回退到 threshold − 1。
+        // 宿主是先返回、再结算死亡的情况也有：那类人其实真死了，死亡会走 onPlayerDeath 清表，
+        // 这里多写一次 2 层不会留下残留。
+        if (GameUtils.isPlayerAliveAndSurvival(victim)) {
+            marks.put(victim.getUUID(), survivedMarks);
+            syncMarks(judas, victim.getUUID(), survivedMarks);
+            JudasMarkDebuff.apply(victim, survivedMarks);
+            judas.displayClientMessage(
+                    Component.translatable("message.mozzarella.judas.kill_denied", victim.getDisplayName()), true);
+        }
     }
 
     /**
