@@ -3163,6 +3163,24 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     public boolean meruruFakeFreeze = true;
 
+    /**
+     * 【被动·魔女体质】转化成假死时补给击杀者的金币。默认 100。
+     *
+     * <p>死亡被我们拦下了，宿主不会自己发击杀奖励，所以照正常击杀的体感补上。</p>
+     */
+    @ConfigEntry.Category("hikami_meruru")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 1000)
+    public int meruruFakeDeathKillReward = 100;
+
+    /** 【被动·魔女体质】转化成假死时补给的对局时间（秒）。默认 30。0 ＝ 不加时。 */
+    @ConfigEntry.Category("hikami_meruru")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 300)
+    public int meruruFakeDeathKillTimeBonusSeconds = 30;
+
     // ==================== 调试 ====================
 
     /**
