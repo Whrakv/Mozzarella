@@ -2732,6 +2732,65 @@ public class MozzarellaConfig implements ConfigData {
 
     // ==================== 远野汉娜（tono_hanna） ====================
 
+    // ---------- 2.5.3.2：扫帚的第三人称握持姿态（运行时可调，定稿后会把数值写回模型并删掉这套）----------
+
+    /**
+     * 扫帚在<b>第三人称</b>的偏航角（度）。默认 40。
+     *
+     * <p>正负决定"柄朝前 / 朝后"：和 0 的差越小越正对前方，接近 ±90 时卡片接近侧对镜头（会变薄）。</p>
+     */
+    @ConfigEntry.Category("tono_hanna")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = -180, max = 180)
+    public int broomHeldYawDegrees = 40;
+
+    /** 扫帚第三人称的俯仰角（度）。默认 0；正值把柄往上抬。 */
+    @ConfigEntry.Category("tono_hanna")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = -180, max = 180)
+    public int broomHeldPitchDegrees = 0;
+
+    /** 扫帚第三人称的滚转角（度）。默认 0；微调"帚尾翘起来一点/压下去一点"用。 */
+    @ConfigEntry.Category("tono_hanna")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = -180, max = 180)
+    public int broomHeldRollDegrees = 0;
+
+    /**
+     * 扫帚第三人称的左右偏移，单位是 0.1 个模型单位（1 模型单位 = 1/16 格）。默认 31（= 3.1 单位）。
+     *
+     * <p>正值往玩家右手外侧挪，负值往身体方向收。</p>
+     */
+    @ConfigEntry.Category("tono_hanna")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = -320, max = 320)
+    public int broomHeldOffsetXTenths = 31;
+
+    /** 扫帚第三人称的高低偏移（0.1 模型单位）。默认 -40（= −4.0 单位，往下）。 */
+    @ConfigEntry.Category("tono_hanna")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = -320, max = 320)
+    public int broomHeldOffsetYTenths = -40;
+
+    /** 扫帚第三人称的前后偏移（0.1 模型单位）。默认 -26（= −2.6 单位）；越小越贴向身体。 */
+    @ConfigEntry.Category("tono_hanna")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = -320, max = 320)
+    public int broomHeldOffsetZTenths = -26;
+
+    /** 扫帚第三人称的缩放（百分比）。默认 125。 */
+    @ConfigEntry.Category("tono_hanna")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 25, max = 400)
+    public int broomHeldScalePercent = 125;
+
     // 体力时长不再做成配置项（1.14.0.0-alpha.22 第 78 项）：
     // 汉娜的体力就用普通平民的标准值（TMMRoles.CIVILIAN_MAX_SPRINT_TICKS = 10 秒）。
     // 想调手感请调下面三条"消耗倍率"。
