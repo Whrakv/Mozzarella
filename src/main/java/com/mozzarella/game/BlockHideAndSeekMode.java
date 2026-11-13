@@ -65,6 +65,10 @@ public class BlockHideAndSeekMode extends GameMode {
                 game.addRole(player, ModRoles.NATURE_SPIRIT);
             }
         }
+        // 2.8.0.10：追踪者开局封锁（无法移动 / 致盲 / 无法使用物品）。
+        if (!order.isEmpty()) {
+            com.mozzarella.role.WylderRole.beginSpawnLock(order.get(0));
+        }
     }
 
     /** 本模式没有会议（躲猫猫不投票）。 */

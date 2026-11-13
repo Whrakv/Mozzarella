@@ -1826,7 +1826,7 @@
   "text.autoconfig.mozzarella.option.blockHideSeekMinutes": "方块躲猫猫：时长（分钟）",
   "text.autoconfig.mozzarella.option.blockHideSeekMinutes.@Tooltip": "一局多久；时间耗尽由躲藏方获胜。\n范围：1~30。默认：5。",
   "announcement.star.role.wylder": "追踪者",
-  "announcement.star.goals.wylder": "找到他们",
+  "announcement.star.goals.wylder": "杀死所有自然精灵",
   "info.screen.roleid.wylder": "§c§l平民阵营§r（方块躲猫猫·抓捕方）\n\n§e【无尽第六感】§r\n · 整局常驻，躲藏方的击杀对你无效。\n§e【无限体力】§r\n · 体力永不耗尽。\n§e【技能·疾行】§r§2（冷却：${wylderSprintCooldownSeconds} 秒）§r\n · 按技能键获得 ${wylderSprintSeconds} 秒速度 II。\n",
   "info.screen.roleid.wylder.simple": "§c§l平民阵营§r（抓捕方）\n · 无尽第六感：不会被躲藏方击杀。\n · 无限体力。\n · 按技能键获得速度 II，用来追人。",
   "skill.mozzarella.wylder.sprint": "疾行",
@@ -1849,5 +1849,8 @@
   "text.autoconfig.mozzarella.option.wylderPillarSlowSeconds.@Tooltip": "被掀出来的躲藏方吃多久缓慢 III。\n范围：0~60。默认：5。",
   "text.autoconfig.mozzarella.option.wylderSwordNoCooldown": "追踪者：大剑无击杀冷却",
   "text.autoconfig.mozzarella.option.wylderSwordNoCooldown.@Tooltip": "开启后追踪者的大剑不会因为击杀进入冷却。默认：开。",
-  "message.mozzarella.block_hide_seek.disguised_as": "你变成了 %s"
+  "message.mozzarella.block_hide_seek.disguised_as": "你变成了 %s",
+  "message.mozzarella.wylder.lock_over": "封锁解除，开始行动",
+  "text.autoconfig.mozzarella.option.blockHideSeekSeekerLockSeconds": "方块躲猫猫：追踪者开局封锁（秒）",
+  "text.autoconfig.mozzarella.option.blockHideSeekSeekerLockSeconds.@Tooltip": "追踪者开局多少秒内无法移动、致盲、无法使用物品。\n范围：0~300。默认：60。"
 }

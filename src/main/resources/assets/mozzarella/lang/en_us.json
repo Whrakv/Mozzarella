@@ -1826,7 +1826,7 @@
   "text.autoconfig.mozzarella.option.blockHideSeekMinutes": "Block H&S: round time (min)",
   "text.autoconfig.mozzarella.option.blockHideSeekMinutes.@Tooltip": "Round length; when time runs out the hiders win.\nRange: 1-30. Default: 5.",
   "announcement.star.role.wylder": "Wylder",
-  "announcement.star.goals.wylder": "Find them",
+  "announcement.star.goals.wylder": "Kill every Nature Spirit",
   "info.screen.roleid.wylder": "Passenger faction (Block Hide and Seek - seeker)\n\n[Endless sixth sense]\n - Always active; hiders cannot kill you.\n[Endless stamina]\n - Your stamina never runs out.\n[Skill - Dash] (cooldown: ${wylderSprintCooldownSeconds}s)\n - Press the skill key for ${wylderSprintSeconds}s of Speed II.\n",
   "info.screen.roleid.wylder.simple": "Passenger faction (seeker)\n - Endless sixth sense: hiders cannot kill you.\n - Endless stamina.\n - Press the skill key for Speed II.",
   "skill.mozzarella.wylder.sprint": "Dash",
@@ -1849,5 +1849,8 @@
   "text.autoconfig.mozzarella.option.wylderPillarSlowSeconds.@Tooltip": "How long flushed-out hiders get Slowness III.\nRange: 0-60. Default: 5.",
   "text.autoconfig.mozzarella.option.wylderSwordNoCooldown": "Wylder: greatsword has no kill cooldown",
   "text.autoconfig.mozzarella.option.wylderSwordNoCooldown.@Tooltip": "When on, the greatsword never enters cooldown after a kill. Default: on.",
-  "message.mozzarella.block_hide_seek.disguised_as": "You turned into %s"
+  "message.mozzarella.block_hide_seek.disguised_as": "You turned into %s",
+  "message.mozzarella.wylder.lock_over": "Lock lifted - go",
+  "text.autoconfig.mozzarella.option.blockHideSeekSeekerLockSeconds": "Block H&S: seeker spawn lock (s)",
+  "text.autoconfig.mozzarella.option.blockHideSeekSeekerLockSeconds.@Tooltip": "Seconds the seeker cannot move, is blinded and cannot use items at round start.\nRange: 0-300. Default: 60."
 }

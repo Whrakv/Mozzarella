@@ -3195,7 +3195,14 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 1, max = 30)
-    public int blockHideSeekMinutes = 5;
+    public int blockHideSeekMinutes = 6;
+
+    /** 【方块躲猫猫】追踪者开局封锁几秒（无法移动 / 致盲 / 无法使用物品）。默认 60。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 300)
+    public int blockHideSeekSeekerLockSeconds = 60;
 
     /** 【方块躲猫猫】躲藏方每存活 1 分钟获得多少金币。默认 150。 */
     @ConfigEntry.Category("block_hide_seek")
