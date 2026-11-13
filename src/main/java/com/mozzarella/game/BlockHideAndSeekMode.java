@@ -1,0 +1,123 @@
+package com.mozzarella.game;
+
+import com.mozzarella.MozzarellaMod;
+import com.mozzarella.config.MozzarellaConfig;
+
+import io.wifi.starrailexpress.api.GameMode;
+import io.wifi.starrailexpress.api.SRERole;
+import io.wifi.starrailexpress.api.SREGameModes;
+import io.wifi.starrailexpress.cca.SREGameWorldComponent;
+import io.wifi.starrailexpress.game.GameUtils;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Player;
+import org.agmas.noellesroles.role.ModRoles;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Random;
+
+/**
+ * 【方块躲猫猫】模式（2.8.0）：躲藏方全部是<b>自然精灵</b>（变成方块躲起来），
+ * 抓捕方是配置数量的「追踪者」（{@code Wylder}）。
+ *
+ * <h3>本模式专属规则（用户裁定，别照搬宿主）</h3>
+ * <ul>
+ *   <li><b>时间耗尽 → 躲藏方获胜</b>。自然精灵原本属杀手阵营，正常规则下享受不到"时间到＝平民赢"，
+ *       所以这条只在 {@link #ID} 这个模式下由 {@code AllowGameEnd} 改判；</li>
+ *   <li><b>击杀不延长对局时间</b>（原版"击杀加时"在本模式不适用）；</li>
+ *   <li>分配：配置项 {@code blockHideSeekSeekers} 决定追踪者数量（默认 1），<b>其余玩家全是自然精灵</b>。</li>
+ * </ul>
+ *
+ * <p>注册方式很轻：{@code SREGameModes.GAME_MODES} 是一张 public 的 HashMap，
+ * 把本类实例 put 进去就会出现在宿主的模式选择列表里（显示名走 lang 键
+ * {@code gui.sre.vote_flow.mode_name.block_hide_and_seek} 与 {@code hud.sre.tip.gamemode.block_hide_and_seek}）。</p>
+ */
+public class BlockHideAndSeekMode extends GameMode {
+
+    public static final ResourceLocation ID =
+            ResourceLocation.fromNamespaceAndPath(MozzarellaMod.MOD_ID, "block_hide_and_seek");
+
+    public BlockHideAndSeekMode() {
+        // 第三个参数是最少玩家数：1 名追踪者 + 1 名躲藏方。
+        super(ID, defaultTimeTicks(), 2);
+    }
+
+    /** 默认时长（刻）：配置项以分钟计，默认 5 分钟。 */
+    private static int defaultTimeTicks() {
+        return Math.max(1, MozzarellaConfig.get().blockHideSeekMinutes) * 60 * 20;
+    }
+
+    @Override
+    public void initializeGame(ServerLevel level, SREGameWorldComponent game, List<net.minecraft.server.level.ServerPlayer> players) {
+        List<net.minecraft.server.level.ServerPlayer> order = new ArrayList<>(players);
+        Collections.shuffle(order, new Random(level.getRandom().nextLong()));
+
+        int seekerCount = Math.max(1, MozzarellaConfig.get().blockHideSeekSeekers);
+        seekerCount = Math.min(seekerCount, Math.max(0, order.size() - 1));
+
+        for (int i = 0; i < order.size(); i++) {
+            net.minecraft.server.level.ServerPlayer player = order.get(i);
+            if (i < seekerCount) {
+                game.addRole(player, seekerRole());
+            } else {
+                game.addRole(player, ModRoles.NATURE_SPIRIT);
+            }
+        }
+    }
+
+    /** 本模式没有会议（躲猫猫不投票）。 */
+    @Override
+    public boolean canHaveMeeting() {
+        return false;
+    }
+
+    /**
+     * 谁算"赢"。
+     *
+     * <p>本模式的判据就是：<b>躲藏方（自然精灵）赢</b>——时间耗尽由 {@code AllowGameEnd} 改判成
+     * {@code PASSENGERS}，这里对躲藏方返回 true；抓捕方（追踪者）只有在躲藏方全灭时才算赢，
+     * 那种情况由宿主的"全灭"流程处理，这里不额外宣称。</p>
+     */
+    @Override
+    public boolean isPlayerWinning(ServerLevel level, net.minecraft.server.level.ServerPlayer player,
+            SRERole role, io.wifi.starrailexpress.cca.SREGameRoundEndComponent roundEnd,
+            SREGameWorldComponent game) {
+        return role != null && ModRoles.NATURE_SPIRIT_ID.equals(role.identifier());
+    }
+
+    /**
+     * 抓捕方用的职业。
+     *
+     * <p><b>2.8.0 现状</b>：追踪者（Wylder）还没落地，先借用我们自己的小骑士三四当抓捕方
+     * （它本身就有第六感与近战能力）；Wylder 完成后这里换成它。</p>
+     */
+    private static SRERole seekerRole() {
+        return MozzarellaMod.sanSiRoleInstance;
+    }
+
+    /** 当前对局是不是本模式。 */
+    public static boolean isActive(SREGameWorldComponent game) {
+        return game != null && game.gameMode != null && ID.equals(game.gameMode.identifier);
+    }
+
+    /** 注册进宿主模式表，并挂"时间到＝躲藏方赢"的判定。 */
+    public static void register() {
+        if (!SREGameModes.GAME_MODES.containsKey(ID)) {
+            SREGameModes.GAME_MODES.put(ID, new BlockHideAndSeekMode());
+        }
+        io.wifi.starrailexpress.event.AllowGameEnd.EVENT_END.register((level, status, forced) -> {
+            SREGameWorldComponent game = level == null ? null : SREGameWorldComponent.KEY.get(level);
+            if (!isActive(game)) {
+                return GameUtils.WinStatus.NOT_MODIFY;
+            }
+            // 只有"时间耗尽"改判成躲藏方胜；其余结束方式（躲藏方/抓捕方被全灭等）照宿主判定，
+            // 不要在这里抢着改写，否则"全歼躲藏方"也会被误判成躲藏方赢。
+            if (status == GameUtils.WinStatus.TIME) {
+                return GameUtils.WinStatus.PASSENGERS;
+            }
+            return GameUtils.WinStatus.NOT_MODIFY;
+        });
+    }
+}

@@ -3181,6 +3181,22 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 0, max = 300)
     public int meruruFakeDeathKillTimeBonusSeconds = 30;
 
+    // ==================== 方块躲猫猫模式（block_hide_seek） ====================
+
+    /** 【方块躲猫猫】一局有几个「追踪者」（抓捕方）。默认 1，其余玩家全是自然精灵。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 16)
+    public int blockHideSeekSeekers = 1;
+
+    /** 【方块躲猫猫】一局时长（分钟）。默认 5；时间耗尽由躲藏方获胜。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 30)
+    public int blockHideSeekMinutes = 5;
+
     // ==================== 调试 ====================
 
     /**

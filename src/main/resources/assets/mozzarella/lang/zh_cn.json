@@ -1817,5 +1817,12 @@
   "text.autoconfig.mozzarella.option.sniperDiagnostics": "狙击枪诊断",
   "text.autoconfig.mozzarella.option.rienDiagnostics": "食指击杀结算诊断日志",
   "text.autoconfig.mozzarella.option.rienDiagnostics.@Tooltip": "打开后每一次击杀结算都会在服务端日志写一行 [RienDiag]：受害者、击杀者、走了哪条判定（batch = 攻击批次内 / late = 死亡晚于攻击结算、沿用发射时快照 / foreign = 没用双蛇杖）、correctTarget / correctWeapon / 本次加的业，以及各处的目标与形态。默认关闭。",
-  "text.autoconfig.mozzarella.option.sniperDiagnostics.@Tooltip": "开着时，每次左键开火都会在快捷栏标题上显示判定结果：已打出 / 没打出来 + 原因（手上不是狙击枪、还在冷却、膛里没有子弹）。\n每次点击还会在日志里写一行 [SniperDiag]（客户端与服务端各一份）。\n用来分辨「这一枪是我没打出来还是游戏有问题」。\n默认：关。"
+  "text.autoconfig.mozzarella.option.sniperDiagnostics.@Tooltip": "开着时，每次左键开火都会在快捷栏标题上显示判定结果：已打出 / 没打出来 + 原因（手上不是狙击枪、还在冷却、膛里没有子弹）。\n每次点击还会在日志里写一行 [SniperDiag]（客户端与服务端各一份）。\n用来分辨「这一枪是我没打出来还是游戏有问题」。\n默认：关。",
+  "gui.sre.vote_flow.mode_name.block_hide_and_seek": "方块躲猫猫",
+  "hud.sre.tip.gamemode.block_hide_and_seek": "方块躲猫猫模式",
+  "text.autoconfig.mozzarella.category.block_hide_seek": "方块躲猫猫模式",
+  "text.autoconfig.mozzarella.option.blockHideSeekSeekers": "方块躲猫猫：追踪者数量",
+  "text.autoconfig.mozzarella.option.blockHideSeekSeekers.@Tooltip": "本模式里有几名「追踪者」（抓捕方），其余玩家全部是自然精灵。\n范围：1~16。默认：1。",
+  "text.autoconfig.mozzarella.option.blockHideSeekMinutes": "方块躲猫猫：时长（分钟）",
+  "text.autoconfig.mozzarella.option.blockHideSeekMinutes.@Tooltip": "一局多久；时间耗尽由躲藏方获胜。\n范围：1~30。默认：5。"
 }

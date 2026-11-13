@@ -44,6 +44,15 @@ import java.awt.Color;
 
 public class MozzarellaMod implements ModInitializer {
     public static final String MOD_ID = "mozzarella";
+
+    /**
+     * 2.8.0：小骑士三四的职业实例。
+     *
+     * <p>方块躲猫猫模式的"追踪者"还没做出来之前，先借它当抓捕方（它本身有第六感与近战），
+     * Wylder 落地后把 {@code BlockHideAndSeekMode#seekerRole()} 换掉即可。</p>
+     */
+    public static SRERole sanSiRoleInstance;
+
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     @Override
@@ -354,6 +363,9 @@ public class MozzarellaMod implements ModInitializer {
         // 冰上梅露露（平民，胆怯的天使）：主动·治疗 + 被动·魔女体质（假死→复活）。
         registerHikamiMeruru();
 
+        // 方块躲猫猫模式（2.8.0）：躲藏方全是自然精灵，抓捕方是追踪者。
+        com.mozzarella.game.BlockHideAndSeekMode.register();
+
         // 新职业实装后一周内权重限时 ×3（1.14.0.0 第 4 项）。
         // 挂点与集群闸门共用"建池读取点"（见 mixin.ClusterPoolGateMixin）；日期表在类里。
         com.mozzarella.role.NewRoleBoost.register();
@@ -477,6 +489,8 @@ public class MozzarellaMod implements ModInitializer {
                         .setCanPickUpRevolver(false))
                 .setDefaultMax(1);
         TMMRoles.addRoleComponents(SansiPlayerComponent.KEY);
+        // 2.8.0：方块躲猫猫模式暂时借用小骑士三四当"追踪者"，这里留个引用。
+        sanSiRoleInstance = sansiRole;
         // 黑月大剑：商店替换大剑 + 技能【附着黑夜气息】+ 剑气 + 「不得其名」彩蛋
         com.mozzarella.particle.ModParticles.init();
         com.mozzarella.role.DarkMoon.register(sansiRole);

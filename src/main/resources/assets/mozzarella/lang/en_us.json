@@ -1817,5 +1817,12 @@
   "text.autoconfig.mozzarella.option.sniperDiagnostics": "Sniper diagnostics",
   "text.autoconfig.mozzarella.option.rienDiagnostics": "Index kill-settlement diagnostics",
   "text.autoconfig.mozzarella.option.rienDiagnostics.@Tooltip": "When on, every kill settlement writes a [RienDiag] line to the server log: victim, killer, which branch decided it (batch / late = death arrived after the attack was settled, so the launch-time snapshot is reused / foreign = no staff involved), correctTarget, correctWeapon, the karma added, plus every target and form involved. Off by default.",
-  "text.autoconfig.mozzarella.option.sniperDiagnostics.@Tooltip": "While on, every left-click shot attempt shows its verdict on the action bar: fired, or dropped plus the reason (not holding the sniper rifle, still on cooldown, no ammo).\nEach attempt also writes a [SniperDiag] line to the log (client and server).\nUse it to tell \"I mis-timed it\" apart from \"something is broken\".\nDefault: off."
+  "text.autoconfig.mozzarella.option.sniperDiagnostics.@Tooltip": "While on, every left-click shot attempt shows its verdict on the action bar: fired, or dropped plus the reason (not holding the sniper rifle, still on cooldown, no ammo).\nEach attempt also writes a [SniperDiag] line to the log (client and server).\nUse it to tell \"I mis-timed it\" apart from \"something is broken\".\nDefault: off.",
+  "gui.sre.vote_flow.mode_name.block_hide_and_seek": "Block Hide and Seek",
+  "hud.sre.tip.gamemode.block_hide_and_seek": "Block Hide and Seek",
+  "text.autoconfig.mozzarella.category.block_hide_seek": "Block Hide and Seek",
+  "text.autoconfig.mozzarella.option.blockHideSeekSeekers": "Block H&S: seeker count",
+  "text.autoconfig.mozzarella.option.blockHideSeekSeekers.@Tooltip": "How many seekers this mode assigns; everyone else becomes a Nature Spirit.\nRange: 1-16. Default: 1.",
+  "text.autoconfig.mozzarella.option.blockHideSeekMinutes": "Block H&S: round time (min)",
+  "text.autoconfig.mozzarella.option.blockHideSeekMinutes.@Tooltip": "Round length; when time runs out the hiders win.\nRange: 1-30. Default: 5."
 }
