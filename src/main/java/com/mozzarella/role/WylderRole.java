@@ -165,10 +165,12 @@ public class WylderRole extends NormalRole {
         });
     }
 
-    /** 2.8.0.13：追踪者的初始物品——开锁器 + 撬棍。 */
+    /** 2.8.0.13：追踪者的初始物品——大剑 + 开锁器 + 撬棍。 */
     @Override
     public java.util.List<net.minecraft.world.item.ItemStack> getDefaultItems() {
         java.util.List<net.minecraft.world.item.ItemStack> items = new java.util.ArrayList<>();
+        // 2.8.0.15：大剑（用户要求补上；它本身没有击杀冷却，见 wylderSwordNoCooldown）
+        items.add(new net.minecraft.world.item.ItemStack(com.mozzarella.item.ModItems.DARK_MOON_GREATSWORD));
         items.add(new net.minecraft.world.item.ItemStack(io.wifi.starrailexpress.index.TMMItems.LOCKPICK));
         items.add(new net.minecraft.world.item.ItemStack(io.wifi.starrailexpress.index.TMMItems.CROWBAR));
         return items;
