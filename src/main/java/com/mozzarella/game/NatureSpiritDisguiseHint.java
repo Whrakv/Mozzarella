@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import io.wifi.starrailexpress.cca.SREGameWorldComponent;
-import io.wifi.starrailexpress.disguise.EntityDisguiseManager;
+import io.wifi.starrailexpress.disguise.EntityDisguise;
 import io.wifi.starrailexpress.disguise.EntityDisguiseState;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
@@ -49,7 +49,7 @@ public final class NatureSpiritDisguiseHint {
                 LAST.remove(player.getUUID());
                 continue;
             }
-            EntityDisguiseState state = EntityDisguiseManager.get(player.getUUID());
+            EntityDisguiseState state = EntityDisguise.get(player.getUUID());
             if (state == null || state.isNone()) {
                 LAST.remove(player.getUUID());
                 continue;
@@ -80,10 +80,21 @@ public final class NatureSpiritDisguiseHint {
 
     /** 从变身状态里解析出"变成了什么"的可读名字。 */
     private static Component labelOf(EntityDisguiseState state) {
-        // 1) NBT 里带方块 id 的情况（展示实体 / 微缩方块都这么存）
+        // 1) 自然精灵走的是 EntityDisguise.disguiseKeepEyeHeight(..., NBT)，方块存在 "BlockState" 键里
         var nbt = state.nbt();
+        if (nbt != null && nbt.contains("BlockState")) {
+            try {
+                var blockState = net.minecraft.nbt.NbtUtils.readBlockState(
+                        net.minecraft.core.registries.BuiltInRegistries.BLOCK.asLookup(), nbt.getCompound("BlockState"));
+                if (blockState != null && !blockState.isAir()) {
+                    return blockState.getBlock().getName();
+                }
+            } catch (Exception ignored) {
+                // 结构不匹配就走下面的兜底
+            }
+        }
         if (nbt != null) {
-            for (String key : new String[] { "id", "block", "block_id", "BlockId" }) {
+            for (String key : new String[] { "block_state", "id", "block" }) {
                 if (nbt.contains(key)) {
                     var rl = net.minecraft.resources.ResourceLocation.tryParse(nbt.getString(key));
                     if (rl != null) {
