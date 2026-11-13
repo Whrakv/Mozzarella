@@ -3241,6 +3241,12 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
     public int wylderPillarSlowSeconds = 5;
 
+    /** 【追踪者】大剑是否没有击杀冷却。默认开（用户 2.8.0.6）。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean wylderSwordNoCooldown = true;
+
     // ==================== 调试 ====================
 
     /**

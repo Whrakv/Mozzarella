@@ -214,6 +214,19 @@ public class WylderRole extends NormalRole {
             }
             return net.minecraft.world.InteractionResultHolder.success(stack);
         });
+
+        // 大剑没有击杀冷却（2.8.0.6）：每 tick 把追踪者身上大剑的物品冷却清掉。
+        // 宿主/我们在击杀后挂的是 ItemCooldowns 上的物品冷却，直接移除即可。
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(server -> {
+            if (!MozzarellaConfig.get().wylderSwordNoCooldown) {
+                return;
+            }
+            for (ServerPlayer sp : server.getPlayerList().getPlayers()) {
+                if (isWylder(sp)) {
+                    sp.getCooldowns().removeCooldown(com.mozzarella.item.ModItems.DARK_MOON_GREATSWORD);
+                }
+            }
+        });
     }
 
     static {

@@ -1846,5 +1846,7 @@
   "text.autoconfig.mozzarella.option.blockHideSeekSeekerCoinsPerMinute": "方块躲猫猫：追踪者每分钟金币",
   "text.autoconfig.mozzarella.option.blockHideSeekSeekerCoinsPerMinute.@Tooltip": "追踪者每存活满 1 分钟获得的金币。\n范围：0~1000。默认：150。",
   "text.autoconfig.mozzarella.option.wylderPillarSlowSeconds": "追踪者：袭击桩柱缓慢时长（秒）",
-  "text.autoconfig.mozzarella.option.wylderPillarSlowSeconds.@Tooltip": "被掀出来的躲藏方吃多久缓慢 III。\n范围：0~60。默认：5。"
+  "text.autoconfig.mozzarella.option.wylderPillarSlowSeconds.@Tooltip": "被掀出来的躲藏方吃多久缓慢 III。\n范围：0~60。默认：5。",
+  "text.autoconfig.mozzarella.option.wylderSwordNoCooldown": "追踪者：大剑无击杀冷却",
+  "text.autoconfig.mozzarella.option.wylderSwordNoCooldown.@Tooltip": "开启后追踪者的大剑不会因为击杀进入冷却。默认：开。"
 }
