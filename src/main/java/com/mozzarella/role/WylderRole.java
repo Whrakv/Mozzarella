@@ -48,6 +48,9 @@ public class WylderRole extends NormalRole {
         setCanSeeCoin(true);
         setVigilanteTeam(true);
         setOccupiedRoleCount(0);
+        // 2.8.0.23：追踪者本能透视 + 夜视（能透视到其他追踪者，见 client.mixin.WylderInstinctMixin）
+        setCanUseInstinct(true);
+        setInstinctNightVision(true);
     }
 
     public void registerSkills() {
