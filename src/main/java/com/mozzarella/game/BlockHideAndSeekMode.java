@@ -173,6 +173,42 @@ public class BlockHideAndSeekMode extends GameMode {
         }
     }
 
+    /**
+     * 2.8.0.22：时间归零由我们自己结算。
+     *
+     * <p>实测确认：本模式下时间跑到 0 时宿主<b>压根不会</b>发 {@code AllowGameEnd}（日志里没有那行），
+     * 所以"时间耗尽 = 躲藏方胜"这条必须自己触发：时间到 0 就把所有人判给躲藏方，
+     * 再调 {@code GameUtils.stopGame(level)} 收场。</p>
+     */
+    @Override
+    public void tickServerGameLoop(ServerLevel level, SREGameWorldComponent game) {
+        super.tickServerGameLoop(level, game);
+        if (!isActive(game)) {
+            return;
+        }
+        var clock = io.wifi.starrailexpress.cca.SREGameTimeComponent.KEY.get(level);
+        if (clock == null || clock.getTime() > 0) {
+            return;
+        }
+        try {
+            var roundEnd = io.wifi.starrailexpress.cca.SREGameRoundEndComponent.KEY.get(level);
+            if (roundEnd != null) {
+                java.util.List<net.minecraft.server.level.ServerPlayer> hiders = new java.util.ArrayList<>();
+                for (net.minecraft.server.level.ServerPlayer player : level.getServer().getPlayerList().getPlayers()) {
+                    var role = game.getRole(player);
+                    if (role != null && ModRoles.NATURE_SPIRIT_ID.equals(role.identifier())) {
+                        hiders.add(player);
+                    }
+                }
+                roundEnd.setRoundEndData(hiders, GameUtils.WinStatus.PASSENGERS);
+                roundEnd.sync();
+            }
+            GameUtils.stopGame(level);
+        } catch (Throwable t) {
+            com.mozzarella.MozzarellaMod.LOGGER.warn("[BlockHideSeek] 时间到结算失败: {}", t.toString());
+        }
+    }
+
     /** 当前对局还有没有活着的追踪者。 */
     public static boolean anySeekerAlive(ServerLevel level) {
         for (net.minecraft.server.level.ServerPlayer player : level.getServer().getPlayerList().getPlayers()) {
