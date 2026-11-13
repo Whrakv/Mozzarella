@@ -1834,5 +1834,8 @@
   "text.autoconfig.mozzarella.option.wylderSprintSeconds.@Tooltip": "How long Speed II lasts.\nRange: 1-30. Default: 4.",
   "text.autoconfig.mozzarella.option.wylderSprintCooldownSeconds": "Wylder: skill cooldown (s)",
   "text.autoconfig.mozzarella.option.wylderSprintCooldownSeconds.@Tooltip": "Skill cooldown.\nRange: 0-120. Default: 20.",
-  "message.mozzarella.wylder.sixth_sense": "Sixth sense: the damage was negated"
+  "message.mozzarella.wylder.sixth_sense": "Sixth sense: the damage was negated",
+  "message.mozzarella.block_hide_seek.minute_income": "Survived %2$s min: +%1$s coins",
+  "text.autoconfig.mozzarella.option.blockHideSeekHiderCoinsPerMinute": "Block H&S: hider coins per minute",
+  "text.autoconfig.mozzarella.option.blockHideSeekHiderCoinsPerMinute.@Tooltip": "Coins granted per full minute survived.\nRange: 0-1000. Default: 150."
 }

@@ -3197,6 +3197,13 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 1, max = 30)
     public int blockHideSeekMinutes = 5;
 
+    /** 【方块躲猫猫】躲藏方每存活 1 分钟获得多少金币。默认 150。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 1000)
+    public int blockHideSeekHiderCoinsPerMinute = 150;
+
     // ==================== 追踪者 Wylder（方块躲猫猫抓捕方） ====================
 
     /** 【追踪者】技能「速度 II」持续几秒。默认 4。 */

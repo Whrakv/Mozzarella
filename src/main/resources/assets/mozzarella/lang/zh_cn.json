@@ -1834,5 +1834,8 @@
   "text.autoconfig.mozzarella.option.wylderSprintSeconds.@Tooltip": "速度 II 持续多久。\n范围：1~30。默认：4。",
   "text.autoconfig.mozzarella.option.wylderSprintCooldownSeconds": "追踪者：技能冷却（秒）",
   "text.autoconfig.mozzarella.option.wylderSprintCooldownSeconds.@Tooltip": "技能冷却。\n范围：0~120。默认：20。",
-  "message.mozzarella.wylder.sixth_sense": "第六感：这次伤害被抵消了"
+  "message.mozzarella.wylder.sixth_sense": "第六感：这次伤害被抵消了",
+  "message.mozzarella.block_hide_seek.minute_income": "存活 %2$s 分钟：+%1$s 金币",
+  "text.autoconfig.mozzarella.option.blockHideSeekHiderCoinsPerMinute": "方块躲猫猫：躲藏方每分钟金币",
+  "text.autoconfig.mozzarella.option.blockHideSeekHiderCoinsPerMinute.@Tooltip": "每存活满 1 分钟获得的金币，用来买商店道具。\n范围：0~1000。默认：150。"
 }

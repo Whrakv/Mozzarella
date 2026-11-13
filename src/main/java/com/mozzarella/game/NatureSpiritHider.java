@@ -1,0 +1,92 @@
+package com.mozzarella.game;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+import com.mozzarella.config.MozzarellaConfig;
+
+import io.wifi.starrailexpress.cca.SREGameWorldComponent;
+import io.wifi.starrailexpress.cca.SREPlayerShopComponent;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import org.agmas.noellesroles.role.ModRoles;
+
+/**
+ * 方块躲猫猫·躲藏方（自然精灵）在本模式里的专属规则（2.8.0.3）。
+ *
+ * <h3>已实现</h3>
+ * <ul>
+ *   <li><b>自然经济</b>：每存活满 1 分钟 +{@code blockHideSeekHiderCoinsPerMinute}（默认 150）金币，
+ *       用来买商店道具；只在 {@link BlockHideAndSeekMode} 这一局里发，局外不生效。</li>
+ * </ul>
+ *
+ * <h3>待补</h3>
+ * <ul>
+ *   <li>变身冷却：本模式内归零（需要按模式条件拦宿主的冷却写入，属 mixin 活）；</li>
+ *   <li>变身时告知玩家"你变成了什么方块"的中文名（需要拿到服务端的变身状态）；</li>
+ *   <li>本模式击杀不加时。</li>
+ * </ul>
+ */
+public final class NatureSpiritHider {
+
+    /** 玩家 → 本局已存活刻数。 */
+    private static final Map<UUID, Integer> ALIVE_TICKS = new HashMap<>();
+    /** 已发过几次金币（用于只在整分钟那一刻发）。 */
+    private static final Map<UUID, Integer> PAID_MINUTES = new HashMap<>();
+
+    private NatureSpiritHider() {
+    }
+
+    public static void register() {
+        ServerTickEvents.END_SERVER_TICK.register(NatureSpiritHider::tick);
+    }
+
+    /** 每局开局/结算清账。 */
+    public static void reset() {
+        ALIVE_TICKS.clear();
+        PAID_MINUTES.clear();
+    }
+
+    private static void tick(MinecraftServer server) {
+        if (server.getPlayerList().getPlayers().isEmpty()) {
+            return;
+        }
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            SREGameWorldComponent game = SREGameWorldComponent.KEY.get(player.level());
+            if (!BlockHideAndSeekMode.isActive(game)) {
+                continue;
+            }
+            if (!isHider(game, player)) {
+                ALIVE_TICKS.remove(player.getUUID());
+                PAID_MINUTES.remove(player.getUUID());
+                continue;
+            }
+            int ticks = ALIVE_TICKS.merge(player.getUUID(), 1, Integer::sum);
+            int minutes = ticks / (60 * 20);
+            int paid = PAID_MINUTES.getOrDefault(player.getUUID(), 0);
+            if (minutes > paid) {
+                int gain = MozzarellaConfig.get().blockHideSeekHiderCoinsPerMinute;
+                if (gain > 0) {
+                    SREPlayerShopComponent shop = SREPlayerShopComponent.KEY.get(player);
+                    if (shop != null) {
+                        shop.addToBalance(gain);
+                    }
+                }
+                PAID_MINUTES.put(player.getUUID(), minutes);
+                player.displayClientMessage(Component
+                        .translatable("message.mozzarella.block_hide_seek.minute_income", gain, minutes)
+                        .withStyle(ChatFormatting.GOLD), true);
+            }
+        }
+    }
+
+    /** 这名玩家这局是不是躲藏方（自然精灵）。 */
+    private static boolean isHider(SREGameWorldComponent game, ServerPlayer player) {
+        var role = game.getRole(player);
+        return role != null && ModRoles.NATURE_SPIRIT_ID.equals(role.identifier());
+    }
+}

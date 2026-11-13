@@ -368,6 +368,8 @@ public class MozzarellaMod implements ModInitializer {
 
         // 方块躲猫猫模式（2.8.0）：躲藏方全是自然精灵，抓捕方是追踪者。
         com.mozzarella.game.BlockHideAndSeekMode.register();
+        // 躲藏方在本模式里的专属规则（2.8.0.3）：每分钟自然经济。
+        com.mozzarella.game.NatureSpiritHider.register();
         // 追踪者（2.8.0.1）：方块躲猫猫的抓捕方，无限体力 + 速度 II 技能。
         registerWylder();
 
