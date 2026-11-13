@@ -1824,5 +1824,14 @@
   "text.autoconfig.mozzarella.option.blockHideSeekSeekers": "Block H&S: seeker count",
   "text.autoconfig.mozzarella.option.blockHideSeekSeekers.@Tooltip": "How many seekers this mode assigns; everyone else becomes a Nature Spirit.\nRange: 1-16. Default: 1.",
   "text.autoconfig.mozzarella.option.blockHideSeekMinutes": "Block H&S: round time (min)",
-  "text.autoconfig.mozzarella.option.blockHideSeekMinutes.@Tooltip": "Round length; when time runs out the hiders win.\nRange: 1-30. Default: 5."
+  "text.autoconfig.mozzarella.option.blockHideSeekMinutes.@Tooltip": "Round length; when time runs out the hiders win.\nRange: 1-30. Default: 5.",
+  "announcement.star.role.wylder": "Wylder",
+  "announcement.star.goals.wylder": "Find them",
+  "info.screen.roleid.wylder": "Passenger faction (Block Hide and Seek - seeker)\n\n[Endless sixth sense]\n - Always active; hiders cannot kill you.\n[Endless stamina]\n - Your stamina never runs out.\n[Skill - Dash] (cooldown: ${wylderSprintCooldownSeconds}s)\n - Press the skill key for ${wylderSprintSeconds}s of Speed II.\n",
+  "info.screen.roleid.wylder.simple": "Passenger faction (seeker)\n - Endless sixth sense: hiders cannot kill you.\n - Endless stamina.\n - Press the skill key for Speed II.",
+  "skill.mozzarella.wylder.sprint": "Dash",
+  "text.autoconfig.mozzarella.option.wylderSprintSeconds": "Wylder: skill duration (s)",
+  "text.autoconfig.mozzarella.option.wylderSprintSeconds.@Tooltip": "How long Speed II lasts.\nRange: 1-30. Default: 4.",
+  "text.autoconfig.mozzarella.option.wylderSprintCooldownSeconds": "Wylder: skill cooldown (s)",
+  "text.autoconfig.mozzarella.option.wylderSprintCooldownSeconds.@Tooltip": "Skill cooldown.\nRange: 0-120. Default: 20."
 }

@@ -53,6 +53,9 @@ public class MozzarellaMod implements ModInitializer {
      */
     public static SRERole sanSiRoleInstance;
 
+    /** 2.8.0.1：追踪者（方块躲猫猫的抓捕方）。 */
+    public static SRERole wylderRoleInstance;
+
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     @Override
@@ -365,6 +368,8 @@ public class MozzarellaMod implements ModInitializer {
 
         // 方块躲猫猫模式（2.8.0）：躲藏方全是自然精灵，抓捕方是追踪者。
         com.mozzarella.game.BlockHideAndSeekMode.register();
+        // 追踪者（2.8.0.1）：方块躲猫猫的抓捕方，无限体力 + 速度 II 技能。
+        registerWylder();
 
         // 新职业实装后一周内权重限时 ×3（1.14.0.0 第 4 项）。
         // 挂点与集群闸门共用"建池读取点"（见 mixin.ClusterPoolGateMixin）；日期表在类里。
@@ -927,6 +932,16 @@ public class MozzarellaMod implements ModInitializer {
         io.wifi.starrailexpress.api.SRERole hiro =
                 TMMRoles.registerRole(new com.mozzarella.role.NikaidoHiroRole());
         com.mozzarella.role.NikaidoHiroLogic.register(hiro);
+    }
+
+    /**
+     * 追踪者 Wylder（2.8.0.1）：【方块躲猫猫】的抓捕方。
+     * 无限体力 + 技能「速度 II」；商店「袭击桩柱」与队伍语音在后续小版本补。
+     */
+    private void registerWylder() {
+        com.mozzarella.role.WylderRole role = new com.mozzarella.role.WylderRole();
+        wylderRoleInstance = TMMRoles.registerRole(role);
+        role.registerSkills();
     }
 
     /**

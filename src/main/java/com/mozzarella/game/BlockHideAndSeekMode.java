@@ -94,7 +94,9 @@ public class BlockHideAndSeekMode extends GameMode {
      * （它本身就有第六感与近战能力）；Wylder 完成后这里换成它。</p>
      */
     private static SRERole seekerRole() {
-        return MozzarellaMod.sanSiRoleInstance;
+        return MozzarellaMod.wylderRoleInstance != null
+                ? MozzarellaMod.wylderRoleInstance
+                : MozzarellaMod.sanSiRoleInstance;
     }
 
     /** 当前对局是不是本模式。 */

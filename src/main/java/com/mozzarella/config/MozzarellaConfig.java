@@ -3197,6 +3197,22 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 1, max = 30)
     public int blockHideSeekMinutes = 5;
 
+    // ==================== 追踪者 Wylder（方块躲猫猫抓捕方） ====================
+
+    /** 【追踪者】技能「速度 II」持续几秒。默认 4。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 30)
+    public int wylderSprintSeconds = 4;
+
+    /** 【追踪者】技能冷却（秒）。默认 20。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 120)
+    public int wylderSprintCooldownSeconds = 20;
+
     // ==================== 调试 ====================
 
     /**

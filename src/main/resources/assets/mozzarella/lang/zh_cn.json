@@ -1824,5 +1824,14 @@
   "text.autoconfig.mozzarella.option.blockHideSeekSeekers": "方块躲猫猫：追踪者数量",
   "text.autoconfig.mozzarella.option.blockHideSeekSeekers.@Tooltip": "本模式里有几名「追踪者」（抓捕方），其余玩家全部是自然精灵。\n范围：1~16。默认：1。",
   "text.autoconfig.mozzarella.option.blockHideSeekMinutes": "方块躲猫猫：时长（分钟）",
-  "text.autoconfig.mozzarella.option.blockHideSeekMinutes.@Tooltip": "一局多久；时间耗尽由躲藏方获胜。\n范围：1~30。默认：5。"
+  "text.autoconfig.mozzarella.option.blockHideSeekMinutes.@Tooltip": "一局多久；时间耗尽由躲藏方获胜。\n范围：1~30。默认：5。",
+  "announcement.star.role.wylder": "追踪者",
+  "announcement.star.goals.wylder": "找到他们",
+  "info.screen.roleid.wylder": "§c§l平民阵营§r（方块躲猫猫·抓捕方）\n\n§e【无尽第六感】§r\n · 整局常驻，躲藏方的击杀对你无效。\n§e【无限体力】§r\n · 体力永不耗尽。\n§e【技能·疾行】§r§2（冷却：${wylderSprintCooldownSeconds} 秒）§r\n · 按技能键获得 ${wylderSprintSeconds} 秒速度 II。\n",
+  "info.screen.roleid.wylder.simple": "§c§l平民阵营§r（抓捕方）\n · 无尽第六感：不会被躲藏方击杀。\n · 无限体力。\n · 按技能键获得速度 II，用来追人。",
+  "skill.mozzarella.wylder.sprint": "疾行",
+  "text.autoconfig.mozzarella.option.wylderSprintSeconds": "追踪者：技能持续（秒）",
+  "text.autoconfig.mozzarella.option.wylderSprintSeconds.@Tooltip": "速度 II 持续多久。\n范围：1~30。默认：4。",
+  "text.autoconfig.mozzarella.option.wylderSprintCooldownSeconds": "追踪者：技能冷却（秒）",
+  "text.autoconfig.mozzarella.option.wylderSprintCooldownSeconds.@Tooltip": "技能冷却。\n范围：0~120。默认：20。"
 }
