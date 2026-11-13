@@ -45,10 +45,14 @@ public abstract class WylderInstinctMixin {
             }
             var selfRole = game.getRole(self);
             var targetRole = game.getRole(target);
-            if (selfRole != null && targetRole != null
-                    && WylderRole.ID.equals(selfRole.identifier())
-                    && WylderRole.ID.equals(targetRole.identifier())) {
+            if (selfRole == null || !WylderRole.ID.equals(selfRole.identifier())) {
+                return; // 观察者不是追踪者：完全按宿主原样
+            }
+            // 2.8.0.25：追踪者只看得见"其他追踪者"，看不见自然精灵/其他任何人。
+            if (targetRole != null && WylderRole.ID.equals(targetRole.identifier())) {
                 cir.setReturnValue(OptionalInt.of(WylderRole.COLOR));
+            } else {
+                cir.setReturnValue(OptionalInt.empty());
             }
         } catch (Throwable ignored) {
             // 拿不到数据就不动，保持宿主原行为
