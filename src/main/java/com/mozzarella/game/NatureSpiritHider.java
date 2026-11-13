@@ -90,6 +90,11 @@ public final class NatureSpiritHider {
                     }
                 }
                 PAID_MINUTES.put(player.getUUID(), minutes);
+                // 2.8.0.20：追踪者每满 1 分钟发一把「一次性手枪」（noellesroles:once_revolver）。
+                if (!hider) {
+                    player.getInventory().add(new net.minecraft.world.item.ItemStack(
+                            org.agmas.noellesroles.init.ModItems.ONCE_REVOLVER));
+                }
                 // 2.8.0.19：躲藏方每分钟被雷劈一次，并发光 5 秒（逼迫换位，别一直蹲一个方块）。
                 if (player.level() instanceof net.minecraft.server.level.ServerLevel lvl) {
                     var bolt = net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(lvl);
