@@ -1833,5 +1833,6 @@
   "text.autoconfig.mozzarella.option.wylderSprintSeconds": "追踪者：技能持续（秒）",
   "text.autoconfig.mozzarella.option.wylderSprintSeconds.@Tooltip": "速度 II 持续多久。\n范围：1~30。默认：4。",
   "text.autoconfig.mozzarella.option.wylderSprintCooldownSeconds": "追踪者：技能冷却（秒）",
-  "text.autoconfig.mozzarella.option.wylderSprintCooldownSeconds.@Tooltip": "技能冷却。\n范围：0~120。默认：20。"
+  "text.autoconfig.mozzarella.option.wylderSprintCooldownSeconds.@Tooltip": "技能冷却。\n范围：0~120。默认：20。",
+  "message.mozzarella.wylder.sixth_sense": "第六感：这次伤害被抵消了"
 }

@@ -50,10 +50,11 @@ public class WylderRole extends NormalRole {
                 COLOR,
                 true,                       // isInnocent = 平民阵营（抓捕方按平民算）
                 false,                      // canUseKiller = 无杀手能力
-                MoodType.REAL,
+                MoodType.FAKE,          // 假心情（用户 2.8.0.2 修正）
                 Integer.MAX_VALUE,          // 无限体力
                 false);
         setCanSeeCoin(true);
+        setVigilanteTeam(true);     // 警长阵营（用户 2.8.0.2 修正）
         setOccupiedRoleCount(0);        // 只由模式分配，不进普通抽签
     }
 
@@ -87,6 +88,30 @@ public class WylderRole extends NormalRole {
         io.wifi.starrailexpress.cca.SREGameWorldComponent game =
                 io.wifi.starrailexpress.cca.SREGameWorldComponent.KEY.get(player.level());
         return game != null && ID.equals(game.getRole(player) == null ? null : game.getRole(player).identifier());
+    }
+
+    /**
+     * 【无尽第六感】的接线（2.8.0.2）：追踪者<b>永远不会被击杀</b>。
+     *
+     * <p>用户口径是"拥有无尽的第六感避免被躲藏方击杀"。这里不去复用 {@code SansiRole} 那套
+     * "一次性免死 + 进入冷却"的组件（那是三四的专属状态），而是直接在死亡判定上拦：
+     * 只要遇害者是追踪者，就拒绝这次死亡，并给他一条 actionbar 提示。</p>
+     */
+    public static void registerPassives() {
+        io.wifi.starrailexpress.event.AllowPlayerDeathWithKiller.EVENT.register((victim, killer, reason) -> {
+            if (!(victim instanceof ServerPlayer sp) || !isWylder(sp)) {
+                return true;
+            }
+            sp.displayClientMessage(
+                    net.minecraft.network.chat.Component.translatable("message.mozzarella.wylder.sixth_sense"), true);
+            return false;
+        });
+        io.wifi.starrailexpress.event.AllowPlayerDeath.EVENT.register((victim, reason) -> {
+            if (!(victim instanceof ServerPlayer sp) || !isWylder(sp)) {
+                return true;
+            }
+            return false;
+        });
     }
 
     static {

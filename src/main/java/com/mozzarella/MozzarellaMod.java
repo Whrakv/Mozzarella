@@ -942,6 +942,8 @@ public class MozzarellaMod implements ModInitializer {
         com.mozzarella.role.WylderRole role = new com.mozzarella.role.WylderRole();
         wylderRoleInstance = TMMRoles.registerRole(role);
         role.registerSkills();
+        // 无尽第六感（2.8.0.2）：追踪者不会被击杀。
+        com.mozzarella.role.WylderRole.registerPassives();
     }
 
     /**

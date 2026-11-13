@@ -1833,5 +1833,6 @@
   "text.autoconfig.mozzarella.option.wylderSprintSeconds": "Wylder: skill duration (s)",
   "text.autoconfig.mozzarella.option.wylderSprintSeconds.@Tooltip": "How long Speed II lasts.\nRange: 1-30. Default: 4.",
   "text.autoconfig.mozzarella.option.wylderSprintCooldownSeconds": "Wylder: skill cooldown (s)",
-  "text.autoconfig.mozzarella.option.wylderSprintCooldownSeconds.@Tooltip": "Skill cooldown.\nRange: 0-120. Default: 20."
+  "text.autoconfig.mozzarella.option.wylderSprintCooldownSeconds.@Tooltip": "Skill cooldown.\nRange: 0-120. Default: 20.",
+  "message.mozzarella.wylder.sixth_sense": "Sixth sense: the damage was negated"
 }
