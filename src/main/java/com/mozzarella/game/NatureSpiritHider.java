@@ -68,6 +68,15 @@ public final class NatureSpiritHider {
                 continue;
             }
             int ticks = ALIVE_TICKS.merge(player.getUUID(), 1, Integer::sum);
+
+            // 2.8.0.18：本模式内自然精灵的变身技能<b>没有冷却</b>——每 10 tick 清一次全部技能冷却。
+            if (ticks % 10 == 0) {
+                var ability = io.wifi.starrailexpress.cca.SREAbilityPlayerComponent.KEY.get(player);
+                if (ability != null) {
+                    ability.resetAllCooldowns();
+                }
+            }
+
             int minutes = ticks / (60 * 20);
             int paid = PAID_MINUTES.getOrDefault(player.getUUID(), 0);
             if (minutes > paid) {

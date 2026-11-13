@@ -165,14 +165,15 @@ public class WylderRole extends NormalRole {
         });
     }
 
-    /** 2.8.0.13：追踪者的初始物品——大剑 + 开锁器 + 撬棍。 */
+    /** 2.8.0.18：追踪者的初始物品——大剑 + 开锁器 + 撬棍 + 对讲机（队伍语音）。 */
     @Override
     public java.util.List<net.minecraft.world.item.ItemStack> getDefaultItems() {
         java.util.List<net.minecraft.world.item.ItemStack> items = new java.util.ArrayList<>();
-        // 2.8.0.15：大剑（用户要求补上；它本身没有击杀冷却，见 wylderSwordNoCooldown）
         items.add(new net.minecraft.world.item.ItemStack(com.mozzarella.item.ModItems.DARK_MOON_GREATSWORD));
         items.add(new net.minecraft.world.item.ItemStack(io.wifi.starrailexpress.index.TMMItems.LOCKPICK));
         items.add(new net.minecraft.world.item.ItemStack(io.wifi.starrailexpress.index.TMMItems.CROWBAR));
+        // 队伍语音：宿主的对讲机——同频道的人可以远程交流，追踪者之间共用一个频道即可。
+        items.add(new net.minecraft.world.item.ItemStack(org.agmas.noellesroles.init.ModItems.RADIO));
         return items;
     }
 
