@@ -117,7 +117,8 @@ public final class NatureSpiritHider {
             int ticks = ALIVE_TICKS.merge(player.getUUID(), 1, Integer::sum);
 
             // 2.8.0.24：雷劈按秒级间隔（默认 30 秒，最后一分钟 15 秒），是否发光都可配。
-            if (player.level() instanceof net.minecraft.server.level.ServerLevel lvl) {
+            // 2.8.0.26：只劈躲藏方（自然精灵），追踪者不会被劈。
+            if (hider && player.level() instanceof net.minecraft.server.level.ServerLevel lvl) {
                 long clock = io.wifi.starrailexpress.cca.SREGameTimeComponent.KEY.get(lvl) == null
                         ? Long.MAX_VALUE
                         : io.wifi.starrailexpress.cca.SREGameTimeComponent.KEY.get(lvl).getTime();
