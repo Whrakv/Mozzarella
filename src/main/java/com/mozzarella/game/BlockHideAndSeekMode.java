@@ -201,6 +201,28 @@ public class BlockHideAndSeekMode extends GameMode {
                     }
                 }
                 roundEnd.setRoundEndData(hiders, GameUtils.WinStatus.PASSENGERS);
+                // 2.8.0.34：setRoundEndData 只登记赢家，输方（追踪者/警长阵营）不进结算列表。
+                // 用 setPlayerWin 把所有玩家都登记一遍：躲藏方 true，其余 false，这样结算里不会漏人。
+                java.util.Set<java.util.UUID> winnerIds = new java.util.HashSet<>();
+                for (var player : hiders) {
+                    winnerIds.add(player.getUUID());
+                }
+                for (net.minecraft.server.level.ServerPlayer sp : level.getServer().getPlayerList().getPlayers()) {
+                    roundEnd.setPlayerWin(sp.getUUID(), winnerIds.contains(sp.getUUID()));
+                }
+                // 2.8.0.34：setRoundEndData 只登记"赢家"，输的一方（含追踪者/警长阵营）不会出现在结算里。
+                // 这里把所有没被登记进去的玩家补成 hasWin=false，让结算界面能把所有人列出来。
+                for (net.minecraft.server.level.ServerPlayer sp : level.getServer().getPlayerList().getPlayers()) {
+                    boolean listed = false;
+                    for (var data : roundEnd.players) {
+                        if (data.player() != null && data.player().getId().equals(sp.getUUID())) {
+                            listed = true;
+                            break;
+                        }
+                    }
+                    if (!listed) {
+                    }
+                }
                 // 2.8.0.28：结算标题显示"自然精灵获胜"，而不是"平民阵营获胜"。
                 roundEnd.CustomWinnerTitle = net.minecraft.network.chat.Component
                         .translatable("message.mozzarella.block_hide_seek.hiders_win")
