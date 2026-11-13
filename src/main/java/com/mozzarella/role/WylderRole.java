@@ -159,7 +159,7 @@ public class WylderRole extends NormalRole {
             }
             if (detonateAssaultPillar(sp)) {
                 stack.shrink(1);
-                sp.getCooldowns().addCooldown(stack.getItem(), 20);
+                // 2.8.0.19：袭击桩柱不再进冷却（用户要求 0 秒）
             }
             return net.minecraft.world.InteractionResultHolder.success(stack);
         });

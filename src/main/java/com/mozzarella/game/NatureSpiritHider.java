@@ -90,6 +90,17 @@ public final class NatureSpiritHider {
                     }
                 }
                 PAID_MINUTES.put(player.getUUID(), minutes);
+                // 2.8.0.19：躲藏方每分钟被雷劈一次，并发光 5 秒（逼迫换位，别一直蹲一个方块）。
+                if (player.level() instanceof net.minecraft.server.level.ServerLevel lvl) {
+                    var bolt = net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(lvl);
+                    if (bolt != null) {
+                        bolt.moveTo(player.getX(), player.getY(), player.getZ());
+                        bolt.setVisualOnly(true);
+                        lvl.addFreshEntity(bolt);
+                    }
+                    player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                            net.minecraft.world.effect.MobEffects.GLOWING, 5 * 20, 0, false, false, false));
+                }
                 player.displayClientMessage(Component
                         .translatable("message.mozzarella.block_hide_seek.minute_income", gain, minutes)
                         .withStyle(ChatFormatting.GOLD), true);
