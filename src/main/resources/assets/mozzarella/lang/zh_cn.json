@@ -1837,5 +1837,8 @@
   "message.mozzarella.wylder.sixth_sense": "第六感：这次伤害被抵消了",
   "message.mozzarella.block_hide_seek.minute_income": "存活 %2$s 分钟：+%1$s 金币",
   "text.autoconfig.mozzarella.option.blockHideSeekHiderCoinsPerMinute": "方块躲猫猫：躲藏方每分钟金币",
-  "text.autoconfig.mozzarella.option.blockHideSeekHiderCoinsPerMinute.@Tooltip": "每存活满 1 分钟获得的金币，用来买商店道具。\n范围：0~1000。默认：150。"
+  "text.autoconfig.mozzarella.option.blockHideSeekHiderCoinsPerMinute.@Tooltip": "每存活满 1 分钟获得的金币，用来买商店道具。\n范围：0~1000。默认：150。",
+  "item.mozzarella.assault_pillar": "袭击桩柱",
+  "text.autoconfig.mozzarella.option.wylderPillarPrice": "追踪者：袭击桩柱售价",
+  "text.autoconfig.mozzarella.option.wylderPillarPrice.@Tooltip": "商店里「袭击桩柱」的价格。\n范围：0~2000。默认：300。"
 }

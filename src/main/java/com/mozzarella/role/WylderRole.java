@@ -91,6 +91,41 @@ public class WylderRole extends NormalRole {
     }
 
     /**
+     * 商店（2.8.0.4）：【袭击桩柱】。
+     *
+     * <p>用户口径：效果类似手榴弹、爆炸范围更大（5×5）、命中范围内的自然精灵会<b>解除变身</b>
+     * 并获得数秒<b>缓慢 III</b>；**材质暂时借用榴弹**。</p>
+     *
+     * <p>当前实现到"能在商店买到、拿到的是带专属名字的榴弹"这一步——真正把 5×5 范围内的
+     * 躲藏方踢出变身还需要拿到服务端的变身状态入口（见 {@code PLAN.md} 第四节第一条），
+     * 那条一解开就补上效果。</p>
+     */
+    @Override
+    public java.util.List<io.wifi.starrailexpress.util.ShopEntry> getShopEntries(net.minecraft.world.entity.player.Player player) {
+        java.util.List<io.wifi.starrailexpress.util.ShopEntry> entries = new java.util.ArrayList<>();
+        entries.add(new io.wifi.starrailexpress.util.ShopEntry(
+                assaultPillarStack(MozzarellaConfig.get().wylderPillarPrice),
+                Math.max(0, MozzarellaConfig.get().wylderPillarPrice),
+                dev.doctor4t.wathe.util.ShopEntry.Type.WEAPON) {
+            @Override
+            public boolean canDisplay(net.minecraft.world.entity.player.Player viewer) {
+                return true;
+            }
+        });
+        return entries;
+    }
+
+    /** 「袭击桩柱」当前用榴弹当载体，只改名字。 */
+    public static net.minecraft.world.item.ItemStack assaultPillarStack(int price) {
+        net.minecraft.world.item.ItemStack stack =
+                new net.minecraft.world.item.ItemStack(io.wifi.starrailexpress.index.TMMItems.GRENADE);
+        stack.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
+                net.minecraft.network.chat.Component.translatable("item.mozzarella.assault_pillar")
+                        .withStyle(net.minecraft.ChatFormatting.AQUA));
+        return stack;
+    }
+
+    /**
      * 【无尽第六感】的接线（2.8.0.2）：追踪者<b>永远不会被击杀</b>。
      *
      * <p>用户口径是"拥有无尽的第六感避免被躲藏方击杀"。这里不去复用 {@code SansiRole} 那套

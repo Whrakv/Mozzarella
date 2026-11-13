@@ -3220,6 +3220,13 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 0, max = 120)
     public int wylderSprintCooldownSeconds = 20;
 
+    /** 【追踪者】商店「袭击桩柱」的售价。默认 300。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 2000)
+    public int wylderPillarPrice = 300;
+
     // ==================== 调试 ====================
 
     /**

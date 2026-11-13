@@ -1837,5 +1837,8 @@
   "message.mozzarella.wylder.sixth_sense": "Sixth sense: the damage was negated",
   "message.mozzarella.block_hide_seek.minute_income": "Survived %2$s min: +%1$s coins",
   "text.autoconfig.mozzarella.option.blockHideSeekHiderCoinsPerMinute": "Block H&S: hider coins per minute",
-  "text.autoconfig.mozzarella.option.blockHideSeekHiderCoinsPerMinute.@Tooltip": "Coins granted per full minute survived.\nRange: 0-1000. Default: 150."
+  "text.autoconfig.mozzarella.option.blockHideSeekHiderCoinsPerMinute.@Tooltip": "Coins granted per full minute survived.\nRange: 0-1000. Default: 150.",
+  "item.mozzarella.assault_pillar": "Assault Pillar",
+  "text.autoconfig.mozzarella.option.wylderPillarPrice": "Wylder: assault pillar price",
+  "text.autoconfig.mozzarella.option.wylderPillarPrice.@Tooltip": "Price of the Assault Pillar in the shop.\nRange: 0-2000. Default: 300."
 }
