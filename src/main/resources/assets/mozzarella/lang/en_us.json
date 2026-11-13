@@ -1861,5 +1861,6 @@
   "text.autoconfig.mozzarella.option.blockHideSeekLightningFinalGlow": "Block H&S: lightning glow in last minute",
   "message.mozzarella.block_hide_seek.hiders_win": "The Nature Spirits win",
   "message.mozzarella.block_hide_seek.bun_leader": "Most buns: %s (%s)",
-  "message.mozzarella.block_hide_seek.bun_leader_none": "Buns: nobody has any yet"
+  "message.mozzarella.block_hide_seek.bun_leader_none": "Buns: nobody has any yet",
+  "message.mozzarella.wylder.converted": "Caught! You are a seeker now"
 }

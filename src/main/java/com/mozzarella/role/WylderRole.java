@@ -106,6 +106,34 @@ public class WylderRole extends NormalRole {
             sp.displayClientMessage(Component.translatable("message.mozzarella.wylder.sixth_sense"), true);
             return false;
         });
+
+        // 2.8.0.33：被追踪者杀死的自然精灵不真死，就地"复活"并转职成追踪者（用户裁定用原地复活）。
+        io.wifi.starrailexpress.event.AllowPlayerDeathWithKiller.EVENT.register((victim, killer, reason) -> {
+            if (!(victim instanceof ServerPlayer hider) || !(killer instanceof ServerPlayer hunter)) {
+                return true;
+            }
+            SREGameWorldComponent game = SREGameWorldComponent.KEY.get(hider.level());
+            if (!BlockHideAndSeekMode.isActive(game) || !isWylder(hunter)) {
+                return true;
+            }
+            var role = game.getRole(hider);
+            if (role == null || !org.agmas.noellesroles.role.ModRoles.NATURE_SPIRIT_ID.equals(role.identifier())) {
+                return true;
+            }
+            SRERole wylder = MozzarellaMod.wylderRoleInstance;
+            if (wylder == null) {
+                return true;
+            }
+            game.addRole(hider, wylder);
+            hider.setHealth(hider.getMaxHealth());
+            for (net.minecraft.world.item.ItemStack stack : new WylderRole().getDefaultItems()) {
+                hider.getInventory().add(stack);
+            }
+            hider.displayClientMessage(Component
+                    .translatable("message.mozzarella.wylder.converted")
+                    .withStyle(ChatFormatting.RED), false);
+            return false; // 拦下死亡：就地转职
+        });
         io.wifi.starrailexpress.event.AllowPlayerDeath.EVENT.register((victim, reason) ->
                 !(victim instanceof ServerPlayer sp) || !isWylder(sp));
 
