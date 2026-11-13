@@ -33,13 +33,25 @@ public abstract class VoteModeInjectMixin {
         if (original == null) {
             return;
         }
-        // 判据：选项里任意一项的 resultId 是 GAME_MODES 的键 → 这就是模式投票
+        // 判据：选项里任意一项的 resultId 与 GAME_MODES 的键"或键的路径"相等 → 这就是模式投票。
+        // 2.8.0.36：宿主的选项 id 很可能是短 id（gambler / refugee 这种），不带宽命名空间，
+        // 用 ResourceLocation.tryParse 会被补成 minecraft:xxx 而永远匹配不上，所以按字符串与 path 两种都比。
         boolean modeVote = false;
         for (Object option : original) {
             if (option instanceof VoteOption vote && vote.resultId() != null) {
-                ResourceLocation rl = ResourceLocation.tryParse(vote.resultId());
+                String rid = vote.resultId();
+                ResourceLocation rl = ResourceLocation.tryParse(rid);
                 if (rl != null && SREGameModes.GAME_MODES.containsKey(rl)) {
                     modeVote = true;
+                    break;
+                }
+                for (ResourceLocation known : SREGameModes.GAME_MODES.keySet()) {
+                    if (known.getPath().equals(rid) || known.toString().equals(rid)) {
+                        modeVote = true;
+                        break;
+                    }
+                }
+                if (modeVote) {
                     break;
                 }
             }
