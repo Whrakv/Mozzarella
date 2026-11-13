@@ -405,6 +405,8 @@ public class MozzarellaClient implements ClientModInitializer {
         JudasShadowRenderer.register();
         // 2.5.2：扫帚在别人眼里左右翻转（镜像模型），自己视角保持原样。
         BroomMirrorModel.register();
+        // 2.8.0.13：方块躲猫猫里自然精灵变身后强制第三人称。
+        NatureSpiritThirdPerson.register();
         // 2.4.0：遁影状态的拖尾（纯客户端，读的是同一份"谁在遁影"本地表）。
         JudasShadowTrail.register();
         // 调试：遁影中犹大（含自己）的受击判定箱轮廓（配置 judasShadowHitboxDebug，默认关）

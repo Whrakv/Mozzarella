@@ -158,6 +158,15 @@ public class WylderRole extends NormalRole {
         });
     }
 
+    /** 2.8.0.13：追踪者的初始物品——开锁器 + 撬棍。 */
+    @Override
+    public java.util.List<net.minecraft.world.item.ItemStack> getDefaultItems() {
+        java.util.List<net.minecraft.world.item.ItemStack> items = new java.util.ArrayList<>();
+        items.add(new net.minecraft.world.item.ItemStack(io.wifi.starrailexpress.index.TMMItems.LOCKPICK));
+        items.add(new net.minecraft.world.item.ItemStack(io.wifi.starrailexpress.index.TMMItems.CROWBAR));
+        return items;
+    }
+
     public java.util.List<io.wifi.starrailexpress.util.ShopEntry> getShopEntries(
             net.minecraft.world.entity.player.Player player) {
         java.util.List<io.wifi.starrailexpress.util.ShopEntry> entries = new java.util.ArrayList<>();
