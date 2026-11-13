@@ -1848,5 +1848,6 @@
   "text.autoconfig.mozzarella.option.wylderPillarSlowSeconds": "Wylder: assault pillar slow duration (s)",
   "text.autoconfig.mozzarella.option.wylderPillarSlowSeconds.@Tooltip": "How long flushed-out hiders get Slowness III.\nRange: 0-60. Default: 5.",
   "text.autoconfig.mozzarella.option.wylderSwordNoCooldown": "Wylder: greatsword has no kill cooldown",
-  "text.autoconfig.mozzarella.option.wylderSwordNoCooldown.@Tooltip": "When on, the greatsword never enters cooldown after a kill. Default: on."
+  "text.autoconfig.mozzarella.option.wylderSwordNoCooldown.@Tooltip": "When on, the greatsword never enters cooldown after a kill. Default: on.",
+  "message.mozzarella.block_hide_seek.disguised_as": "You turned into %s"
 }

@@ -370,6 +370,8 @@ public class MozzarellaMod implements ModInitializer {
         com.mozzarella.game.BlockHideAndSeekMode.register();
         // 躲藏方在本模式里的专属规则（2.8.0.3）：每分钟自然经济。
         com.mozzarella.game.NatureSpiritHider.register();
+        // 变身提示（2.8.0.9）：告诉躲藏方她变成了什么方块（中文名）。
+        com.mozzarella.game.NatureSpiritDisguiseHint.register();
         // 追踪者（2.8.0.1）：方块躲猫猫的抓捕方，无限体力 + 速度 II 技能。
         registerWylder();
 
