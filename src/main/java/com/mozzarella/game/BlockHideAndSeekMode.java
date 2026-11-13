@@ -149,6 +149,17 @@ public class BlockHideAndSeekMode extends GameMode {
                 : MozzarellaMod.sanSiRoleInstance;
     }
 
+    /** 当前对局还有没有活着的追踪者。 */
+    public static boolean anySeekerAlive(ServerLevel level) {
+        for (net.minecraft.server.level.ServerPlayer player : level.getServer().getPlayerList().getPlayers()) {
+            if (com.mozzarella.role.WylderRole.isWylder(player)
+                    && GameUtils.isPlayerAliveAndSurvival(player)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** 当前对局是不是本模式。 */
     public static boolean isActive(SREGameWorldComponent game) {
         return game != null && game.gameMode != null && ID.equals(game.gameMode.identifier);
@@ -167,6 +178,10 @@ public class BlockHideAndSeekMode extends GameMode {
             // 只有"时间耗尽"改判成躲藏方胜；其余结束方式（躲藏方/抓捕方被全灭等）照宿主判定，
             // 不要在这里抢着改写，否则"全歼躲藏方"也会被误判成躲藏方赢。
             if (status == GameUtils.WinStatus.TIME) {
+                return GameUtils.WinStatus.PASSENGERS;
+            }
+            // 2.8.0.16：场上不存在存活的追踪者 → 自然精灵全员获胜。
+            if (!anySeekerAlive(level)) {
                 return GameUtils.WinStatus.PASSENGERS;
             }
             return GameUtils.WinStatus.NOT_MODIFY;
