@@ -75,6 +75,22 @@ public class BlockHideAndSeekMode extends GameMode {
             clock.setTime(defaultTimeTicks());
             clock.sync();
         }
+
+        // 2.8.0.14：开局报幕——和其它模式一样，告诉每个人"你是什么职业、该干什么"。
+        // 宿主用的是 AnnounceWelcomePayload(职业 id, 杀手数, 目标数)，直接照发一份。
+        int seekers = Math.min(seekerCount, order.size());
+        int hiders = Math.max(0, order.size() - seekers);
+        for (int i = 0; i < order.size(); i++) {
+            net.minecraft.server.level.ServerPlayer player = order.get(i);
+            String roleId = (i < seekers ? seekerRole() : ModRoles.NATURE_SPIRIT).identifier().toString();
+            try {
+                net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,
+                        new io.wifi.starrailexpress.network.original.AnnounceWelcomePayload(
+                                roleId, seekers, hiders));
+            } catch (Throwable t) {
+                com.mozzarella.MozzarellaMod.LOGGER.warn("[BlockHideSeek] 报幕发送失败: {}", t.toString());
+            }
+        }
     }
 
     /** 本模式没有会议（躲猫猫不投票）。 */

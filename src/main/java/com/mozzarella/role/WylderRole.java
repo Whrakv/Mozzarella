@@ -109,10 +109,17 @@ public class WylderRole extends NormalRole {
                 }
                 if (locked && sp.level().getGameTime() < lockUntil) {
                     sp.addEffect(new MobEffectInstance(ModEffects.MOVE_BANED, 40, 0, false, false, false));
-                    sp.addEffect(new MobEffectInstance(ModEffects.TURN_BANED, 40, 0, false, false, false));
+                    // 2.8.0.14：不锁转头——"不能移动"不等于"不能转视角"（用户裁定）
                     sp.addEffect(new MobEffectInstance(ModEffects.USED_BANED, 40, 0, false, false, false));
                     sp.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0, false, false, false));
                     sp.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 6, false, false, false));
+                    // 倒计时（每 5 tick 刷一次，别每 tick 刷屏）
+                    long left = (lockUntil - sp.level().getGameTime() + 19) / 20;
+                    if (sp.tickCount % 5 == 0) {
+                        sp.displayClientMessage(Component
+                                .translatable("message.mozzarella.wylder.lock_countdown", left)
+                                .withStyle(ChatFormatting.YELLOW), true);
+                    }
                 } else if (locked) {
                     sp.removeEffect(ModEffects.MOVE_BANED);
                     sp.removeEffect(ModEffects.TURN_BANED);

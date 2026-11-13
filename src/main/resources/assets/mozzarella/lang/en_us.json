@@ -1852,5 +1852,6 @@
   "message.mozzarella.block_hide_seek.disguised_as": "You turned into %s",
   "message.mozzarella.wylder.lock_over": "Lock lifted - go",
   "text.autoconfig.mozzarella.option.blockHideSeekSeekerLockSeconds": "Block H&S: seeker spawn lock (s)",
-  "text.autoconfig.mozzarella.option.blockHideSeekSeekerLockSeconds.@Tooltip": "Seconds the seeker cannot move, is blinded and cannot use items at round start.\nRange: 0-300. Default: 60."
+  "text.autoconfig.mozzarella.option.blockHideSeekSeekerLockSeconds.@Tooltip": "Seconds the seeker cannot move, is blinded and cannot use items at round start.\nRange: 0-300. Default: 60.",
+  "message.mozzarella.wylder.lock_countdown": "Can move in %s s"
 }
