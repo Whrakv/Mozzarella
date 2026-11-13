@@ -1853,5 +1853,10 @@
   "message.mozzarella.wylder.lock_over": "封锁解除，开始行动",
   "text.autoconfig.mozzarella.option.blockHideSeekSeekerLockSeconds": "方块躲猫猫：追踪者开局封锁（秒）",
   "text.autoconfig.mozzarella.option.blockHideSeekSeekerLockSeconds.@Tooltip": "追踪者开局多少秒内无法移动、致盲、无法使用物品。\n范围：0~300。默认：60。",
-  "message.mozzarella.wylder.lock_countdown": "距离行动还有 %s 秒"
+  "message.mozzarella.wylder.lock_countdown": "距离行动还有 %s 秒",
+  "message.mozzarella.block_hide_seek.hiders_left": "剩余自然精灵：%s",
+  "text.autoconfig.mozzarella.option.blockHideSeekLightningIntervalSeconds": "方块躲猫猫：闪电间隔（秒）",
+  "text.autoconfig.mozzarella.option.blockHideSeekLightningFinalIntervalSeconds": "方块躲猫猫：最后一分钟闪电间隔（秒）",
+  "text.autoconfig.mozzarella.option.blockHideSeekLightningGlow": "方块躲猫猫：闪电使玩家发光",
+  "text.autoconfig.mozzarella.option.blockHideSeekLightningFinalGlow": "方块躲猫猫：最后一分钟闪电发光"
 }

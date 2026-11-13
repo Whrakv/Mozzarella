@@ -45,6 +45,50 @@ public final class NatureSpiritHider {
         ServerTickEvents.END_SERVER_TICK.register(NatureSpiritHider::tick);
     }
 
+    /** 追踪者的顶栏：显示场上还剩多少自然精灵（2.8.0.24）。 */
+    private static net.minecraft.server.level.ServerBossEvent hiderBar;
+    private static final java.util.Set<java.util.UUID> BAR_VIEWERS = new java.util.HashSet<>();
+
+    private static void updateBar(MinecraftServer server) {
+        int alive = 0;
+        java.util.List<ServerPlayer> seekers = new java.util.ArrayList<>();
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            SREGameWorldComponent game = SREGameWorldComponent.KEY.get(player.level());
+            if (!BlockHideAndSeekMode.isActive(game)) {
+                continue;
+            }
+            var role = game.getRole(player);
+            if (role == null) {
+                continue;
+            }
+            if (ModRoles.NATURE_SPIRIT_ID.equals(role.identifier())
+                    && io.wifi.starrailexpress.game.GameUtils.isPlayerAliveAndSurvival(player)) {
+                alive++;
+            } else if (com.mozzarella.role.WylderRole.ID.equals(role.identifier())) {
+                seekers.add(player);
+            }
+        }
+        if (seekers.isEmpty()) {
+            return;
+        }
+        if (hiderBar == null) {
+            hiderBar = new net.minecraft.server.level.ServerBossEvent(
+                    net.minecraft.network.chat.Component.empty(),
+                    net.minecraft.world.BossEvent.BossBarColor.RED,
+                    net.minecraft.world.BossEvent.BossBarOverlay.PROGRESS);
+            hiderBar.setProgress(1.0F);
+        }
+        hiderBar.setName(net.minecraft.network.chat.Component
+                .translatable("message.mozzarella.block_hide_seek.hiders_left", alive)
+                .withStyle(net.minecraft.ChatFormatting.RED));
+        for (ServerPlayer seeker : seekers) {
+            if (BAR_VIEWERS.add(seeker.getUUID())) {
+                hiderBar.addPlayer(seeker);
+            }
+        }
+        BAR_VIEWERS.removeIf(uuid -> seekers.stream().noneMatch(p -> p.getUUID().equals(uuid)));
+    }
+
     /** 每局开局/结算清账。 */
     public static void reset() {
         ALIVE_TICKS.clear();
@@ -67,7 +111,36 @@ public final class NatureSpiritHider {
                 PAID_MINUTES.remove(player.getUUID());
                 continue;
             }
+            if (seeker) {
+                updateBar(server);
+            }
             int ticks = ALIVE_TICKS.merge(player.getUUID(), 1, Integer::sum);
+
+            // 2.8.0.24：雷劈按秒级间隔（默认 30 秒，最后一分钟 15 秒），是否发光都可配。
+            if (player.level() instanceof net.minecraft.server.level.ServerLevel lvl) {
+                long clock = io.wifi.starrailexpress.cca.SREGameTimeComponent.KEY.get(lvl) == null
+                        ? Long.MAX_VALUE
+                        : io.wifi.starrailexpress.cca.SREGameTimeComponent.KEY.get(lvl).getTime();
+                boolean finalMinute = clock <= 60 * 20;
+                int interval = Math.max(5, finalMinute
+                        ? MozzarellaConfig.get().blockHideSeekLightningFinalIntervalSeconds
+                        : MozzarellaConfig.get().blockHideSeekLightningIntervalSeconds);
+                if (ticks % (interval * 20) == 0) {
+                    var bolt = net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(lvl);
+                    if (bolt != null) {
+                        bolt.moveTo(player.getX(), player.getY(), player.getZ());
+                        bolt.setVisualOnly(true);
+                        lvl.addFreshEntity(bolt);
+                    }
+                    boolean glow = finalMinute
+                            ? MozzarellaConfig.get().blockHideSeekLightningFinalGlow
+                            : MozzarellaConfig.get().blockHideSeekLightningGlow;
+                    if (glow) {
+                        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                                net.minecraft.world.effect.MobEffects.GLOWING, 5 * 20, 0, false, false, false));
+                    }
+                }
+            }
 
             // 2.8.0.18：本模式内自然精灵的变身技能<b>没有冷却</b>——每 10 tick 清一次全部技能冷却。
             if (ticks % 10 == 0) {
@@ -94,17 +167,6 @@ public final class NatureSpiritHider {
                 if (!hider) {
                     player.getInventory().add(new net.minecraft.world.item.ItemStack(
                             org.agmas.noellesroles.init.ModItems.ONCE_REVOLVER));
-                }
-                // 2.8.0.19：躲藏方每分钟被雷劈一次，并发光 5 秒（逼迫换位，别一直蹲一个方块）。
-                if (player.level() instanceof net.minecraft.server.level.ServerLevel lvl) {
-                    var bolt = net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(lvl);
-                    if (bolt != null) {
-                        bolt.moveTo(player.getX(), player.getY(), player.getZ());
-                        bolt.setVisualOnly(true);
-                        lvl.addFreshEntity(bolt);
-                    }
-                    player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
-                            net.minecraft.world.effect.MobEffects.GLOWING, 5 * 20, 0, false, false, false));
                 }
                 player.displayClientMessage(Component
                         .translatable("message.mozzarella.block_hide_seek.minute_income", gain, minutes)

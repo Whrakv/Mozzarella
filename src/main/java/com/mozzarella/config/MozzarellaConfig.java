@@ -3254,6 +3254,32 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     public boolean wylderSwordNoCooldown = true;
 
+    /** 【方块躲猫猫】躲藏方被雷劈的间隔（秒）。默认 30。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 5, max = 300)
+    public int blockHideSeekLightningIntervalSeconds = 30;
+
+    /** 【方块躲猫猫】只剩最后 1 分钟时的雷劈间隔（秒）。默认 15。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 5, max = 300)
+    public int blockHideSeekLightningFinalIntervalSeconds = 15;
+
+    /** 【方块躲猫猫】雷劈是否让玩家发光。默认开。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean blockHideSeekLightningGlow = true;
+
+    /** 【方块躲猫猫】最后一分钟的雷劈是否让玩家发光。默认开。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean blockHideSeekLightningFinalGlow = true;
+
     // ==================== 调试 ====================
 
     /**

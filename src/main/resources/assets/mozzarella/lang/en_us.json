@@ -1853,5 +1853,10 @@
   "message.mozzarella.wylder.lock_over": "Lock lifted - go",
   "text.autoconfig.mozzarella.option.blockHideSeekSeekerLockSeconds": "Block H&S: seeker spawn lock (s)",
   "text.autoconfig.mozzarella.option.blockHideSeekSeekerLockSeconds.@Tooltip": "Seconds the seeker cannot move, is blinded and cannot use items at round start.\nRange: 0-300. Default: 60.",
-  "message.mozzarella.wylder.lock_countdown": "Can move in %s s"
+  "message.mozzarella.wylder.lock_countdown": "Can move in %s s",
+  "message.mozzarella.block_hide_seek.hiders_left": "Nature Spirits left: %s",
+  "text.autoconfig.mozzarella.option.blockHideSeekLightningIntervalSeconds": "Block H&S: lightning interval (s)",
+  "text.autoconfig.mozzarella.option.blockHideSeekLightningFinalIntervalSeconds": "Block H&S: lightning interval, last minute (s)",
+  "text.autoconfig.mozzarella.option.blockHideSeekLightningGlow": "Block H&S: lightning makes hiders glow",
+  "text.autoconfig.mozzarella.option.blockHideSeekLightningFinalGlow": "Block H&S: lightning glow in last minute"
 }
