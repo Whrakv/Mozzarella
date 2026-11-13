@@ -64,6 +64,8 @@ public class BlockHideAndSeekMode extends GameMode {
             } else {
                 game.addRole(player, ModRoles.NATURE_SPIRIT);
             }
+            // 2.8.0.17：我们自己分配职业，绕过了宿主"发初始物品"的那一步，所以这里补发。
+            giveDefaultItems(game, player);
         }
         // 2.8.0.10：追踪者开局封锁（无法移动 / 致盲 / 无法使用物品）。
         if (!order.isEmpty()) {
@@ -147,6 +149,28 @@ public class BlockHideAndSeekMode extends GameMode {
         return MozzarellaMod.wylderRoleInstance != null
                 ? MozzarellaMod.wylderRoleInstance
                 : MozzarellaMod.sanSiRoleInstance;
+    }
+
+    /** 把该角色 {@code getDefaultItems()} 里的东西塞进玩家背包。 */
+    @SuppressWarnings("unchecked")
+    private static void giveDefaultItems(SREGameWorldComponent game, net.minecraft.server.level.ServerPlayer player) {
+        SRERole role = game.getRole(player);
+        if (role == null) {
+            return;
+        }
+        try {
+            List<net.minecraft.world.item.ItemStack> items = role.getDefaultItems();
+            if (items == null) {
+                return;
+            }
+            for (net.minecraft.world.item.ItemStack stack : items) {
+                if (stack != null && !stack.isEmpty()) {
+                    player.getInventory().add(stack.copy());
+                }
+            }
+        } catch (Throwable t) {
+            com.mozzarella.MozzarellaMod.LOGGER.warn("[BlockHideSeek] 初始物品发放失败: {}", t.toString());
+        }
     }
 
     /** 当前对局还有没有活着的追踪者。 */
