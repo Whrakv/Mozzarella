@@ -49,9 +49,10 @@ public final class HaiqingState {
     private final Map<UUID, MarkInfo> marks = new HashMap<>();
 
     /**
-     * 【宿命回响】可用的标记次数账本：<b>可用 = 1（基础）+ 互换次数 − 已用</b>。
-     * 所有命运少女共享；每次互换身份 <b>+1</b>（可叠加，不再重置回 1，Bug 命运少女-2），
-     * 使用标记消耗 1（Bug 命运少女：未互换也保留基础 1 次，开局 HUD 即显示 ×1）。
+     * 【宿命回响】可用的标记次数账本：<b>可用 = 1（基础）+ 互换次数 + 商店购买次数 − 已用</b>
+     * （2.4.0 起商店也能花 {@code haiqingEchoBuyPrice} 金币买 1 次，与互换走同一个入口
+     * {@link #addSwap()}）。所有命运少女共享；每次互换身份 <b>+1</b>（可叠加，不再重置回 1，
+     * Bug 命运少女-2），使用标记消耗 1（Bug 命运少女：未互换也保留基础 1 次，开局 HUD 即显示 ×1）。
      */
     private int echoSwaps = 0;
     private int echoUsed = 0;

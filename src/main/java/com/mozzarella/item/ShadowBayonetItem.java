@@ -207,16 +207,19 @@ public class ShadowBayonetItem extends Item implements ChargeableItem {
         if (!com.mozzarella.role.JudasShadow.consumePendingUse(judas)) {
             return;
         }
+        // 2.4.0：冷却按「本次噬影人数 / 场上还有没有别的杀手」动态浮动。
+        // 人数必须在 exitShadow 之前取——那一步会把本次遁影的接触记录删掉。
+        int victims = com.mozzarella.role.JudasShadow.victimCount(judas);
+        int cooldownSeconds = com.mozzarella.role.JudasShadow.dynamicCooldownSeconds(judas, victims);
+        int cooldownTicks = Math.max(0, cooldownSeconds) * 20;
         JudasShadow.exitShadow(judas);
-        judas.getCooldowns().addCooldown(ModItems.SHADOW_BAYONET,
-                Math.max(0, MozzarellaConfig.get().judasBayonetCooldownSeconds) * 20);
+        judas.getCooldowns().addCooldown(ModItems.SHADOW_BAYONET, cooldownTicks);
         // Bug 修复 171：右下角技能面板的【遁影】冷却与暗仪刺刀冷却同步（同一秒数），
         // 不再一直显示"就绪"。三条收尾路（右键松手/技能键/超时强制）都汇到这里。
         io.wifi.starrailexpress.cca.SREAbilityPlayerComponent ability =
                 io.wifi.starrailexpress.cca.SREAbilityPlayerComponent.KEY.get(judas);
         if (ability != null) {
-            ability.setSkillCooldown(com.mozzarella.role.JudasShadowSkill.SKILL_ID,
-                    Math.max(0, MozzarellaConfig.get().judasBayonetCooldownSeconds) * 20);
+            ability.setSkillCooldown(com.mozzarella.role.JudasShadowSkill.SKILL_ID, cooldownTicks);
         }
         ItemStack stack = judas.getMainHandItem();
         if (!stack.is(ModItems.SHADOW_BAYONET) || !stack.isDamageableItem()) {

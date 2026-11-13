@@ -13,7 +13,6 @@ import com.mozzarella.item.ModItems;
 import com.mozzarella.network.HaiqingGuidanceSelectPayload;
 import com.mozzarella.network.OpenHaiqingGuidanceSelectPayload;
 
-import io.wifi.starrailexpress.api.SRERole;
 import io.wifi.starrailexpress.cca.SREGameWorldComponent;
 import io.wifi.starrailexpress.cca.SREPlayerShopComponent;
 import io.wifi.starrailexpress.game.GameUtils;
@@ -28,27 +27,29 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * 【命运的指引】的"邀请函"流程（1.13.2 第二批）。
+ * 【命运的指引】的选择与互换（2.4.0 改成"选 2 名存活玩家互换身份"）。
  *
- * <p>旧行为是「对准杀手长按 6 秒直接互换」，现在拆成<b>两段式</b>：</p>
+ * <p>右键【命运的指引】→ 打开玩家选择窗口 → <b>勾选 2 名存活玩家</b> → 确认。之后分两条路：</p>
  * <ol>
- *   <li>命运少女手持【命运的指引】<b>右键</b> → 弹出选择窗口 → 挑一名<b>杀手同伙</b>
- *       （宿主 {@code isKillerTeam}：杀手阵营 + 杀手方中立）→ 确认；</li>
- *   <li>被选中的玩家收到一张【命运的指引？】与 actionbar 提示「命运少女赠予你互换命运的邀请函」，
- *       他<b>手持该邀请函右键</b>即接受：双方互换身份、物品、金币（<b>无视距离</b>），
- *       邀请者获得 {@code haiqingGuidanceSwapReward}（默认 60）金币，【宿命回响】次数 +1；
- *       互换成立后双方背包里的邀请函会被清掉（避免残留一张永远用不掉的）。</li>
+ *   <li><b>特例（沿用旧版邀请流程）</b>：选中的两人里有<b>命运少女本人</b>和一名
+ *       <b>杀手阵营 / 杀手中立阵营</b>的队友 → 给该队友发一张【命运的指引？】与 actionbar 提示，
+ *       由他<b>右键邀请函</b>确认后才真正互换（见 {@link #accept}，与 1.13.2 的旧流程完全一致：
+ *       互换身份 / 物品 / 金币，邀请者获得 {@code haiqingGuidanceSwapReward} 金币，
+ *       【宿命回响】次数 +1）。</li>
+ *   <li><b>其余组合</b>：按阵营互斥矩阵（{@link HaiqingFactions#canSwap}）判定，
+ *       合法就<b>立刻</b>互换这两人的身份（走 {@link HaiqingSwap#perform}，与旧版同一套互换实现），
+ *       不合法就给发起者一条<b>固定文案</b>的提示（{@code message.mozzarella.haiqing.swap_incompatible}），
+ *       什么也不消耗。</li>
  * </ol>
  *
  * <p>几个刻意的决定：</p>
  * <ul>
- *   <li><b>谁被邀请由服务端说了算</b>：界面里的候选名单是服务端算好发下去的（按阵营过滤），
- *       客户端点完只是提议，服务端再校验一次（仍是杀手阵营、仍存活、不是自己）。</li>
- *   <li><b>邀请只在她还拿着【命运的指引】时成立</b>：确认那一刻才消耗手上的那一张，
- *       避免"邀请发出去了、道具却已经不在"。同一名命运少女发新邀请会覆盖旧的。</li>
- *   <li><b>60 金币在互换之后发</b>：互换本身会交换双方余额，先发的话那 60 就会被一起换走。</li>
- *   <li>被邀请者死亡 / 换职 / 离线，或邀请者不再是命运少女 → 邀请作废（邀请函留着也没用，
- *       使用时会给一句提示）。</li>
+ *   <li><b>谁被选中由服务端复核</b>：候选名单（全部存活玩家）由服务端算好发下去，
+ *       客户端点完只是提议，服务端再校验一遍（两人仍存活、不是同一人、矩阵允许）。</li>
+ *   <li><b>一次互换消耗一张【命运的指引】</b>：与旧版"发邀请时消耗手上那张"一致——
+ *       否则一张道具可以无限次换人。发不出邀请 / 矩阵不合法时<b>不消耗</b>。</li>
+ *   <li><b>被邀请者死亡 / 换职 / 离线，或邀请者不再是命运少女</b> → 邀请作废
+ *       （邀请函留着也没用，使用时会给一句提示）。</li>
  * </ul>
  */
 public final class HaiqingInvite {
@@ -67,12 +68,13 @@ public final class HaiqingInvite {
 
     /** 注册 C2S/S2C 包与收包处理（在 {@code MozzarellaMod.onInitialize} 里调一次）。 */
     public static void register() {
+        // 先注册包类型、再注册收包器：顺序反了服务端会起不来（上一个大版本的教训）。
         PayloadTypeRegistry.playS2C().register(OpenHaiqingGuidanceSelectPayload.TYPE,
                 OpenHaiqingGuidanceSelectPayload.CODEC);
         PayloadTypeRegistry.playC2S().register(HaiqingGuidanceSelectPayload.TYPE,
                 HaiqingGuidanceSelectPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(HaiqingGuidanceSelectPayload.TYPE,
-                (payload, context) -> select(context.player(), payload.target()));
+                (payload, context) -> select(context.player(), payload.first(), payload.second()));
     }
 
     /** 开局 / 结算：邀请关系清空。 */
@@ -81,9 +83,11 @@ public final class HaiqingInvite {
         PENDING.clear();
     }
 
-    // ==================== 第一段：她挑人、发邀请 ====================
+    // ==================== 第一步：她挑两个人 ====================
 
-    /** 右键【命运的指引】：把候选杀手名单推给客户端开窗口。 */
+    /**
+     * 右键【命运的指引】：把<b>全部存活玩家</b>（含她自己，特例需要选中她本人）推给客户端开窗口。
+     */
     public static void openSelect(ServerPlayer maiden) {
         if (!HaiqingTransfer.isMaiden(maiden)) {
             return;
@@ -93,40 +97,91 @@ public final class HaiqingInvite {
             return;
         }
         List<OpenHaiqingGuidanceSelectPayload.Entry> entries = new ArrayList<>();
+        // 候选 = 场上全部存活玩家（含她自己）：特例"她自己 + 杀手队友"需要能选中她本人。
         for (ServerPlayer other : maiden.serverLevel().getServer().getPlayerList().getPlayers()) {
-            if (other.getUUID().equals(maiden.getUUID())
-                    || !isValidInviteTarget(other, game)) {
+            if (!GameUtils.isPlayerAliveAndSurvival(other)) {
                 continue;
             }
             entries.add(new OpenHaiqingGuidanceSelectPayload.Entry(other.getUUID(),
                     other.getGameProfile().getName()));
         }
-        if (entries.isEmpty()) {
-            maiden.displayClientMessage(colored("message.mozzarella.haiqing.guidance_no_target"), true);
+        if (entries.size() < 2) {
+            // 凑不出两个人：换谁都没意义
+            maiden.displayClientMessage(colored("message.mozzarella.haiqing.swap_need_two"), true);
             return;
         }
         ServerPlayNetworking.send(maiden, new OpenHaiqingGuidanceSelectPayload(entries));
     }
 
-    /** 收到客户端的选择：校验 → 给对方发【命运的指引？】+ actionbar 提示 → 消耗她手上的那一张。 */
-    public static void select(ServerPlayer maiden, UUID targetId) {
-        if (!HaiqingTransfer.isMaiden(maiden) || targetId == null) {
+    /**
+     * 收到客户端的选择（两人）并执行。
+     *
+     * @param maiden  发起者（必须仍是命运少女、且手上还有【命运的指引】）
+     * @param firstId 选中的第一名玩家
+     * @param secondId 选中的第二名玩家
+     */
+    public static void select(ServerPlayer maiden, UUID firstId, UUID secondId) {
+        if (!HaiqingTransfer.isMaiden(maiden) || firstId == null || secondId == null) {
             return;
         }
         if (!holdsGuidance(maiden)) {
             maiden.displayClientMessage(colored("message.mozzarella.haiqing.guidance_not_held"), true);
             return;
         }
+        if (firstId.equals(secondId)) {
+            maiden.displayClientMessage(colored("message.mozzarella.haiqing.swap_need_two"), true);
+            return;
+        }
         SREGameWorldComponent game = SREGameWorldComponent.KEY.get(maiden.level());
-        ServerPlayer target = maiden.serverLevel().getServer().getPlayerList().getPlayer(targetId);
-        // 服务端二次校验：仍是存活、非自己、且属于杀手阵营（含杀手方中立）
-        if (game == null || target == null || target.getUUID().equals(maiden.getUUID())
-                || !isValidInviteTarget(target, game)) {
+        MinecraftServer server = maiden.serverLevel().getServer();
+        ServerPlayer first = server.getPlayerList().getPlayer(firstId);
+        ServerPlayer second = server.getPlayerList().getPlayer(secondId);
+        // 服务端二次校验：两人都还在、都存活
+        if (game == null || first == null || second == null
+                || !GameUtils.isPlayerAliveAndSurvival(first)
+                || !GameUtils.isPlayerAliveAndSurvival(second)) {
             maiden.displayClientMessage(colored("message.mozzarella.haiqing.guidance_lost"), true);
             return;
         }
 
-        // 消耗手上的那一张（手上没有就整包找一张，找不到就按上面的提示退出）
+        // 特例：命运少女本人 + 杀手阵营/杀手中立阵营的队友 → 旧版邀请函流程（不在这里直接换）
+        ServerPlayer inviteTarget = teammateForInvite(maiden, first, second, game);
+        if (inviteTarget != null) {
+            sendInvite(maiden, inviteTarget);
+            return;
+        }
+
+        // 其余组合：按阵营互斥矩阵判定，合法才互换
+        if (!HaiqingFactions.canSwap(game.getRole(first), game.getRole(second))) {
+            maiden.displayClientMessage(
+                    colored("message.mozzarella.haiqing.swap_incompatible"), true);
+            return;
+        }
+        consumeOneGuidance(maiden);
+        // 复用旧版互换实现（身份 + 整包物品 + 金币 + 音效 + 冷却锁 + 身份介绍）
+        HaiqingSwap.perform(first, second, game);
+    }
+
+    /**
+     * 特例判定：选中的两人是"命运少女本人 + 一名杀手阵营 / 杀手中立阵营的队友"时，返回那名队友
+     * （即邀请对象）；不构成特例则返回 {@code null}。
+     */
+    private static ServerPlayer teammateForInvite(ServerPlayer maiden, ServerPlayer first,
+            ServerPlayer second, SREGameWorldComponent game) {
+        if (first.getUUID().equals(maiden.getUUID()) && isValidInviteTarget(second, game)) {
+            return second;
+        }
+        if (second.getUUID().equals(maiden.getUUID()) && isValidInviteTarget(first, game)) {
+            return first;
+        }
+        return null;
+    }
+
+    // ==================== 特例第二步：发邀请 / 对方接受 ====================
+
+    /** 特例的正规流程：消耗她手上那张【命运的指引】，把【命运的指引？】发给队友并登记邀请关系。 */
+    private static void sendInvite(ServerPlayer maiden, ServerPlayer target) {
+        // 消耗手上的那一张（手上没有就整包找一张；前面已判过 holdsGuidance，这里正常必能找到）
         consumeOneGuidance(maiden);
 
         ItemStack invite = new ItemStack(ModItems.FATE_GUIDANCE_INVITE);
@@ -136,16 +191,12 @@ public final class HaiqingInvite {
         INVITES.put(target.getUUID(), maiden.getUUID());
         PENDING.add(maiden.getUUID());
 
-        // 对方：actionbar 提示（原为屏幕中央主标题 + 一条 actionbar 的 guidance_invite_got，内容重复，
-        // 现按"主标题一律改快捷栏"的要求合并成这一条）。用 actionbar 而不是聊天栏：被邀请者一定是
-        // 杀手阵营玩家，局内存活玩家看不到聊天栏，chat 那条他根本收不到；同文件其它提示也都是 actionbar。
+        // 对方：actionbar 提示（被邀请者一定是杀手阵营玩家，局内存活玩家看不到聊天栏）
         target.displayClientMessage(Component.translatable("message.mozzarella.haiqing.guidance_invite_title"), true);
         target.playNotifySound(SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.8F, 1.4F);
         maiden.displayClientMessage(colored("message.mozzarella.haiqing.guidance_invite_sent",
                 target.getGameProfile().getName()), true);
     }
-
-    // ==================== 第二段：对方接受、执行互换 ====================
 
     /**
      * 持有者右键【命运的指引？】接受邀请。

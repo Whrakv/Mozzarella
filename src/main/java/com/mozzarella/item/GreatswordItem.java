@@ -15,7 +15,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import com.mozzarella.entity.FakerDummyEntity;
-import com.mozzarella.role.FogShadowLogic;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -180,8 +179,7 @@ public class GreatswordItem extends Item implements ChargeableItem {
         // 顺带把隐匿中的雾影排掉：他那条裁定是"连射线都打不到"，这里此前也漏了。
         HitResult hit = ProjectileUtil.getHitResultOnViewVector(player,
                 candidate -> (candidate instanceof Player target && target != player
-                        && GameUtils.isPlayerAliveAndSurvival(target)
-                        && !FogShadowLogic.isHidden(target))
+                        && GameUtils.isPlayerAliveAndSurvival(target))
                         || candidate instanceof FakerDummyEntity,
                 range);
         if (!(hit instanceof EntityHitResult entityHit)) {

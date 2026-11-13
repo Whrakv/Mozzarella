@@ -710,6 +710,18 @@ public class MozzarellaConfig implements ConfigData {
     public int haiqingFakeRevolverPrice = 80;
 
     /**
+     * 命运少女商店：【宿命回响·追加次数】售价（金币）。默认 120（2.4.0 新增），0 = 不上架。
+     *
+     * <p>买下<b>即生效</b>：直接走 {@code HaiqingState#addSwap()}（与"互换身份"同一个次数容器），
+     * 【宿命回响】可用次数 <b>+1</b>；不发道具、不消耗、不占背包，也不设购买冷却（有钱就能一直买）。</p>
+     */
+    @ConfigEntry.Category("haiqing")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 1000)
+    public int haiqingEchoBuyPrice = 120;
+
+    /**
      * 【命运的指引】互换时是否连金币一起交换。默认关（只换职业与整包物品，金币各自保留，为 1.6.28.0 之前的既有行为）。
      * 开启后双方的余额也对调——互换即完整接手对方的处境。
      */
@@ -725,12 +737,12 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
     public int haiqingSwapItemLockSeconds = 5;
 
-    /** 【宿命回响】标记后，被标记玩家多久后得知自己被标记（秒）。默认 66。 */
+    /** 【宿命回响】标记后，被标记玩家多久后得知自己被标记（秒）。默认 30（2.4.0 由 66 下调）。 */
     @ConfigEntry.Category("haiqing")
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 0, max = 300)
-    public int haiqingMarkRevealSeconds = 66;
+    public int haiqingMarkRevealSeconds = 30;
 
     /** 【宿命回响】每有一名被标记玩家连锁死亡，命运少女获得的金币。默认 30。 */
     @ConfigEntry.Category("haiqing")
@@ -826,7 +838,7 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 1, max = 256)
-    public int soyokokodaBulletCount = 64;
+    public int soyokokodaBulletCount = 34;
 
     /** 【免疫】技能花费的金币。默认 343。 */
     @ConfigEntry.Category("soyokokoda")
@@ -1216,135 +1228,6 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     public boolean rcCarAllowOthersRetrievePhoto = false;
 
-    // -------------------- 泽渡可可 --------------------
-
-    /** 可可分配所需的最小玩家数（投稿表 U 列）。默认 8。 */
-    @ConfigEntry.Category("coco")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 1, max = 64)
-    public int cocoMinPlayers = 8;
-
-    /** 可可的初始金币。默认 100。 */
-    @ConfigEntry.Category("coco")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 1000)
-    public int cocoStartCoins = 100;
-
-    /** 可可被动收入的间隔（秒）。默认 120。 */
-    @ConfigEntry.Category("coco")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 1, max = 600)
-    public int cocoIncomeSeconds = 120;
-
-    /** 可可被动收入每次的金币量。默认 5。 */
-    @ConfigEntry.Category("coco")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
-    public int cocoIncomeAmount = 5;
-
-    /** 自拍照售价。默认 100。 */
-    @ConfigEntry.Category("coco")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 1000)
-    public int cocoPhotoPrice = 100;
-
-    /** 【嘴臭】触发所需的连续相处时长（秒）。默认 60。 */
-    @ConfigEntry.Category("coco")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 1, max = 300)
-    public int cocoSocialSeconds = 60;
-
-    /** 【捉迷藏创伤综合征】触发所需的连续独处时长（秒）。默认 30。 */
-    @ConfigEntry.Category("coco")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 1, max = 300)
-    public int cocoAloneSeconds = 30;
-
-    /** 两条被动触发时 san 额外掉落的百分比（50 = 在自然速度上再快 50%）。默认 50。 */
-    @ConfigEntry.Category("coco")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 400)
-    public int cocoMoodDrainExtraPercent = 50;
-
-    /** 魔女化的限时（秒），期间须杀光全场。默认 180。 */
-    @ConfigEntry.Category("coco")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 10, max = 900)
-    public int cocoWitchSeconds = 180;
-
-    /** 魔女化碎盾后恢复所需的时间（秒）。默认 30。 */
-    @ConfigEntry.Category("coco")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 300)
-    public int cocoShieldRegenSeconds = 30;
-
-    /** 魔女爪对同一目标累计几下致死。默认 3。 */
-    @ConfigEntry.Category("coco")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 1, max = 10)
-    public int cocoClawHitsToKill = 3;
-
-    /** 魔女爪的击退等级。默认 2。 */
-    @ConfigEntry.Category("coco")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 5)
-    public int cocoClawKnockback = 2;
-
-    /** 【直播】冷却（秒）。默认 120。 */
-    @ConfigEntry.Category("coco")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 600)
-    public int cocoStreamCooldownSeconds = 120;
-
-    /** 【直播】每次开播消耗的金币。默认 100。 */
-    @ConfigEntry.Category("coco")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 1000)
-    public int cocoStreamCost = 100;
-
-    /** 直播设备的存在时长（秒），到时自动下播。默认 60。 */
-    @ConfigEntry.Category("coco")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 10, max = 600)
-    public int cocoStreamSeconds = 60;
-
-    /** 每有一名玩家进入直播间，主播获得的金币。默认 10。 */
-    @ConfigEntry.Category("coco")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
-    public int cocoStreamViewerBonus = 10;
-
-    /** 魔女化期间可可死亡时是否发动【时间回溯】（全场拨回魔女化之前）。默认开。 */
-    @ConfigEntry.Category("coco")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    public boolean cocoRewindEnabled = true;
-
-    /**
-     * 魔女化<b>超时</b>倒下时算不算触发回溯。关掉则只有"被别人杀死"才回溯，
-     * 她自己撑不住的那种死法不给回溯，期间被她杀掉的人就真死了。默认开。
-     */
-    @ConfigEntry.Category("coco")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    public boolean cocoRewindOnTimeout = true;
-
     // -------------------- 堕化犹大 --------------------
 
     /** 暗仪刺刀售价。默认 130。 */
@@ -1491,19 +1374,12 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 0, max = 50)
     public int judasBirthrightTouchBonus = 5;
 
-    /** 暗影标记致死所需层数。默认 3。 */
+    /** 噬影致死所需层数。默认 3。 */
     @ConfigEntry.Category("judas")
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 1, max = 10)
     public int judasMarksToKill = 3;
-
-    /** 持有长子名分时的致死层数。默认 2。 */
-    @ConfigEntry.Category("judas")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 1, max = 10)
-    public int judasBirthrightMarksToKill = 2;
 
     /** 暗仪刺刀左键的击退等级。默认 1。 */
     @ConfigEntry.Category("judas")
@@ -1511,20 +1387,6 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 0, max = 5)
     public int judasBayonetKnockback = 1;
-
-    /** 长子名分黑烟的持续时间（秒）。默认 3。 */
-    @ConfigEntry.Category("judas")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 1, max = 30)
-    public int judasSmokeSeconds = 3;
-
-    /** 长子名分黑烟的半径（格）。默认 3。 */
-    @ConfigEntry.Category("judas")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 1, max = 16)
-    public int judasSmokeRadius = 3;
 
     /** 被标记者被<b>其他杀手</b>击杀时，堕化犹大获得的金币。默认 50，设为 0 关闭。 */
     @ConfigEntry.Category("judas")
@@ -1588,6 +1450,178 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 1, max = 80)
     public int judasShadowBorderThickness = 14;
+
+    // ---------- 2.4.0 噬影者改版（堕化犹大 → 噬影者）----------
+
+    /**
+     * 遁影状态下的<b>视角高度</b>，按站姿 eyeHeight 的百分比算。默认 75（＝降到原来的四分之三）。
+     *
+     * <p>只动眼睛高度，<b>判定箱照旧贴地 0.6 高</b>——"能被打中的那块"不跟着变，
+     * 见 {@code JudasPoseMixin} 与 {@code JudasEyeHeightMixin} 的注释。</p>
+     */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 10, max = 100)
+    public int judasShadowEyeHeightPercent = 75;
+
+    /**
+     * 刺刀三个事件音（起手 / 噬影到人 / 收尾）的<b>传播半径</b>，单位格。默认 8 格。
+     *
+     * <p>原版"可变范围音效"的传播半径等于 {@code 16 × 音量}，所以缩小范围只能靠降音量实现
+     * ——"范围变小但一样响"在原版声音系统里做不到（详见 {@code JudasShadow#playBayonetSound}）。</p>
+     *
+     * <p>这一项再乘上 {@link #judasBayonetSoundVolume} 的百分比，两者是串联关系。</p>
+     */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 32)
+    public int judasSoundRangeBlocks = 8;
+
+    /** 遁影收尾的冷却是否按"本次噬影人数 / 场上杀手数"动态浮动。默认开。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean judasCooldownDynamicEnabled = true;
+
+    /** 动态冷却：本次噬影人数<b>少于</b>该值时减冷却。默认 3。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 10)
+    public int judasCooldownFewThreshold = 3;
+
+    /** 动态冷却：人数过少时<b>减</b>多少秒。默认 5。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
+    public int judasCooldownFewVictimsSeconds = 5;
+
+    /** 动态冷却：本次噬影人数<b>多于</b>该值时加冷却。默认 4。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 10)
+    public int judasCooldownManyThreshold = 4;
+
+    /** 动态冷却：人数过多时<b>加</b>多少秒。默认 5。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
+    public int judasCooldownManyVictimsSeconds = 5;
+
+    /** 动态冷却：场上没有其他杀手时<b>减</b>多少秒。默认 5。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
+    public int judasCooldownSoloKillerSeconds = 5;
+
+    /** 噬影层数是否施加永久缓慢。默认开（1 层缓慢 I、2 层缓慢 II）。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean judasMarkSlowEnabled = true;
+
+    /** 每 1 层噬影削减的体力上限百分比。默认 20（1 层 −20%、2 层 −40%）。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 50)
+    public int judasMarkStaminaPenaltyPercentPerMark = 20;
+
+    /** 体力上限削减的上限百分比（防止配置叠出 0 上限）。默认 40。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
+    public int judasMarkMaxStaminaPenaltyPercent = 40;
+
+    /** 被禁锢的玩家脚下是否持续冒黑色粒子。默认开。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean judasCaptiveParticlesEnabled = true;
+
+    /** 被禁锢的玩家脚下每刻撒几颗黑色粒子。默认 2，0 = 不冒。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 8)
+    public int judasCaptiveParticleRate = 2;
+
+    /** 被禁锢的玩家是否无法发送聊天消息。默认开。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean judasCaptiveBlockChat = true;
+
+    /** 被禁锢的玩家是否无法使用物品 / 攻击。默认开（同时套上宿主的失语与禁物品效果）。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean judasCaptiveBlockItems = true;
+
+    /** 持有长子名分时，遁影期间是否给自身附近的玩家施加失明。默认开。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean judasBirthrightBlindEnabled = true;
+
+    /** 长子名分失明光环的半径（格）。默认 15。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 32)
+    public int judasBirthrightBlindRadius = 15;
+
+    /** 长子名分失明光环每次刷新的时长（秒）。默认 2（每刻续期，所以是"持续失明"）。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 10)
+    public int judasBirthrightBlindSeconds = 2;
+
+    /** 长子名分失明光环是否也糊住杀手阵营（默认否：自己人不盲）。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean judasBirthrightBlindIncludeKillerTeam = false;
+
+    /** 持有长子名分时，每噬影 1 名玩家追加的对局时间（秒）。默认 10。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
+    public int judasBirthrightMarkTimeBonusSeconds = 10;
+
+    /** 手持暗仪刺刀时是否把皮肤换成「里犹大」。默认开（只对噬影者本人生效）。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean judasSkinReplacementEnabled = true;
+
+    /** 遁影期间是否画拖尾。默认开。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean judasShadowTrailEnabled = true;
+
+    /** 拖尾的每刻采样点数。默认 4，越大越浓。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 12)
+    public int judasShadowTrailDensity = 4;
+
+    /** 遁影的影子是否被墙挡住（关掉 = 回到"隔墙可见"，仅调试用）。默认开。 */
+    @ConfigEntry.Category("judas")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean judasShadowOccludedByWalls = true;
 
     // ==================== 伪造家（faker）====================
 
@@ -1787,226 +1821,6 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 1, max = 120)
     public int fakerDeceptionSkinSeconds = 15;
 
-    // ==================== 雾影（fog_shadow）====================
-
-    /** 【显形】持续时长（秒）。默认 5（投稿原文）。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 1, max = 60)
-    public int fogShadowManifestSeconds = 5;
-
-    /** 完成任务后，可以发动【显形】的窗口时长（秒）。默认 5（投稿原文）。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 1, max = 60)
-    public int fogShadowManifestWindowSeconds = 5;
-
-    /** 【显形】冷却（秒）。默认 0——投稿原文没有冷却，节奏由"必须刚完成任务"限制。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 300)
-    public int fogShadowSkillCooldownSeconds = 0;
-
-    /** 「注视」的判定距离（格）。同时也是显形时强制转头的作用范围。默认 6。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 1, max = 64)
-    public int fogShadowGazeRange = 6;
-
-    /** 「注视」的视角阈值，视线向量点积 ×100。默认 30（≈ 正前方 145° 锥，与古明地恋一致）。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
-    public int fogShadowGazeDotPercent = 30;
-
-    /** 「注视」是否需要没有方块遮挡。关掉则隔墙也算注视。默认开。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    public boolean fogShadowGazeOcclusionCheck = true;
-
-    /** 每名注视者每秒为雾影提供的恐惧值。默认 1（投稿原文）。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 20)
-    public int fogShadowFearPerPlayerPerSecond = 1;
-
-    /** 非显形状态下每秒自然积累的恐惧值。默认 0 = 关闭（投稿原文没有这条，实测嫌慢再开）。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 20)
-    public int fogShadowIdleFearPerSecond = 0;
-
-    /** 开局每有一名玩家，获胜所需恐惧值 +N。默认 10（投稿原文）。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 1, max = 200)
-    public int fogShadowWinFearPerPlayer = 10;
-
-    /** 注视者的理智衰落倍率。默认 5（投稿原文）。与宿主自然衰减不同，这份不看目标手上有没有任务。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 50)
-    public int fogShadowSanDrainMultiplier = 5;
-
-    /** 显形时强制他人转头看向你的时长（秒）。默认 5 = 整个显形期间；设 0 则只在显形瞬间强制转一次。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
-    public int fogShadowForceStareSeconds = 5;
-
-    /** 【精神错乱】打乱物品栏的作用半径（格）。默认 15（投稿原文）。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 64)
-    public int fogShadowChaosRange = 15;
-
-    /** 雾影因致死伤害消失时，使周围玩家物品进入冷却的半径（格）。默认 15（投稿原文）。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 64)
-    public int fogShadowHitCooldownRange = 15;
-
-    /** 雾影因致死伤害消失时，周围玩家的物品冷却时长（秒）。默认 5（投稿原文）。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
-    public int fogShadowHitCooldownSeconds = 5;
-
-    /** 商店【无处可逃】的价格。默认 200（投稿原文）。买下即立刻显形，不进背包。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 2000)
-    public int fogShadowNowhereToRunPrice = 200;
-
-    /** 商店【开锁器】的价格。默认 100（宿主各职业里开锁器普遍 80–100）。设为 0 = 不上架。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 2000)
-    public int fogShadowLockpickPrice = 100;
-
-    /** 非显形时是否消去脚步声与疾跑粒子。投稿原文没写，但看不见却听得见会很出戏。默认开。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    public boolean fogShadowFootstepVanish = true;
-
-    /** 被雾影"抓住"强制转头时的视野拉近倍率（%）。100 = 不拉近。默认 200 = 2 倍。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 100, max = 500)
-    public int fogShadowStareZoomPercent = 200;
-
-    /** 隐匿状态下挨了一下时，自己身上的缓慢 IV 持续秒数。默认 30（半分钟）。0 = 不上。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 120)
-    public int fogShadowHiddenHitSlownessSeconds = 30;
-
-    /** 显形时黑烟的浓度（%）。100 = 默认量。嫌糊就调小，嫌不够吓人就调大。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 400)
-    public int fogShadowSmokeDensityPercent = 100;
-
-    /**
-     * 隐匿（没显形）时雾影自己<b>说不出话</b>。默认开。
-     *
-     * <p>投稿原文只写了显形期间"你的声音可以被他人听见"，反过来就是平时听不见。
-     * 实现照搬宿主<b>静语者</b>那套：{@code VOICE_SILENCE}（语音聊天直接被
-     * {@code NoellesrolesVoiceChatPlugin} 掐掉）+ {@code CHAT_BAN}（打字也发不出去），
-     * 两个都是隐匿态每秒续期、一显形立刻摘掉。</p>
-     */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    public boolean fogShadowMuteWhileHidden = true;
-
-    /**
-     * 雾影自己开透视时的<b>最大距离</b>（格）。默认 10，与宿主强盗一致；0 = 不限距离。
-     *
-     * <p>宿主强盗就是这么写的（"杀手直觉只能透视半径10格内的玩家"），实现在
-     * {@code InstinctManager.getDefaultKillerAliveInstinct} 里一句距离判断。我方走
-     * {@code InstinctType.customWithFunction}：超距就返回 {@code NONE}，宿主看到 NONE
-     * 直接不画高亮。</p>
-     */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 64)
-    public int fogShadowInstinctRange = 10;
-
-    /**
-     * 雾影眼里其他玩家的皮肤是否<b>整个换位</b>（A 顶着 B 的脸，谁都不是自己）。默认开。
-     *
-     * <p>观感照"理智见底"来：人还是人，只是对不上号。<b>显形期间不打乱</b>——那几秒他现出身形，
-     * 也就看清了；隐回去时重新洗一次牌。只影响雾影自己那一块屏幕，别人看到的还是正常皮肤，
-     * 名字牌也不动——要认人还得凑近了看名字。</p>
-     */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    public boolean fogShadowScrambleSkins = true;
-
-    /**
-     * 显形期间，落进雾影视野的人理智值<b>归零</b>，显形结束时原样还回去。默认开。
-     *
-     * <p>和【恐惧】那条按倍率慢慢掉的不是一回事：这条是一眼看见就见底，属于"被吓傻了"，
-     * 人走了神智就回来。归还的是<b>撞见那一刻</b>的值，中途因注视掉的那部分照扣不误
-     * （记在待归还的那份里），所以不会出现"显形一结束反而回血"。</p>
-     */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    public boolean fogShadowManifestSanZero = true;
-
-    /**
-     * 雾影自己开透视时，其他玩家的高亮颜色。<b>默认纯黑</b>——这是用户定的观感，
-     * 与他一身黑雾是一套的。
-     *
-     * <p>之所以要单开一个配置项而不是直接沿用宿主小丑那套"按旁观者职业色"
-     * （{@code OBSERVER_ROLE_COLOR}）：那取的是<b>雾影自己</b>的职业色 070707，
-     * 而我方角色的 COLOR 都是 24 位写法、alpha 为 0，当 ARGB 用会变成全透明。
-     * 也不能改用"按目标职业色"：那等于把全场职业白送给他。</p>
-     */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.ColorPicker
-    public int fogShadowInstinctColor = 0x000000;
-
-    /** 显形时抽到彩蛋皮肤的<b>基础</b>概率（%）。默认 5。设为 0 且增量也为 0 = 彻底关掉彩蛋。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
-    public int fogShadowEggChance = 5;
-
-    /** 没抽中彩蛋时，下一次概率的增量（%）。默认 5，即 5→10→15…，抽中后归零。 */
-    @ConfigEntry.Category("fog_shadow")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
-    public int fogShadowEggPityStep = 5;
-
     // ==================== 凑so（bad_soyokokoda） ====================
 
     /** 凑so 的体力（秒）——最多能连续跑多久。投稿表 I 列填 10。 */
@@ -2035,12 +1849,24 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 0, max = 5)
     public int badSoyokokodaHeldSlownessLevel = 1;
 
-    /** 用狙击枪击杀之后，枪要冷却多久（秒）。默认 60。0 = 不额外冷却（只剩宿主那 4 秒）。 */
+    /** 用狙击枪击杀之后，枪要冷却多久（秒）。默认 30。0 = 不额外冷却（只剩宿主那 4 秒）。 */
     @ConfigEntry.Category("bad_soyokokoda")
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 0, max = 300)
-    public int badSoyokokodaKillCooldownSeconds = 60;
+    public int badSoyokokodaKillCooldownSeconds = 30;
+
+    /**
+     * 2.4.6：一枪<b>多杀</b>时，每多击杀 1 人追加的冷却（秒）。默认 10。
+     *
+     * <p>用户在 2.4.6 的口径："如若使用特殊弹药同时击杀多名玩家，则每多击杀一名玩家就增加 10 秒冷却。"
+     * 实际冷却 = {@link #badSoyokokodaKillCooldownSeconds} + 本项 ×（本枪击杀数 − 1）。</p>
+     */
+    @ConfigEntry.Category("bad_soyokokoda")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
+    public int badSoyokokodaMultiKillCooldownBonusSeconds = 10;
 
     /** 普通马格南开火后自身高亮几秒（全场穿墙可见）。默认 3。0 = 不高亮。 */
     @ConfigEntry.Category("bad_soyokokoda")
@@ -2259,208 +2085,6 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 0, max = 600)
     public int looseSoyokokodaSkillCooldownSeconds = 30;
-
-    // ==================== 雾影·改（fog_shadow_v2） ====================
-
-    /** 【显形】的价钱。默认 100（投稿原文）。 */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 2000)
-    public int fog2ManifestCost = 100;
-
-    /** 【显形】持续几秒。默认 6。 */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 1, max = 60)
-    public int fog2ManifestSeconds = 6;
-
-    /** 【显形】冷却。默认 30 秒。 */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 600)
-    public int fog2ManifestCooldownSeconds = 30;
-
-    /**
-     * 被显形盯住的人，理智掉得比自然衰减快多少<b>倍</b>。默认 2，可填小数，有效范围 0~20。
-     *
-     * <p>宿主的自然衰减是"满理智 6 分钟掉完"，所以默认的 2 + 2 + 2 = 6 倍
-     *（雾影 + 两个贴身残像）约合<b>一分钟清空</b>一个满理智的人。
-     * 投稿原文要的是 6 秒（总倍率 60），实测太快，按用户裁定压到这个量级。</p>
-     *
-     * <p><b>是 double 不是 int</b>：用户要能调小数。AutoConfig 对浮点字段只给纯输入框，
-     * {@code @ConfigEntry.BoundedDiscrete} 只认整数类型，所以上限不由界面把关——
-     * 读取处统一走 {@link com.mozzarella.role.FogShadow2Logic} 的钳制。</p>
-     */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 20)
-    public double fog2ManifestDrainMultiplier = 2.0;
-
-    /** 每个身边的残像再往上叠多少倍理智衰减。默认 2，可填小数，有效范围 0~20，与上一项配套。 */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 20)
-    public double fog2AfterimageDrainMultiplier = 2.0;
-
-    /**
-     * 身边有多个残像时，上一项<b>叠不叠加</b>。默认关（不叠加）。
-     *
-     * <p>关：站在三个残像中间也只按一份算。开：几个残像就乘几倍——这是 1.11.14.x 之前的行为，
-     * 投稿原本要的"雾影 + 双残像"正是靠叠加凑出来的。</p>
-     */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    public boolean fog2AfterimageDrainStacks = false;
-
-    /** 残像的理智光环半径（格）。默认 5。 */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 32)
-    public int fog2AfterimageAuraRange = 5;
-
-    /** 【恐惧】：显形结束后，目标还有几秒用不了任何东西。默认 3。 */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 30)
-    public int fog2ItemBanAfterSeconds = 3;
-
-    /** 【散形】：显形后带几秒的临时护盾。默认 15。0 = 不给盾（散形也就不会触发）。 */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 120)
-    public int fog2ShieldSeconds = 15;
-
-    /** 【散形】被打破后隐身几秒。默认 10。 */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
-    public int fog2ScatterInvisibleSeconds = 10;
-
-    /** 【蔓延】的价钱。默认 75。 */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 2000)
-    public int fog2SpreadCost = 75;
-
-    /** 【蔓延】两次<b>右键尸体</b>之间的间隔（1.11.16.0 起蔓延不是技能了）。默认 60 秒。 */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 600)
-    public int fog2SpreadCooldownSeconds = 60;
-
-    /** 【蔓延】一局至多用几次。默认 2。 */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 10)
-    public int fog2SpreadMaxUses = 2;
-
-    /** 【蔓延】要求尸体凉了多少秒。默认 60。 */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 600)
-    public int fog2SpreadCorpseAgeSeconds = 60;
-
-    /** 【替形】的商店标价（1.11.14.0 起是商店条目，不再是技能）。默认 50。 */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 2000)
-    public int fog2SwapCost = 50;
-
-    /** 【替形】两次<b>购买</b>之间的间隔。默认 30 秒（投稿没写，取个与显形同级的数）。 */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 600)
-    public int fog2SwapCooldownSeconds = 30;
-
-    /** 【替形】过几秒再对调回来——下限。默认 9。 */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 1, max = 120)
-    public int fog2SwapBackMinSeconds = 9;
-
-    /** 【替形】过几秒再对调回来——上限。默认 12。 */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 1, max = 120)
-    public int fog2SwapBackMaxSeconds = 12;
-
-    /**
-     * 每几名玩家让获胜所需恐惧值 +1。默认 4（投稿原文）。
-     *
-     * <p>恐惧值只有一种来源：<b>在显形期间被你把理智打到 0 的人</b>，每人只算一次。
-     * 所以 12 人局需要 3 个人在你面前崩掉。</p>
-     */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 1, max = 20)
-    public int fog2PlayersPerFear = 4;
-
-    /** 雾影死后，残像还有几秒能摸尸接班；也是"场上没有雾影"后残像消散的倒计时。默认 5。 */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 1, max = 60)
-    public int fog2SuccessionSeconds = 5;
-
-    /** 商店：开锁器的价格。默认 80（投稿表 L 列）。0 = 不上架。 */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.BoundedDiscrete(min = 0, max = 2000)
-    public int fog2LockpickPrice = 80;
-
-    /** 雾影 / 残像开透视时，别人身上的高亮颜色。默认纯黑，与旧雾影一致。 */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.ColorPicker
-    public int fog2InstinctColor = 0x000000;
-
-    /**
-     * 第 137 项（用户 2026/9/30）：<b>雾影残像</b>在雾影自己的直觉里用的高亮色。默认深灰（#404040）。
-     *
-     * <p>雾影的直觉把所有人画成同一个颜色（默认纯黑），残像混在里面根本认不出来；
-     * 这一条只改"目标是残像"的那一格，于是雾影一眼能看出"那具影子是自己人"。</p>
-     */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    // 第 167 项（用户 9/30 实测）：颜色项要走取色器，而不是让人填数字——与其它颜色配置一致
-    @ConfigEntry.ColorPicker
-    // 第 191 项（用户 10/1）：默认色从深灰 #404040 改成浅灰，免得和"黑"（不是自己人）分不清
-    // 第 223 项（用户 10/1 复查）：浅灰再压深一档到标准中灰 #808080
-    public int fog2AfterimageInstinctColor = 0x808080;
-
-    /**
-     * 第 137 项（用户 2026/9/30）：<b>雾影阵营</b>的独立语音频道（Simple Voice Chat 分组）。
-     *
-     * <p>组内互相无视距离；只放"当前持有雾影（或雾影残像）职业且存活"的人，
-     * 死亡 / 退场 / 换职业即离开频道。没有装 SVC 时本项无效（整段静默跳过）。</p>
-     */
-    @ConfigEntry.Category("fog_shadow2")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    public boolean fog2VoiceChannelEnabled = true;
-
 
     // ==================== 蛆（修饰符） ====================
 
@@ -3164,7 +2788,7 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 0, max = 2000)
-    public int tonoHannaBroomPrice = 100;
+    public int tonoHannaBroomPrice = 75;
 
     /**
      * 商店里【为扫帚附魔】的价格。默认 250。0 = 不上架。
@@ -3176,7 +2800,7 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 0, max = 2000)
-    public int tonoHannaBroomEnchantPrice = 250;
+    public int tonoHannaBroomEnchantPrice = 125;
 
     /** 持魔法扫帚飘浮时，能把多少格内最近的一名玩家一起抬起来。默认 2。0 = 关掉连带。 */
     @ConfigEntry.Category("tono_hanna")
@@ -3431,6 +3055,39 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 0, max = 16)
     public int hiroDejaVuVerticalToleranceBlocks = 2;
+
+    // ---------- 2.4.1：手机存活状况查询 / 钢笔 / 正确的行动 ----------
+
+    /**
+     * 2.4.1【正确的行动】：二阶堂希罗每完成一个任务额外获得多少金币。默认 10。
+     *
+     * <p>宿主的平民任务奖励照发，这一笔是<b>额外</b>加上去的（见 {@code NikaidoHiroRole#onFinishQuest}）。
+     * 0 = 关闭这条被动。</p>
+     */
+    @ConfigEntry.Category("nikaido_hiro")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
+    public int hiroQuestCoinBonus = 10;
+
+    /** 2.4.1【希罗的钢笔】：每隔多少秒报一次"最近的存活玩家有多远"。默认 15。 */
+    @ConfigEntry.Category("nikaido_hiro")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 120)
+    public int hiroPenIntervalSeconds = 15;
+
+    /**
+     * 2.4.1【存活状况查询】：算"目击"的最大距离（格）。默认 16。
+     *
+     * <p>客户端据此判定"我看见了一具尸体 / 看见某个人还活着"：距离内 + 落在视线正前方约 30° 的
+     * 锥形里 + 中间没有方块遮挡，三条同时成立才算。</p>
+     */
+    @ConfigEntry.Category("nikaido_hiro")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 48)
+    public int hiroSkullSightRange = 16;
 
     /**
      * 第 145 项（用户 9/30）：`hiroDejaVuWarningIndependent` 已删除——

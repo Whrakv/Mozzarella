@@ -50,13 +50,6 @@ public final class FakerDummyTargeting {
             return original;
         }
 
-        // 隐匿中的雾影：判成打空。让子弹继续飞到他身后的人当然更讲究，但那要重建这把武器的
-        // 筛选器（每把都不一样），而"雾影挡了一枪"本来也只在他正好站在射线上时才会发生。
-        if (original instanceof EntityHitResult hit && FogShadowClientState.isHiddenFromLocal(hit.getEntity())) {
-            Vec3 loc = original.getLocation();
-            original = BlockHitResult.miss(loc, Direction.UP, BlockPos.containing(loc));
-        }
-
         double range = original.getLocation().distanceTo(user.getEyePosition());
         if (range <= 0.0) {
             return original;

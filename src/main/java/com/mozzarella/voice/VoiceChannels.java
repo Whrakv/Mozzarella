@@ -7,8 +7,6 @@ import java.util.UUID;
 import com.mozzarella.MozzarellaMod;
 import com.mozzarella.config.MozzarellaConfig;
 import com.mozzarella.role.ClusterRole;
-import com.mozzarella.role.FogShadow2Role;
-import com.mozzarella.role.FogShadowAfterimageRole;
 
 import de.maxhenkel.voicechat.api.Group;
 import de.maxhenkel.voicechat.api.VoicechatConnection;
@@ -62,7 +60,7 @@ public final class VoiceChannels {
             return;
         }
         MozzarellaConfig cfg = MozzarellaConfig.get();
-        if (!cfg.fog2VoiceChannelEnabled && !cfg.clusterVoiceChannelEnabled) {
+        if (!!cfg.clusterVoiceChannelEnabled) {
             clearAll(server);
             return;
         }
@@ -99,13 +97,7 @@ public final class VoiceChannels {
         if (role == null) {
             return null;
         }
-        if (cfg.fog2VoiceChannelEnabled && FogShadow2Role.isFogShadow2(role)) {
-            return FOG_GROUP_ID;
-        }
         // 残像也算雾影阵营：他就是雾影那一伙的（用户口径："当前持有该职业且存活"）
-        if (cfg.fog2VoiceChannelEnabled && FogShadowAfterimageRole.isAfterimage(role)) {
-            return FOG_GROUP_ID;
-        }
         if (cfg.clusterVoiceChannelEnabled && role.identifier().equals(ClusterRole.ID)) {
             return CLUSTER_GROUP_ID;
         }

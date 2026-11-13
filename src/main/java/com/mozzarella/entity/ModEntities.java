@@ -36,13 +36,6 @@ public class ModEntities {
      * 【直播设备】——泽渡可可的摄像机。观众视角会切到它这里，所以跟踪范围要足够大，
      * eyeHeight 抬到镜头高度。
      */
-    public static final EntityType<LivestreamEntity> LIVESTREAM = register("livestream",
-            EntityType.Builder.<LivestreamEntity>of(LivestreamEntity::new, MobCategory.MISC)
-                    .sized(0.6f, 1.2f)
-                    .eyeHeight(1.1f)
-                    .clientTrackingRange(16)
-                    .updateInterval(10)
-                    .build("livestream"));
 
     /**
      * 【假玩家】——伪造家的赝品人。尺寸与玩家一致（要被当成真人），

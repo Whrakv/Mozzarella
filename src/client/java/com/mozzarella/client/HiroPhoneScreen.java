@@ -43,9 +43,9 @@ public class HiroPhoneScreen extends Screen {
     public record Mod(String key, String text, int color) {
     }
 
-    /** 一条情报。第 179/180 项：职业带翻译键，修饰符可能整条"不显示"。 */
+    /** 一条情报。第 179/180 项：职业带翻译键，修饰符可能整条"不显示"。2.4.1 起带"已目击尸体"标记。 */
     public record Entry(UUID uuid, String name, int room, List<Mod> modifiers,
-            String roleKey, String role, int roleColor, boolean modsShown) {
+            String roleKey, String role, int roleColor, boolean modsShown, boolean dead) {
     }
 
     private static final ResourceLocation BACKGROUND =
@@ -101,7 +101,8 @@ public class HiroPhoneScreen extends Screen {
                             mo.getString("name"),
                             mo.contains("color") ? mo.getInt("color") : 0xFFFFFF));
                 }
-                list.add(new Entry(uuid, name, room, mods, roleKey, role, roleColor, modsShown));
+                list.add(new Entry(uuid, name, room, mods, roleKey, role, roleColor, modsShown,
+                        item.contains("dead") && item.getBoolean("dead")));
             } catch (Exception e) {
                 MozzarellaMod.LOGGER.warn("Hiro phone: bad entry #{}", i, e);
             }
@@ -223,6 +224,10 @@ public class HiroPhoneScreen extends Screen {
             }
             int headX = x + (CELL_W - 2 - HEAD) / 2;
             PlayerFaceRenderer.draw(graphics, skinOf(entries.get(i).uuid()), headX, y, HEAD);
+            // 2.4.1【存活状况查询】：被目击到尸体的人，头像右上角挂一枚骷髅头
+            if (entries.get(i).dead()) {
+                drawSkull(graphics, headX + HEAD - 6, y - 2);
+            }
             // 第 126 项：头像下方显示玩家名（不再是房间号）
             String name = font.plainSubstrByWidth(entries.get(i).name(), CELL_W - 4);
             graphics.drawCenteredString(font, name, x + (CELL_W - 2) / 2, y + HEAD + 2, 0xFFFFFF);
@@ -234,8 +239,26 @@ public class HiroPhoneScreen extends Screen {
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 
+    /**
+     * 2.4.1：一枚 10×9 的像素骷髅头（画在头像右上角）。
+     *
+     * <p>为什么自己画而不是打字符：原版字体没有 emoji（💀 与 ☠ 都不在 default 字体里，
+     * 打出来是豆腐块）。几个 {@code fill} 拼一个白骨头骨 + 两枚眼窝，任何分辨率下都清楚。</p>
+     */
+    private static void drawSkull(GuiGraphics graphics, int x, int y) {
+        final int bone = 0xFFF4F4F4;
+        final int hollow = 0xFF1A1A1A;
+        graphics.fill(x, y, x + 10, y + 9, hollow);       // 深色描边（浅色头像上也能看清）
+        graphics.fill(x + 1, y + 1, x + 9, y + 7, bone);  // 颅骨
+        graphics.fill(x + 2, y + 3, x + 4, y + 6, hollow); // 左眼窝
+        graphics.fill(x + 6, y + 3, x + 8, y + 6, hollow); // 右眼窝
+        graphics.fill(x + 3, y + 7, x + 7, y + 9, bone);   // 下颚
+        graphics.fill(x + 4, y + 7, x + 5, y + 9, hollow); // 牙缝
+    }
+
     /** 头像贴图：在线玩家用他本人的皮肤，离线玩家退化到原版默认皮肤。 */
     private static ResourceLocation skinOf(UUID uuid) {
+
         Minecraft client = Minecraft.getInstance();
         if (client.getConnection() != null) {
             PlayerInfo info = client.getConnection().getPlayerInfo(uuid);

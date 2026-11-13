@@ -1,5 +1,6 @@
 package com.mozzarella.mixin;
 
+import com.mozzarella.config.MozzarellaConfig;
 import com.mozzarella.role.JudasShadow;
 import com.mozzarella.role.JudasShadowClientState;
 
@@ -32,8 +33,11 @@ public class JudasEyeHeightMixin {
                 ? JudasShadowClientState.isInShadow(self.getUUID())
                 : JudasShadow.isInShadow(self.getUUID());
         if (shadowed) {
+            // 2.4.0：视线高度按配置降到站姿的百分比（默认 75%）。判定箱（宽高）仍由 SWIMMING
+            // 姿势压在贴地 0.6 高——只有眼睛变低，别人要打的那块不变。
+            float pct = Math.max(10, Math.min(100, MozzarellaConfig.get().judasShadowEyeHeightPercent)) / 100.0F;
             cir.setReturnValue(cir.getReturnValue()
-                    .withEyeHeight(Player.STANDING_DIMENSIONS.eyeHeight()));
+                    .withEyeHeight(Player.STANDING_DIMENSIONS.eyeHeight() * pct));
         }
     }
 }

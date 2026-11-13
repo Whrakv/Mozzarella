@@ -78,4 +78,17 @@ public final class ModTooltips {
             tooltip.add(Component.literal(line).withStyle(DESC_STYLE));
         }
     }
+
+    /**
+     * 2.4.4：补一行宿主的「该物品他人不可见」（{@code starrailexpress.tip.invisible}）。
+     *
+     * <p>宿主自己的那批"手持时他人不可见"物品（防御药剂、便签、水晶球…）都由
+     * {@code CustomItem#appendHoverText} 自带这一行；我们的物品是普通 {@code Item}，
+     * 进了 {@code TMMItems.INVISIBLE_ITEMS} 之后<b>渲染</b>会对齐，但那一行文字得自己补，
+     * 否则玩家看不出它为什么在别人眼里是空的。</p>
+     */
+    public static void addInvisibleTip(List<Component> tooltip) {
+        tooltip.add(Component.translatable("starrailexpress.tip.invisible")
+                .withStyle(style -> style.withItalic(false)));
+    }
 }

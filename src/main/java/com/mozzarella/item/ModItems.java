@@ -43,6 +43,16 @@ public class ModItems {
                     .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6f).build()),
                     "item.mozzarella.hamburger.desc"));
 
+    /**
+     * 2.4.8【马苏里拉奶酪包】——饱食度与饱和度<b>与面包完全相同</b>（面包 = nutrition 5 / saturationModifier 0.6，
+     * 即 5 点饱食、6.0 饱和度），吃完照常完成"吃点东西"任务（任务判定走宿主对"吃"这一动作的统计，
+     * 与【汉堡】、【巧乐兹】同一条路，所以本物品不需要额外代码）。
+     */
+    public static final Item MOZZARELLA_BUN = register("mozzarella_bun",
+            new DescItem(new Item.Properties().stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6f).build()),
+                    "item.mozzarella.mozzarella_bun.desc"));
+
     // ==================== 三四（小骑士）的开局武器（整合自 Whrakv's Extra Roles）====================
 
     /** 【钩锁】——右键抛钩，命中后把自己拉过去；三四开局携带。 */
@@ -70,8 +80,6 @@ public class ModItems {
     // ==================== 泽渡可可 ====================
 
     /** 【泽渡可可的照片】——右键贴在任何地方的自拍照；可可商店售卖。 */
-    public static final Item COCO_PHOTO = register("coco_photo",
-            new CocoPhotoItem(new Item.Properties().stacksTo(16)));
 
     // ==================== 堕化犹大 ====================
 
@@ -228,6 +236,24 @@ public class ModItems {
             new HiroPhoneItem(new Item.Properties().stacksTo(1)));
 
     /**
+     * 【希罗的钢笔】（二阶堂希罗，2.4.1）：放在物品栏里就生效，每 15 秒报一次"最近的存活玩家有多远"。
+     *
+     * <p>与手机一样<b>对其他人不可见</b>——走宿主的 {@code TMMItems.INVISIBLE_ITEMS} 静态表
+     * （2.4.4 起，见 {@link #init()}），不再自带客户端注入。
+     * 计时与播报在 {@code NikaidoHiroLogic#tickPen}，数值走配置 {@code hiroPenIntervalSeconds}。</p>
+     */
+    public static final Item HIRO_PEN = register("hiro_pen",
+            new DescItem(new Item.Properties().stacksTo(1), "item.mozzarella.hiro_pen.desc") {
+                @Override
+                public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context,
+                        java.util.List<net.minecraft.network.chat.Component> tooltip,
+                        net.minecraft.world.item.TooltipFlag flag) {
+                    super.appendHoverText(stack, context, tooltip, flag);
+                    ModTooltips.addInvisibleTip(tooltip);
+                }
+            });
+
+    /**
      * 【模仿·痕迹】的商店图标（宝生玛格）：只当图标——商店条目是"买下即生效、不发道具"，
      * 所以这件东西永远进不了任何人的背包（它同时充当购买冷却键）。
      * 贴图 {@code Rescources/宝生玛格/玛格·痕迹模仿改良.png}。
@@ -252,6 +278,22 @@ public class ModItems {
             if (!io.wifi.starrailexpress.index.TMMItems.INVISIBLE_ITEMS.contains(item)) {
                 io.wifi.starrailexpress.index.TMMItems.INVISIBLE_ITEMS.add(item);
             }
+        }
+
+        // 2.4.4：希罗的手机 / 钢笔沿用同一套宿主机制（用户指出：应当照「防御药剂」那类物品的做法）。
+        // 之前我给它们单独写了客户端 ItemInHandLayer 注入，那是绕远路——宿主早就把这件事做成了
+        // 一张静态表，防御药剂、便签、水晶球、游记、记录笔记都在里面，表现完全一致：
+        // 手部渲染命中即画成 EMPTY，物品本体/拾取/交互/箱子里的显示都不受影响。
+        // ⚠️ 别再把这两件物品塞回自带 mixin（那只管看着的人，管不了"谁看"的语义，还多一条注入要维护）。
+        for (Item item : new Item[] { HIRO_PHONE, HIRO_PEN }) {
+            if (!io.wifi.starrailexpress.index.TMMItems.INVISIBLE_ITEMS.contains(item)) {
+                io.wifi.starrailexpress.index.TMMItems.INVISIBLE_ITEMS.add(item);
+            }
+        }
+
+        // 2.4.7：伪造家的初始道具【欺诈】同样"手持时他人不可见"（用户点名，和防御药剂那批一致）。
+        if (!io.wifi.starrailexpress.index.TMMItems.INVISIBLE_ITEMS.contains(DECEPTION)) {
+            io.wifi.starrailexpress.index.TMMItems.INVISIBLE_ITEMS.add(DECEPTION);
         }
 
         // 大地之鞭的蓄力视觉：宿主用 ChargeableItemRegistry 决定"哪些物品有蓄力条"，
