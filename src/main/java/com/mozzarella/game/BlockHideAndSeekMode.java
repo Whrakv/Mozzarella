@@ -199,6 +199,9 @@ public class BlockHideAndSeekMode extends GameMode {
             if (!isActive(game)) {
                 return GameUtils.WinStatus.NOT_MODIFY;
             }
+            // 2.8.0.21 诊断：把真实结束状态打出来，"时间到 0 却不结算"到底是没触发还是判据没生效
+            com.mozzarella.MozzarellaMod.LOGGER.info("[BlockHideSeek] game end status={} seekersAlive={}",
+                    status, anySeekerAlive(level));
             // 只有"时间耗尽"改判成躲藏方胜；其余结束方式（躲藏方/抓捕方被全灭等）照宿主判定，
             // 不要在这里抢着改写，否则"全歼躲藏方"也会被误判成躲藏方赢。
             if (status == GameUtils.WinStatus.TIME) {
