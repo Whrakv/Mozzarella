@@ -125,6 +125,57 @@ public class WylderRole extends NormalRole {
         return stack;
     }
 
+    /** 这件物品是不是「袭击桩柱」（靠自定义名字认，因为载体就是榴弹）。 */
+    public static boolean isAssaultPillar(net.minecraft.world.item.ItemStack stack) {
+        if (stack == null || stack.isEmpty()) {
+            return false;
+        }
+        net.minecraft.network.chat.Component name =
+                stack.get(net.minecraft.core.component.DataComponents.CUSTOM_NAME);
+        return name != null && name.getString().equals(
+                net.minecraft.network.chat.Component.translatable("item.mozzarella.assault_pillar").getString());
+    }
+
+    /**
+     * 【袭击桩柱】的实际效果（2.8.0.5）：以使用者为中心 5×5（半径 2.5 格）范围内的
+     * 躲藏方被<b>强制解除变身</b>并吃数秒<b>缓慢 III</b>。
+     *
+     * <p>解除变身走宿主的 {@code EntityDisguiseManager#clear(ServerPlayer, boolean)}——
+     * 这就是之前卡住整条链的那个入口。</p>
+     */
+    public static boolean detonateAssaultPillar(ServerPlayer user) {
+        if (!(user.level() instanceof net.minecraft.server.level.ServerLevel level)) {
+            return false;
+        }
+        MozzarellaConfig cfg = MozzarellaConfig.get();
+        double radius = 2.5; // 5×5
+        int slowSeconds = Math.max(0, cfg.wylderPillarSlowSeconds);
+        int revealed = 0;
+        for (ServerPlayer target : level.getEntitiesOfClass(ServerPlayer.class, user.getBoundingBox().inflate(radius))) {
+            if (target == user) {
+                continue;
+            }
+            if (!io.wifi.starrailexpress.disguise.DisguiseQuery.isDisguised(target)) {
+                continue;
+            }
+            io.wifi.starrailexpress.disguise.EntityDisguiseManager.clear(target, true);
+            revealed++;
+            if (slowSeconds > 0) {
+                target.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                        net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, slowSeconds * 20, 2, false, true, true));
+            }
+            target.displayClientMessage(net.minecraft.network.chat.Component
+                    .translatable("message.mozzarella.wylder.pillar_hit")
+                    .withStyle(net.minecraft.ChatFormatting.RED), true);
+        }
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION_EMITTER,
+                user.getX(), user.getY() + 0.5, user.getZ(), 1, 0, 0, 0, 0);
+        user.displayClientMessage(net.minecraft.network.chat.Component
+                .translatable("message.mozzarella.wylder.pillar_used", revealed)
+                .withStyle(net.minecraft.ChatFormatting.AQUA), true);
+        return true;
+    }
+
     /**
      * 【无尽第六感】的接线（2.8.0.2）：追踪者<b>永远不会被击杀</b>。
      *
@@ -146,6 +197,22 @@ public class WylderRole extends NormalRole {
                 return true;
             }
             return false;
+        });
+
+        // 袭击桩柱：右键使用即原地引爆（不投掷）
+        net.fabricmc.fabric.api.event.player.UseItemCallback.EVENT.register((player, world, hand) -> {
+            net.minecraft.world.item.ItemStack stack = player.getItemInHand(hand);
+            if (!isAssaultPillar(stack)) {
+                return net.minecraft.world.InteractionResultHolder.pass(stack);
+            }
+            if (world.isClientSide() || !(player instanceof ServerPlayer sp)) {
+                return net.minecraft.world.InteractionResultHolder.success(stack);
+            }
+            if (detonateAssaultPillar(sp)) {
+                stack.shrink(1);
+                sp.getCooldowns().addCooldown(stack.getItem(), 20);
+            }
+            return net.minecraft.world.InteractionResultHolder.success(stack);
         });
     }
 

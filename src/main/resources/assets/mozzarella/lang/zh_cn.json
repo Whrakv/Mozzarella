@@ -1840,5 +1840,11 @@
   "text.autoconfig.mozzarella.option.blockHideSeekHiderCoinsPerMinute.@Tooltip": "每存活满 1 分钟获得的金币，用来买商店道具。\n范围：0~1000。默认：150。",
   "item.mozzarella.assault_pillar": "袭击桩柱",
   "text.autoconfig.mozzarella.option.wylderPillarPrice": "追踪者：袭击桩柱售价",
-  "text.autoconfig.mozzarella.option.wylderPillarPrice.@Tooltip": "商店里「袭击桩柱」的价格。\n范围：0~2000。默认：300。"
+  "text.autoconfig.mozzarella.option.wylderPillarPrice.@Tooltip": "商店里「袭击桩柱」的价格。\n范围：0~2000。默认：300。",
+  "message.mozzarella.wylder.pillar_used": "袭击桩柱：掀开了 %s 个躲藏者",
+  "message.mozzarella.wylder.pillar_hit": "你被袭击桩柱掀出来了！",
+  "text.autoconfig.mozzarella.option.blockHideSeekSeekerCoinsPerMinute": "方块躲猫猫：追踪者每分钟金币",
+  "text.autoconfig.mozzarella.option.blockHideSeekSeekerCoinsPerMinute.@Tooltip": "追踪者每存活满 1 分钟获得的金币。\n范围：0~1000。默认：150。",
+  "text.autoconfig.mozzarella.option.wylderPillarSlowSeconds": "追踪者：袭击桩柱缓慢时长（秒）",
+  "text.autoconfig.mozzarella.option.wylderPillarSlowSeconds.@Tooltip": "被掀出来的躲藏方吃多久缓慢 III。\n范围：0~60。默认：5。"
 }

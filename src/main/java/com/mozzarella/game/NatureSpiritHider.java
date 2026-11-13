@@ -60,7 +60,9 @@ public final class NatureSpiritHider {
             if (!BlockHideAndSeekMode.isActive(game)) {
                 continue;
             }
-            if (!isHider(game, player)) {
+            boolean hider = isHider(game, player);
+            boolean seeker = com.mozzarella.role.WylderRole.isWylder(player);
+            if (!hider && !seeker) {
                 ALIVE_TICKS.remove(player.getUUID());
                 PAID_MINUTES.remove(player.getUUID());
                 continue;
@@ -69,7 +71,9 @@ public final class NatureSpiritHider {
             int minutes = ticks / (60 * 20);
             int paid = PAID_MINUTES.getOrDefault(player.getUUID(), 0);
             if (minutes > paid) {
-                int gain = MozzarellaConfig.get().blockHideSeekHiderCoinsPerMinute;
+                int gain = hider
+                        ? MozzarellaConfig.get().blockHideSeekHiderCoinsPerMinute
+                        : MozzarellaConfig.get().blockHideSeekSeekerCoinsPerMinute;
                 if (gain > 0) {
                     SREPlayerShopComponent shop = SREPlayerShopComponent.KEY.get(player);
                     if (shop != null) {

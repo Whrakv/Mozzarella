@@ -1840,5 +1840,11 @@
   "text.autoconfig.mozzarella.option.blockHideSeekHiderCoinsPerMinute.@Tooltip": "Coins granted per full minute survived.\nRange: 0-1000. Default: 150.",
   "item.mozzarella.assault_pillar": "Assault Pillar",
   "text.autoconfig.mozzarella.option.wylderPillarPrice": "Wylder: assault pillar price",
-  "text.autoconfig.mozzarella.option.wylderPillarPrice.@Tooltip": "Price of the Assault Pillar in the shop.\nRange: 0-2000. Default: 300."
+  "text.autoconfig.mozzarella.option.wylderPillarPrice.@Tooltip": "Price of the Assault Pillar in the shop.\nRange: 0-2000. Default: 300.",
+  "message.mozzarella.wylder.pillar_used": "Assault pillar: flushed out %s hiders",
+  "message.mozzarella.wylder.pillar_hit": "You were flushed out by an assault pillar!",
+  "text.autoconfig.mozzarella.option.blockHideSeekSeekerCoinsPerMinute": "Block H&S: seeker coins per minute",
+  "text.autoconfig.mozzarella.option.blockHideSeekSeekerCoinsPerMinute.@Tooltip": "Coins granted to the seeker per full minute survived.\nRange: 0-1000. Default: 150.",
+  "text.autoconfig.mozzarella.option.wylderPillarSlowSeconds": "Wylder: assault pillar slow duration (s)",
+  "text.autoconfig.mozzarella.option.wylderPillarSlowSeconds.@Tooltip": "How long flushed-out hiders get Slowness III.\nRange: 0-60. Default: 5."
 }
