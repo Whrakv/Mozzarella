@@ -24,8 +24,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ClientVoteCache.class)
 public abstract class VoteModeInjectMixin {
 
-    /** 要追加的模式 id（与指令补全里的一致）。 */
-    private static final String MOZZARELLA_MODE = "mozzarella:block_hide_and_seek";
+    /** 要追加的模式 id（与指令补全里的一致）。2.8.0.38：把我们自己的模式都放进来。 */
+    private static final String[] OUR_MODES = {
+            "mozzarella:block_hide_and_seek",
+            "mozzarella:loose_koishi",
+    };
 
     @Inject(method = "getOptions", at = @At("RETURN"), cancellable = true, require = 1)
     private static void mozzarella$injectOurModes(CallbackInfoReturnable<List> cir) {
@@ -41,19 +44,26 @@ public abstract class VoteModeInjectMixin {
             return;
         }
         for (Object option : original) {
-            if (option instanceof VoteOption vote && MOZZARELLA_MODE.equals(vote.resultId())) {
-                return; // 已经在列表里
+            if (option instanceof VoteOption vote) {
+                for (String id : OUR_MODES) {
+                    if (id.equals(vote.resultId())) {
+                        return; // 已经在列表里
+                    }
+                }
             }
         }
         List<Object> list = new ArrayList<>(original);
-        list.add(newOurModeOption());
+        for (String id : OUR_MODES) {
+            list.add(newOurModeOption(id));
+        }
         cir.setReturnValue(list);
         com.mozzarella.MozzarellaMod.LOGGER.info("[VoteModeInject] 已注入模式选项：{} → {}",
                 original.size(), list.size());
     }
 
-    private static VoteOption newOurModeOption() {
-        Component name = Component.translatable("gui.sre.vote_flow.mode_name.block_hide_and_seek");
+    private static VoteOption newOurModeOption(String modeId) {
+        String path = modeId.substring(modeId.indexOf(':') + 1);
+        Component name = Component.translatable("gui.sre.vote_flow.mode_name." + path);
         return new VoteOption() {
             @Override
             public Component display() {
@@ -62,7 +72,7 @@ public abstract class VoteModeInjectMixin {
 
             @Override
             public Component description() {
-                return Component.translatable("hud.sre.tip.gamemode.block_hide_and_seek");
+                return Component.translatable("hud.sre.tip.gamemode." + path);
             }
 
             @Override
@@ -82,7 +92,7 @@ public abstract class VoteModeInjectMixin {
 
             @Override
             public String resultId() {
-                return MOZZARELLA_MODE;
+                return modeId;
             }
         };
     }
