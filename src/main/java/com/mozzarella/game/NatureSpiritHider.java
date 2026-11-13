@@ -104,6 +104,41 @@ public final class NatureSpiritHider {
             }
         }
         BAR_VIEWERS.removeIf(uuid -> seekers.stream().noneMatch(p -> p.getUUID().equals(uuid)));
+
+        // 2.8.0.32：屏幕顶端再挂一条，实时显示"当前拥有最多马苏里拉奶酪包的玩家"。
+        java.util.UUID topId = null;
+        int topCount = 0;
+        for (var entry : BUNS.entrySet()) {
+            if (entry.getValue() > topCount) {
+                topCount = entry.getValue();
+                topId = entry.getKey();
+            }
+        }
+        if (bunBar == null) {
+            bunBar = new net.minecraft.server.level.ServerBossEvent(
+                    net.minecraft.network.chat.Component.empty(),
+                    net.minecraft.world.BossEvent.BossBarColor.YELLOW,
+                    net.minecraft.world.BossEvent.BossBarOverlay.NOTCHED_10);
+            bunBar.setProgress(1.0F);
+        }
+        if (topId != null && topCount > 0) {
+            ServerPlayer top = server.getPlayerList().getPlayer(topId);
+            if (top != null) {
+                bunBar.setName(net.minecraft.network.chat.Component
+                        .translatable("message.mozzarella.block_hide_seek.bun_leader",
+                                top.getGameProfile().getName(), topCount)
+                        .withStyle(net.minecraft.ChatFormatting.YELLOW));
+            }
+        } else {
+            bunBar.setName(net.minecraft.network.chat.Component
+                    .translatable("message.mozzarella.block_hide_seek.bun_leader_none")
+                    .withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            if (BAR_VIEWERS.contains(player.getUUID())) {
+                bunBar.addPlayer(player);
+            }
+        }
     }
 
     /** 每局开局/结算清账。 */
