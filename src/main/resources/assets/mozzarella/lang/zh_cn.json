@@ -1858,5 +1858,6 @@
   "text.autoconfig.mozzarella.option.blockHideSeekLightningIntervalSeconds": "方块躲猫猫：闪电间隔（秒）",
   "text.autoconfig.mozzarella.option.blockHideSeekLightningFinalIntervalSeconds": "方块躲猫猫：最后一分钟闪电间隔（秒）",
   "text.autoconfig.mozzarella.option.blockHideSeekLightningGlow": "方块躲猫猫：闪电使玩家发光",
-  "text.autoconfig.mozzarella.option.blockHideSeekLightningFinalGlow": "方块躲猫猫：最后一分钟闪电发光"
+  "text.autoconfig.mozzarella.option.blockHideSeekLightningFinalGlow": "方块躲猫猫：最后一分钟闪电发光",
+  "message.mozzarella.block_hide_seek.hiders_win": "自然精灵获胜"
 }

@@ -201,6 +201,13 @@ public class BlockHideAndSeekMode extends GameMode {
                     }
                 }
                 roundEnd.setRoundEndData(hiders, GameUtils.WinStatus.PASSENGERS);
+                // 2.8.0.28：结算标题显示"自然精灵获胜"，而不是"平民阵营获胜"。
+                roundEnd.CustomWinnerTitle = net.minecraft.network.chat.Component
+                        .translatable("message.mozzarella.block_hide_seek.hiders_win")
+                        .withStyle(net.minecraft.ChatFormatting.AQUA);
+                roundEnd.CustomWinnerSubtitle = net.minecraft.network.chat.Component.empty();
+                roundEnd.CustomWinnerID = "mozzarella:block_hide_and_seek_hiders";
+                roundEnd.CustomWinnerColor = 0x9EB0D1;
                 roundEnd.sync();
             }
             GameUtils.stopGame(level);

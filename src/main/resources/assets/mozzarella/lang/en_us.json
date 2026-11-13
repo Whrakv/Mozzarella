@@ -1858,5 +1858,6 @@
   "text.autoconfig.mozzarella.option.blockHideSeekLightningIntervalSeconds": "Block H&S: lightning interval (s)",
   "text.autoconfig.mozzarella.option.blockHideSeekLightningFinalIntervalSeconds": "Block H&S: lightning interval, last minute (s)",
   "text.autoconfig.mozzarella.option.blockHideSeekLightningGlow": "Block H&S: lightning makes hiders glow",
-  "text.autoconfig.mozzarella.option.blockHideSeekLightningFinalGlow": "Block H&S: lightning glow in last minute"
+  "text.autoconfig.mozzarella.option.blockHideSeekLightningFinalGlow": "Block H&S: lightning glow in last minute",
+  "message.mozzarella.block_hide_seek.hiders_win": "The Nature Spirits win"
 }
