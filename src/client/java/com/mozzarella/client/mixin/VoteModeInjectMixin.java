@@ -34,16 +34,26 @@ public abstract class VoteModeInjectMixin {
     @Inject(method = "getOptions", at = @At("RETURN"), cancellable = true)
     private static void mozzarella$injectOurModes(CallbackInfoReturnable<List> cir) {
         List<?> original = cir.getReturnValue();
-        if (original == null) {
+        if (original == null || original.isEmpty()) {
             return;
         }
-        // 只在"选择模式"这一票里加，别污染地图/职业投票
-        Component title = io.wifi.starrailexpress.content.vote.client.ClientVoteCache.getTitle();
-        if (title == null) {
-            return;
+        // 判定"这一票投的是模式"：只要有任意一个选项的 resultId 是 GAME_MODES 里的键，
+        // 就说明这是模式投票。这个判据比比对标题可靠（标题字段不一定是 gui.sre.vote_flow.mode）。
+        boolean modeVote = false;
+        for (Object option : original) {
+            if (option instanceof io.wifi.starrailexpress.content.vote.VoteOption vote) {
+                String id = vote.resultId();
+                if (id == null) {
+                    continue;
+                }
+                ResourceLocation rl = ResourceLocation.tryParse(id);
+                if (rl != null && io.wifi.starrailexpress.api.SREGameModes.GAME_MODES.containsKey(rl)) {
+                    modeVote = true;
+                    break;
+                }
+            }
         }
-        String modeTitle = Component.translatable("gui.sre.vote_flow.mode").getString();
-        if (!modeTitle.equals(title.getString())) {
+        if (!modeVote) {
             return;
         }
         List<Object> list = new ArrayList<>(original);
@@ -61,6 +71,9 @@ public abstract class VoteModeInjectMixin {
             }
         }
         cir.setReturnValue(list);
+        // 诊断：能从日志确认这段到底有没有跑到（defaultRequire = 0 时静默失效很难查）
+        com.mozzarella.MozzarellaMod.LOGGER.info("[VoteModeInject] 模式投票注入：原 {} 项 → 现 {} 项",
+                original.size(), list.size());
     }
 
     /** 造一个"文本型"投票项：显示名走与宿主同名规则的语言键。 */
