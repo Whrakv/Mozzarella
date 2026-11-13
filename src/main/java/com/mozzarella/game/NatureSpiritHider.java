@@ -44,27 +44,26 @@ public final class NatureSpiritHider {
     public static void register() {
         ServerTickEvents.END_SERVER_TICK.register(NatureSpiritHider::tick);
 
-        // 2.8.0.29：自然精灵打中追踪者 → 获得 1 个马苏里拉奶酪包。
-        net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DAMAGE.register(
-                (entity, source, baseDamage, damageTaken, blocked) -> {
-                    if (damageTaken <= 0.0F) {
-                        return;
-                    }
-                    if (!(entity instanceof ServerPlayer victim)
-                            || !(source.getEntity() instanceof ServerPlayer attacker)) {
-                        return;
-                    }
-                    if (!com.mozzarella.role.WylderRole.isWylder(victim)) {
-                        return;
-                    }
-                    SREGameWorldComponent game = SREGameWorldComponent.KEY.get(victim.level());
-                    if (!BlockHideAndSeekMode.isActive(game) || !isHider(game, attacker)) {
-                        return;
-                    }
-                    attacker.getInventory().add(
-                            new net.minecraft.world.item.ItemStack(com.mozzarella.item.ModItems.MOZZARELLA_BUN));
-                    BUNS.merge(attacker.getUUID(), 1, Integer::sum);
-                });
+        // 2.8.0.30：自然精灵打中追踪者 → 获得 1 个马苏里拉奶酪包。
+        // 不能用 AFTER_DAMAGE：追踪者的第六感会把那次伤害整个免疫掉，伤害值恒为 0，
+        // 所以改挂"攻击命中"事件（左键打到实体那一刻），与伤害结算无关。
+        net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
+            if (world.isClientSide() || !(player instanceof ServerPlayer attacker)
+                    || !(entity instanceof ServerPlayer victim)) {
+                return net.minecraft.world.InteractionResult.PASS;
+            }
+            if (!com.mozzarella.role.WylderRole.isWylder(victim)) {
+                return net.minecraft.world.InteractionResult.PASS;
+            }
+            SREGameWorldComponent game = SREGameWorldComponent.KEY.get(victim.level());
+            if (!BlockHideAndSeekMode.isActive(game) || !isHider(game, attacker)) {
+                return net.minecraft.world.InteractionResult.PASS;
+            }
+            attacker.getInventory().add(
+                    new net.minecraft.world.item.ItemStack(com.mozzarella.item.ModItems.MOZZARELLA_BUN));
+            BUNS.merge(attacker.getUUID(), 1, Integer::sum);
+            return net.minecraft.world.InteractionResult.PASS;
+        });
     }
 
     /** 玩家 → 本局获得的奶酪包数量（用于左侧/顶栏排行）。 */
