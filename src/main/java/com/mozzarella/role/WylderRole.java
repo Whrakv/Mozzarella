@@ -97,6 +97,12 @@ public class WylderRole extends NormalRole {
             if (!(victim instanceof ServerPlayer sp) || !isWylder(sp)) {
                 return true;
             }
+            // 2.8.0.31：自然精灵这次的击杀判定成立、但被第六感挡下 → 给他一个奶酪包（用户裁定）。
+            if (killer instanceof ServerPlayer attacker
+                    && com.mozzarella.game.BlockHideAndSeekMode.isActive(
+                            io.wifi.starrailexpress.cca.SREGameWorldComponent.KEY.get(sp.level()))) {
+                com.mozzarella.game.NatureSpiritHider.awardBun(attacker);
+            }
             sp.displayClientMessage(Component.translatable("message.mozzarella.wylder.sixth_sense"), true);
             return false;
         });
