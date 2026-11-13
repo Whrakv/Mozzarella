@@ -69,11 +69,41 @@ public class BlockHideAndSeekMode extends GameMode {
         if (!order.isEmpty()) {
             com.mozzarella.role.WylderRole.beginSpawnLock(order.get(0));
         }
+        // 2.8.0.12：本模式用自己的一套时间设置，不套用原游戏的时长。
+        var clock = io.wifi.starrailexpress.cca.SREGameTimeComponent.KEY.get(level);
+        if (clock != null) {
+            clock.setTime(defaultTimeTicks());
+            clock.sync();
+        }
     }
 
     /** 本模式没有会议（躲猫猫不投票）。 */
     @Override
     public boolean canHaveMeeting() {
+        return false;
+    }
+
+    /**
+     * 2.8.0.12：<b>本模式不套用原游戏的安全时间</b>（用户裁定）。
+     *
+     * <p>躲猫猫开局就要跑，不需要"安全时间"那套开局白给时间。</p>
+     */
+    @Override
+    public boolean hasSafeTime() {
+        return false;
+    }
+
+    /** 2.8.0.12：本模式击杀<b>不</b>延长对局时间。 */
+    @Override
+    public void addKillRewardTime(io.wifi.starrailexpress.cca.SREGameTimeComponent clock) {
+        // 故意留空：用户要求"击杀不加时"
+    }
+
+    /** 2.8.0.12：同上，显式拒绝给击杀者加时。 */
+    @Override
+    public boolean shouldRewardKillerTime(SREGameWorldComponent game, net.minecraft.world.entity.player.Player killer,
+            net.minecraft.world.entity.player.Player victim, ResourceLocation reason, boolean sameTeam,
+            boolean isKiller) {
         return false;
     }
 
