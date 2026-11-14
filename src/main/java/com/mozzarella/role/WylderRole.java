@@ -213,6 +213,8 @@ public class WylderRole extends NormalRole {
         items.add(new net.minecraft.world.item.ItemStack(io.wifi.starrailexpress.index.TMMItems.CROWBAR));
         // 队伍语音：宿主的对讲机——同频道的人可以远程交流，追踪者之间共用一个频道即可。
         items.add(new net.minecraft.world.item.ItemStack(org.agmas.noellesroles.init.ModItems.RADIO));
+        // 2.8.7：希罗的钢笔（每 15 秒报最近玩家距离；2.8.0.21 起对任何持用者生效）。
+        items.add(com.mozzarella.role.NikaidoHiroLogic.pen());
         return items;
     }
 
