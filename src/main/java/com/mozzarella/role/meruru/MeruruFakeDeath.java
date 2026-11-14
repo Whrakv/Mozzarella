@@ -214,6 +214,8 @@ public final class MeruruFakeDeath {
                 FAKE.remove(id); // 掉线：保持假死前的状态不做处理，等重连后发现已清
                 continue;
             }
+            // 2.8.11：假死期间对全场广播「直觉免疫」，否则杀手仍能透视到她的轮廓。
+            broadcastInstinctImmunity(player);
             lockDown(player);
             if (player.distanceToSqr(state.at) > 0.25) {
                 player.teleportTo(state.at.x, state.at.y, state.at.z);
@@ -226,6 +228,18 @@ public final class MeruruFakeDeath {
             if (now >= state.reviveAt) {
                 revive(player, state);
             }
+        }
+    }
+
+    /** 把「她暂时不可被直觉看到」广播给全场（复用汉娜飘浮那套 InstinctImmunityPayload）。 */
+    private static void broadcastInstinctImmunity(ServerPlayer player) {
+        var server = player.getServer();
+        if (server == null) {
+            return;
+        }
+        var payload = new com.mozzarella.network.InstinctImmunityPayload(player.getUUID(), 60);
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p, payload);
         }
     }
 
