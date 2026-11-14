@@ -19,6 +19,7 @@
     "BadSoyokokodaReloadMixin",
     "BroomMirrorMixin",
     "WylderInstinctMixin",
+    "NatureSpiritInstinctMixin",
     "VoteModeInjectMixin",
     "ChargeBlockInteractMixin",
     "ChargeSprintMixin",
