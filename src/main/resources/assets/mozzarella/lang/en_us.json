@@ -1862,5 +1862,7 @@
   "message.mozzarella.block_hide_seek.hiders_win": "The Nature Spirits win",
   "message.mozzarella.block_hide_seek.bun_leader": "Most buns: %s (%s)",
   "message.mozzarella.block_hide_seek.bun_leader_none": "Buns: nobody has any yet",
-  "message.mozzarella.wylder.converted": "Caught! You are a seeker now"
+  "message.mozzarella.wylder.converted": "Caught! You are a seeker now",
+  "gui.sre.vote_flow.mode_name.loose_koishi": "Loose Koishi",
+  "hud.sre.tip.gamemode.loose_koishi": "Loose Koishi mode"
 }
