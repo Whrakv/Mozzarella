@@ -48,6 +48,10 @@ public class WylderRole extends NormalRole {
         setCanSeeCoin(true);
         setVigilanteTeam(true);
         setOccupiedRoleCount(0);
+        // 2.8.8：追踪者是方块躲猫猫专属职业，绝不能被普通模式的抽签抽到。
+        // maxSpawn = 0 让宿主的随机分配永远不选它；本模式是通过 addRole 直接指定的，不受影响。
+        spawnInfo.maxSpawn = 0;
+        spawnInfo.enableChance = 0;
         // 2.8.0.23：追踪者本能透视 + 夜视（能透视到其他追踪者，见 client.mixin.WylderInstinctMixin）
         setCanUseInstinct(true);
         setInstinctNightVision(true);
