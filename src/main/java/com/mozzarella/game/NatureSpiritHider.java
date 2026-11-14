@@ -44,6 +44,18 @@ public final class NatureSpiritHider {
     public static void register() {
         ServerTickEvents.END_SERVER_TICK.register(NatureSpiritHider::tick);
 
+        // 2.8.4（bug5）：命中即给包（第 2.8.0.30 版用过的可靠路径），与击杀判定那条并行。
+        net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
+            if (!world.isClientSide() && player instanceof ServerPlayer atk && entity instanceof ServerPlayer vic
+                    && com.mozzarella.role.WylderRole.isWylder(vic)) {
+                SREGameWorldComponent g = SREGameWorldComponent.KEY.get(vic.level());
+                if (BlockHideAndSeekMode.isActive(g) && isHider(g, atk)) {
+                    awardBun(atk);
+                }
+            }
+            return net.minecraft.world.InteractionResult.PASS;
+        });
+
         // 2.8.0.31：奶酪包改由"击杀判定成立但被第六感挡下"那一刻发放，
         // 见 WylderRole.registerPassives 里的 AllowPlayerDeathWithKiller。
     }
@@ -145,6 +157,17 @@ public final class NatureSpiritHider {
     public static void reset() {
         ALIVE_TICKS.clear();
         PAID_MINUTES.clear();
+        BUNS.clear();
+        // 2.8.4（bug3）：结算时把两条顶栏从所有玩家身上摘掉，避免残留到下一局。
+        if (hiderBar != null) {
+            hiderBar.removeAllPlayers();
+            hiderBar = null;
+        }
+        if (bunBar != null) {
+            bunBar.removeAllPlayers();
+            bunBar = null;
+        }
+        BAR_VIEWERS.clear();
     }
 
     private static void tick(MinecraftServer server) {

@@ -187,6 +187,35 @@ public class BlockHideAndSeekMode extends GameMode {
             return;
         }
         var clock = io.wifi.starrailexpress.cca.SREGameTimeComponent.KEY.get(level);
+        // 2.8.4（bug1）：场上没有存活的自然精灵 → 追踪者阵营获胜。
+        int aliveHiders = 0;
+        java.util.List<net.minecraft.server.level.ServerPlayer> seekersNow = new java.util.ArrayList<>();
+        for (net.minecraft.server.level.ServerPlayer sp : level.getServer().getPlayerList().getPlayers()) {
+            var role = game.getRole(sp);
+            if (role == null) {
+                continue;
+            }
+            if (ModRoles.NATURE_SPIRIT_ID.equals(role.identifier())) {
+                if (GameUtils.isPlayerAliveAndSurvival(sp)) {
+                    aliveHiders++;
+                }
+            } else if (com.mozzarella.role.WylderRole.ID.equals(role.identifier())) {
+                seekersNow.add(sp);
+            }
+        }
+        if (aliveHiders == 0 && !seekersNow.isEmpty()) {
+            try {
+                var roundEnd = io.wifi.starrailexpress.cca.SREGameRoundEndComponent.KEY.get(level);
+                if (roundEnd != null) {
+                    roundEnd.setRoundEndData(seekersNow, GameUtils.WinStatus.KILLERS);
+                    roundEnd.sync();
+                }
+                GameUtils.stopGame(level);
+            } catch (Throwable t) {
+                com.mozzarella.MozzarellaMod.LOGGER.warn("[BlockHideSeek] 追踪者获胜结算失败: {}", t.toString());
+            }
+            return;
+        }
         if (clock == null || clock.getTime() > 0) {
             return;
         }
