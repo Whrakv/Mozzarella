@@ -236,6 +236,9 @@ public final class MeruruFakeDeath {
         }
         player.addEffect(new MobEffectInstance(ModEffects.USED_BANED, 40, 0, false, false, false));
         player.addEffect(new MobEffectInstance(ModEffects.VOICE_SILENCE, 40, 0, false, false, false));
+        // 2.8.9（bug1）：持续隐身——只靠 setInvisible 会被同步/渲染覆盖，加效果更稳
+        player.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.INVISIBILITY, 40, 0, false, false, false));
+        player.setInvisible(true);
     }
 
     private static void clearLocks(ServerPlayer player) {

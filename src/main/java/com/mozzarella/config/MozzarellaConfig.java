@@ -1477,7 +1477,7 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 1, max = 32)
-    public int judasSoundRangeBlocks = 8;
+    public int judasSoundRangeBlocks = 16;
 
     /** 遁影收尾的冷却是否按"本次噬影人数 / 场上杀手数"动态浮动。默认开。 */
     @ConfigEntry.Category("judas")
