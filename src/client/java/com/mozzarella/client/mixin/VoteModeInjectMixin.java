@@ -24,10 +24,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ClientVoteCache.class)
 public abstract class VoteModeInjectMixin {
 
-    /** 要追加的模式 id（与指令补全里的一致）。2.8.0.38：把我们自己的模式都放进来。 */
+    /**
+     * 要追加的模式 id。
+     *
+     * <p><b>2.8.3 起暂时清空</b>：客户端追加的选项在服务端不存在，点选后票数不会增加、
+     * 投票也不生效（`VoteCastC2SPacket` 传的是选项下标）。在服务端选项构造点被定位并注入之前，
+     * 先把这两个模式从投票列表里撤掉，避免给玩家一个点了没用的入口。
+     * 开局仍可用 {@code /tmm:start mozzarella:block_hide_and_seek 6}。</p>
+     */
     private static final String[] OUR_MODES = {
-            "mozzarella:block_hide_and_seek",
-            "mozzarella:loose_koishi",
+            // "mozzarella:block_hide_and_seek",
+            // "mozzarella:loose_koishi",
     };
 
     @Inject(method = "getOptions", at = @At("RETURN"), cancellable = true, require = 1)
