@@ -124,6 +124,8 @@ public class WylderRole extends NormalRole {
             if (wylder == null) {
                 return true;
             }
+            // 2.8.5（bug2）：先解除自然精灵的方块变身，否则转职后还是变形状态
+            try { io.wifi.starrailexpress.disguise.EntityDisguise.clear(hider); } catch (Throwable ignored) { }
             game.addRole(hider, wylder);
             hider.setHealth(hider.getMaxHealth());
             for (net.minecraft.world.item.ItemStack stack : new WylderRole().getDefaultItems()) {

@@ -112,7 +112,7 @@ public final class NatureSpiritHider {
                 .withStyle(net.minecraft.ChatFormatting.RED));
         for (ServerPlayer seeker : seekers) {
             if (BAR_VIEWERS.add(seeker.getUUID())) {
-                hiderBar.addPlayer(seeker);
+                seeker.displayClientMessage(hiderBar.getName(), true);
             }
         }
         BAR_VIEWERS.removeIf(uuid -> seekers.stream().noneMatch(p -> p.getUUID().equals(uuid)));
@@ -148,7 +148,7 @@ public final class NatureSpiritHider {
         }
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             if (BAR_VIEWERS.contains(player.getUUID())) {
-                bunBar.addPlayer(player);
+                player.displayClientMessage(bunBar.getName(), true);
             }
         }
     }
