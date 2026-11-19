@@ -959,7 +959,7 @@ public class MozzarellaMod implements ModInitializer {
         io.wifi.starrailexpress.api.SRERole meruru =
                 TMMRoles.registerRole(new com.mozzarella.role.HikamiMeruruRole());
         com.mozzarella.role.meruru.MeruruHeal.register(meruru);
-        com.mozzarella.role.meruru.MeruruFakeDeath.register();
+        com.mozzarella.role.meruru.MeruruFakeDeath.register(meruru);
     }
 
     /**

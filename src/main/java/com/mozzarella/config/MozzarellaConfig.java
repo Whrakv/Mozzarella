@@ -3157,11 +3157,17 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 10, max = 600)
     public int meruruReviveSeconds = 90;
 
-    /** 【被动·魔女体质】假死期间是否禁止移动（否＝允许灵魂状态走动，仅调试用）。默认开。 */
+    /**
+     * 【被动·魔女体质】假死期间能爬多快（普通速度的百分比）。默认 10。
+     *
+     * <p>对照：原版缓慢 IV = 40%（亡语杀手濒死时就是这一档），本项 10% 比它慢得多；
+     * 填 85 以上等于不再减速（1~84 之间按原版缓慢的整数档取最接近值）。</p>
+     */
     @ConfigEntry.Category("hikami_meruru")
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
-    public boolean meruruFakeFreeze = true;
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
+    public int meruruFakeCrawlSpeedPercent = 10;
 
     /**
      * 【被动·魔女体质】转化成假死时补给击杀者的金币。默认 100。
