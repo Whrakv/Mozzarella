@@ -62,7 +62,8 @@ import org.agmas.noellesroles.init.ModEffects;
 public final class HiroAscension {
 
     private record Snap(Vec3 pos, float yaw, float pitch, List<ItemStack> inv,
-            int coins, float mood, Set<SREModifier> mods, boolean alive) {
+            int coins, float mood, Set<SREModifier> mods, boolean alive,
+            net.minecraft.world.level.GameType gameMode) {
     }
 
     private static final Map<UUID, Snap> SNAPS = new HashMap<>();
@@ -178,7 +179,8 @@ public final class HiroAscension {
                     shop == null ? 0 : shop.balance,
                     mood == null ? 0.0F : mood.getMood(),
                     mods == null ? Set.of() : Set.copyOf(mods.getModifiers(p)),
-                    GameUtils.isPlayerAliveAndSurvival(p)));
+                    GameUtils.isPlayerAliveAndSurvival(p),
+                    p.gameMode.getGameModeForPlayer()));
         }
         openCount = server.getPlayerList().getPlayers().size();
     }
@@ -275,8 +277,8 @@ public final class HiroAscension {
             }
             Snap s = e.getValue();
             if (!s.alive()) {
-                // 2.8.24：不走 revivePlayer（它依赖 Defibrillator 组件），直接手动复活
-                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                // 2.8.25：复活后还原成"开局时的模式"（本包默认冒险模式，不能写死生存）
+                p.setGameMode(s.gameMode());
                 p.setHealth(p.getMaxHealth());
                 p.getFoodData().setFoodLevel(20);
                 p.getFoodData().setSaturation(5.0F);
