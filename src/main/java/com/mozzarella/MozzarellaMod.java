@@ -1182,6 +1182,7 @@ public class MozzarellaMod implements ModInitializer {
                             output.accept(ModItems.DARK_MOON_GREATSWORD);
                             // 二阶堂希罗
                             output.accept(ModItems.HIRO_PHONE);
+                            output.accept(ModItems.HIRO_PEN);   // 2.8.19：补进创造栏（之前漏了）
                             // 运动员（雪碧 / 巧乐兹是它的商店货，兼"喝点东西 / 吃点东西"任务）
                             output.accept(ModItems.SPRITE);
                             output.accept(ModItems.QIAOLEZI);

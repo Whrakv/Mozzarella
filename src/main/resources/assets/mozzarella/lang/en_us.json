@@ -1965,5 +1965,6 @@
   "text.autoconfig.mozzarella.option.sheriiRange": "Strike range (blocks)",
   "text.autoconfig.mozzarella.option.sheriiRange.@Tooltip": "Maximum target distance for heavy punch and full throw; line of sight required.\nRange: 1~32. Default: 3.",
   "text.autoconfig.mozzarella.option.sheriiNarrowCooldownSeconds": "Full throw: headroom cooldown (s)",
-  "text.autoconfig.mozzarella.option.sheriiNarrowCooldownSeconds.@Tooltip": "Short cooldown when the block above your head blocks the lift.\nRange: 0~180. Default: 10."
+  "text.autoconfig.mozzarella.option.sheriiNarrowCooldownSeconds.@Tooltip": "Short cooldown when the block above your head blocks the lift.\nRange: 0~180. Default: 10.",  "key.mozzarella.news": "Open update log",
+  "key.categories.mozzarella": "Mozzarella"
 }

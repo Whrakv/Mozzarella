@@ -1965,5 +1965,6 @@
   "text.autoconfig.mozzarella.option.sheriiRange": "出招：作用距离（格）",
   "text.autoconfig.mozzarella.option.sheriiRange.@Tooltip": "重拳与全力投掷能选到目标的最远距离，需要视线。\n范围：1~32。默认：3。",
   "text.autoconfig.mozzarella.option.sheriiNarrowCooldownSeconds": "全力投掷：狭窄空间冷却（秒）",
-  "text.autoconfig.mozzarella.option.sheriiNarrowCooldownSeconds.@Tooltip": "头顶被方块挡住、抱起失败时的短冷却。\n范围：0~180。默认：10。"
+  "text.autoconfig.mozzarella.option.sheriiNarrowCooldownSeconds.@Tooltip": "头顶被方块挡住、抱起失败时的短冷却。\n范围：0~180。默认：10。",  "key.mozzarella.news": "查看更新公告",
+  "key.categories.mozzarella": "Mozzarella"
 }
