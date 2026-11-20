@@ -98,7 +98,8 @@
     "ViletaTripwireVisionMixin",
     "WormInstinctXrayMixin",
     "EmaSkillHideMixin",
-    "EmaSkillNameMixin"
+    "EmaSkillNameMixin",
+    "SheriiSkillNameMixin"
   ],
   "injectors": {
     "defaultRequire": 0

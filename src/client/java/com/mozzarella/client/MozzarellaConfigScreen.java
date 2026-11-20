@@ -77,7 +77,7 @@ public final class MozzarellaConfigScreen {
 
     static {
         for (String c : new String[] { "fanny", "saeki_miria", "scene", "natsume", "tono_hanna",
-                "houshou_margo", "nikaido_hiro", "hikami_meruru" }) {
+                "houshou_margo", "nikaido_hiro", "hikami_meruru", "sakuraba_ema", "tachibana_sherii" }) {
             CATEGORY_GROUP.put(c, Group.CIVILIAN);
         }
         for (String c : new String[] { "soyokokoda", "sansi" }) {

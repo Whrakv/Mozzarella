@@ -369,6 +369,9 @@ public class MozzarellaMod implements ModInitializer {
         // 樱羽艾玛：平民三阶段【体力汲取】。见 docs/roles/樱羽艾玛.md
         registerSakurabaEma();
 
+        // 橘雪莉：平民假心情，三力度【怪力】。见 docs/roles/橘雪莉.md
+        registerTachibanaSherii();
+
         // 方块躲猫猫模式（2.8.0）：躲藏方全是自然精灵，抓捕方是追踪者。
         com.mozzarella.game.BlockHideAndSeekMode.register();
         // 躲藏方在本模式里的专属规则（2.8.0.3）：每分钟自然经济。
@@ -990,6 +993,20 @@ public class MozzarellaMod implements ModInitializer {
                 TMMRoles.registerRole(new com.mozzarella.role.SakurabaEmaRole());
         com.mozzarella.role.ema.EmaRuntime.register(ema);
         LOGGER.info("Sakuraba Ema role registered (sakuraba_ema)");
+    }
+
+    /**
+     * 橘雪莉（tachibana_sherii）：平民阵营、假心情。三力度【怪力】（轻拳 / 重拳 / 全力投掷），
+     * 力度用切换键调整。逻辑集中在 {@link com.mozzarella.role.sherii.SheriiRuntime}。
+     */
+    private void registerTachibanaSherii() {
+        PayloadTypeRegistry.playS2C().register(
+                com.mozzarella.network.SheriiModePayload.TYPE,
+                com.mozzarella.network.SheriiModePayload.CODEC);
+        io.wifi.starrailexpress.api.SRERole sherii =
+                TMMRoles.registerRole(new com.mozzarella.role.TachibanaSheriiRole());
+        com.mozzarella.role.sherii.SheriiRuntime.register(sherii);
+        LOGGER.info("Tachibana Sherii role registered (tachibana_sherii)");
     }
 
     /**

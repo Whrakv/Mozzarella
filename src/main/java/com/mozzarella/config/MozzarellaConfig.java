@@ -3293,6 +3293,71 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     public boolean emaInheritPen = true;
 
+    // ==================== 橘雪莉（tachibana_sherii） ====================
+
+    /** 轻轻一拳用完后进入的共享冷却（秒）。默认 3。 */
+    @ConfigEntry.Category("tachibana_sherii")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int sheriiLightCooldownSeconds = 3;
+
+    /** 轻轻一拳的击退距离（格）。默认 1（向原版看齐）。 */
+    @ConfigEntry.Category("tachibana_sherii")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 10)
+    public int sheriiLightKnockbackBlocks = 1;
+
+    /** 重拳命中后的定身时长（秒，同时禁跳与禁用物品）。默认 5。 */
+    @ConfigEntry.Category("tachibana_sherii")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int sheriiStunSeconds = 5;
+
+    /** 重拳的击飞距离（格，沿准星方向）。默认 5。 */
+    @ConfigEntry.Category("tachibana_sherii")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
+    public int sheriiHeavyKnockbackBlocks = 5;
+
+    /** 全力投掷：抱在头顶多少秒后抛出。默认 3。 */
+    @ConfigEntry.Category("tachibana_sherii")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 60)
+    public int sheriiThrowChargeSeconds = 3;
+
+    /** 全力投掷：向前抛出的距离（格）。默认 10。 */
+    @ConfigEntry.Category("tachibana_sherii")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
+    public int sheriiThrowDistanceBlocks = 10;
+
+    /** 重拳 / 全力投掷共用的技能冷却（秒）。默认 45。 */
+    @ConfigEntry.Category("tachibana_sherii")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int sheriiSharedCooldownSeconds = 45;
+
+    /** 出招的作用距离（格）。默认 3。 */
+    @ConfigEntry.Category("tachibana_sherii")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 32)
+    public int sheriiRange = 3;
+
+    /** 头顶被方块挡住、全力投掷直接失败时的短冷却（秒）。默认 10。 */
+    @ConfigEntry.Category("tachibana_sherii")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int sheriiNarrowCooldownSeconds = 10;
+
     // ==================== 方块躲猫猫模式（block_hide_seek） ====================
 
     /** 【方块躲猫猫】一局有几个「追踪者」（抓捕方）。默认 1，其余玩家全是自然精灵。 */
