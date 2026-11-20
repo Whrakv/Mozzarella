@@ -414,6 +414,10 @@ public class MozzarellaClient implements ClientModInitializer {
         net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(
                 com.mozzarella.network.HiroFlashPayload.TYPE,
                 (payload, context) -> context.client().execute(com.mozzarella.client.HiroFlash::trigger));
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(
+                com.mozzarella.network.HiroChannelFlashPayload.TYPE,
+                (payload, context) -> context.client().execute(
+                        () -> com.mozzarella.client.HiroFlash.beginChannel(payload.ticks())));
         registerLooseHasteWindow(); // Bug 187：亡命凑so【隐匿行踪·急行】窗口（单发本人）
         TonoHannaClient.register(); // 第 65 项：汉娜商店变化时重建背包界面里的商品格子
         registerKoishiClient();

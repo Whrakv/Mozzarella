@@ -1008,6 +1008,9 @@ public class MozzarellaMod implements ModInitializer {
         PayloadTypeRegistry.playS2C().register(
                 com.mozzarella.network.HiroFlashPayload.TYPE,
                 com.mozzarella.network.HiroFlashPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(
+                com.mozzarella.network.HiroChannelFlashPayload.TYPE,
+                com.mozzarella.network.HiroChannelFlashPayload.CODEC);
         io.wifi.starrailexpress.api.SRERole witch =
                 TMMRoles.registerRole(new com.mozzarella.role.WitchHiroRole());
         com.mozzarella.role.hiro.HiroAscension.register(witch);

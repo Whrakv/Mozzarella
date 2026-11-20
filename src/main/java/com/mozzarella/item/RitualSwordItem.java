@@ -42,6 +42,8 @@ public class RitualSwordItem extends CrowbarItem {
         InteractionResult result = super.useOn(context);
         if (result.consumesAction()) {
             COOLDOWN.put(id, now + COOLDOWN_TICKS);
+            // 宿主撬棍逻辑会给 900 tick（45 秒）冷却，这里覆盖成 10 秒
+            context.getPlayer().getCooldowns().addCooldown(this, COOLDOWN_TICKS);
         }
         return result;
     }

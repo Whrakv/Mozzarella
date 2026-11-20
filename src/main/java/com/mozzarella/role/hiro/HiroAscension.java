@@ -191,6 +191,9 @@ public final class HiroAscension {
         }
         player.displayClientMessage(Component.translatable("message.mozzarella.hiro.channel_start")
                 .withStyle(ChatFormatting.GRAY), true);
+        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,
+                new com.mozzarella.network.HiroChannelFlashPayload(
+                        Math.max(1, MozzarellaConfig.get().hiroAscensionChannelSeconds) * 20));
     }
 
     public static void onChannelFinished(ServerPlayer player) {
@@ -272,11 +275,12 @@ public final class HiroAscension {
             }
             Snap s = e.getValue();
             if (!s.alive()) {
-                GameUtils.revivePlayer(p, s.pos().x, s.pos().y, s.pos().z);
-                if (p.isSpectator()) {
-                    p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
-                }
+                // 2.8.24：不走 revivePlayer（它依赖 Defibrillator 组件），直接手动复活
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
                 p.setHealth(p.getMaxHealth());
+                p.getFoodData().setFoodLevel(20);
+                p.getFoodData().setSaturation(5.0F);
+                p.removeAllEffects();
             }
             p.teleportTo(s.pos().x, s.pos().y, s.pos().z);
             p.setYRot(s.yaw());
@@ -332,12 +336,8 @@ public final class HiroAscension {
         } else {
             MozzarellaMod.LOGGER.warn("HiroAscension: witch role missing (registered={})", witchRole != null);
         }
-        // 绳子消失，换仪礼剑
-        for (int i = 0; i < hiro.getInventory().getContainerSize(); i++) {
-            if (hiro.getInventory().getItem(i).is(ModItems.ASCENSION_ROPE)) {
-                hiro.getInventory().setItem(i, ItemStack.EMPTY);
-            }
-        }
+        // 2.8.24：清空背包，只留仪礼剑
+        hiro.getInventory().clearContent();
         hiro.getInventory().add(ModItems.RITUAL_SWORD.getDefaultInstance());
         hiro.addEffect(new MobEffectInstance(ModEffects.INFINITE_STAMINA, 20 * 60 * 30, 0, false, false, false));
         hiro.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 60 * 30, 1, false, false, false));
@@ -420,7 +420,7 @@ public final class HiroAscension {
         }
         for (ServerPlayer p : level.players()) {
             level.playSound(null, p.getX(), p.getY(), p.getZ(),
-                    ModSounds.ASCENSION_THEME, SoundSource.MUSIC, vol, 1.0F);
+                    ModSounds.ASCENSION_THEME, SoundSource.PLAYERS, vol, 1.0F);
         }
     }
 

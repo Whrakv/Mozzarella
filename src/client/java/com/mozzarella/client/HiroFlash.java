@@ -1,39 +1,59 @@
 package com.mozzarella.client;
 
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-import net.minecraft.client.Minecraft;
 
 /**
- * 2.8.23：死亡回溯触发时的全屏白光（0.7 秒淡出）。
+ * 2.8.24：死亡回溯的两种白光。
  *
- * <p>服务端广播 {@code HiroFlashPayload}，收到后这里把屏幕整体盖成白色并逐帧降低透明度。</p>
+ * <ul>
+ *   <li><b>长按期间（只有希罗本人）</b>：屏幕在长按时长内<b>缓慢变白</b>，白满时正好触发；</li>
+ *   <li><b>回溯瞬间（全场）</b>：一次 0.7 秒的快闪。</li>
+ * </ul>
  */
 public final class HiroFlash {
 
-    private static long until;
+    private static long flashUntil;
+    private static long channelStart;
+    private static long channelEnd;
 
     private HiroFlash() {
     }
 
+    /** 全场快闪。 */
     public static void trigger() {
-        until = System.currentTimeMillis() + 700L;
+        flashUntil = System.currentTimeMillis() + 700L;
+        channelStart = 0L;
+        channelEnd = 0L;
+    }
+
+    /** 希罗本人：长按开始，ticks 刻内缓慢变白。 */
+    public static void beginChannel(int ticks) {
+        long now = System.currentTimeMillis();
+        channelStart = now;
+        channelEnd = now + Math.max(1, ticks) * 50L;
+        flashUntil = 0L;
     }
 
     public static void register() {
         HudRenderCallback.EVENT.register((graphics, tickCounter) -> {
             long now = System.currentTimeMillis();
-            if (now >= until) {
+            int alpha = 0;
+            if (now < channelEnd) {
+                float ratio = (now - channelStart) / (float) (channelEnd - channelStart);
+                alpha = (int) (Math.min(1.0F, ratio) * 235.0F);
+            } else if (now < flashUntil) {
+                alpha = (int) ((flashUntil - now) / 700.0F * 235.0F);
+            }
+            if (alpha <= 0) {
                 return;
             }
-            float ratio = (until - now) / 700.0F;
-            int alpha = Math.min(255, (int) (ratio * 230.0F)) << 24;
-            graphics.fill(0, 0, graphics.guiWidth(), graphics.guiHeight(), alpha | 0xFFFFFF);
+            graphics.fill(0, 0, graphics.guiWidth(), graphics.guiHeight(), (alpha << 24) | 0xFFFFFF);
         });
-        // 退出世界时清掉，避免下次进游戏闪一下
-        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT
-                .register((handler, client) -> until = 0L);
-        if (Minecraft.getInstance() == null) {
-            until = 0L;
-        }
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register(
+                (handler, client) -> {
+                    flashUntil = 0L;
+                    channelStart = 0L;
+                    channelEnd = 0L;
+                });
     }
 }
