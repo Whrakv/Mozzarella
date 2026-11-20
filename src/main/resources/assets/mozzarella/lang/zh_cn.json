@@ -1986,5 +1986,5 @@
   "text.autoconfig.mozzarella.option.hiroAscensionCeilingBlocks": "超凡升天：天花板判定（格）",
   "text.autoconfig.mozzarella.option.hiroAscensionCeilingBlocks.@Tooltip": "从眼睛向上多少格内存在任意方块即算「不露天」。\n范围：1~16。默认：6。",
   "text.autoconfig.mozzarella.option.hiroAscensionMusicVolumePercent": "死亡回溯：音乐音量（%）",
-  "text.autoconfig.mozzarella.option.hiroAscensionMusicVolumePercent.@Tooltip": "死亡回溯时刻全场配乐的音量。\n范围：0~100。默认：35。"
+  "text.autoconfig.mozzarella.option.hiroAscensionMusicVolumePercent.@Tooltip": "死亡回溯时刻全场配乐的音量。\n范围：0~100。默认：35。",  "message.mozzarella.hiro.announce": "魔女化·二阶堂希罗 现身了。"
 }

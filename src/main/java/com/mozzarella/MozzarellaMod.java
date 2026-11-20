@@ -372,6 +372,10 @@ public class MozzarellaMod implements ModInitializer {
         // 橘雪莉：平民假心情，三力度【怪力】。见 docs/roles/橘雪莉.md
         registerTachibanaSherii();
 
+        // 二阶堂希罗「死亡回溯时刻」：超凡升天 + 整局回滚 + 魔女化。
+        // 见 docs/roles/二阶堂希罗-死亡回溯.md
+        registerHiroAscension();
+
         // 方块躲猫猫模式（2.8.0）：躲藏方全是自然精灵，抓捕方是追踪者。
         com.mozzarella.game.BlockHideAndSeekMode.register();
         // 躲藏方在本模式里的专属规则（2.8.0.3）：每分钟自然经济。

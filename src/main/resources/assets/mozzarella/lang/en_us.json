@@ -1986,5 +1986,5 @@
   "text.autoconfig.mozzarella.option.hiroAscensionCeilingBlocks": "Ascension: ceiling check (blocks)",
   "text.autoconfig.mozzarella.option.hiroAscensionCeilingBlocks.@Tooltip": "Any block within this many blocks above the eyes counts as enclosed.\nRange: 1~16. Default: 6.",
   "text.autoconfig.mozzarella.option.hiroAscensionMusicVolumePercent": "Death Rewind: music volume (%)",
-  "text.autoconfig.mozzarella.option.hiroAscensionMusicVolumePercent.@Tooltip": "Volume of the map-wide music during the Death Rewind.\nRange: 0~100. Default: 35."
+  "text.autoconfig.mozzarella.option.hiroAscensionMusicVolumePercent.@Tooltip": "Volume of the map-wide music during the Death Rewind.\nRange: 0~100. Default: 35.",  "message.mozzarella.hiro.announce": "Witch - Nikaido Hiro has appeared."
 }

@@ -88,7 +88,7 @@ public final class HiroAscension {
 
     private static void reset(long startTick) {
         SNAPS.clear();
-        snapshotAt = startTick < 0 ? -1L : startTick + 100L;
+        snapshotAt = startTick < 0 ? -1L : startTick + 200L;
         snapshotted = false;
         ropeGiven = false;
         triggered = false;
@@ -141,6 +141,7 @@ public final class HiroAscension {
             if (hiro != null) {
                 ropeGiven = true;
                 hiro.getInventory().add(ModItems.ASCENSION_ROPE.getDefaultInstance());
+                MozzarellaMod.LOGGER.info("HiroAscension: rope given to {}", hiro.getGameProfile().getName());
                 hiro.displayClientMessage(Component.translatable("message.mozzarella.hiro.rope_given")
                         .withStyle(ChatFormatting.DARK_PURPLE), false);
             }
@@ -226,6 +227,11 @@ public final class HiroAscension {
 
     private static void trigger(ServerPlayer hiro, ServerLevel level, SREGameWorldComponent game) {
         triggered = true;
+        MozzarellaMod.LOGGER.info("HiroAscension: triggered by {}", hiro.getGameProfile().getName());
+        for (ServerPlayer p : level.players()) {
+            p.displayClientMessage(Component.translatable("message.mozzarella.hiro.announce")
+                    .withStyle(ChatFormatting.DARK_RED), false);
+        }
         level.playSound(null, hiro.getX(), hiro.getY(), hiro.getZ(),
                 SoundEvents.PORTAL_TRIGGER, SoundSource.PLAYERS, 1.0F, 1.0F);
         level.playSound(null, hiro.getX(), hiro.getY(), hiro.getZ(),
@@ -298,6 +304,9 @@ public final class HiroAscension {
         SREGameWorldComponent game = SREGameWorldComponent.KEY.get(level);
         if (game != null && witchRole != null) {
             game.addRole(hiro, witchRole);
+            MozzarellaMod.LOGGER.info("HiroAscension: witch role applied to {}", hiro.getGameProfile().getName());
+        } else {
+            MozzarellaMod.LOGGER.warn("HiroAscension: witch role missing (registered={})", witchRole != null);
         }
         // 绳子消失，换仪礼剑
         for (int i = 0; i < hiro.getInventory().getContainerSize(); i++) {
