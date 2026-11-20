@@ -61,12 +61,9 @@ import org.agmas.noellesroles.init.ModEffects;
  */
 public final class HiroAscension {
 
-    private record Snap(Vec3 pos, float yaw, float pitch, List<ItemStack> inv,
-            int coins, float mood, Set<SREModifier> mods, boolean alive,
-            net.minecraft.world.level.GameType gameMode) {
-    }
 
-    private static final Map<UUID, Snap> SNAPS = new HashMap<>();
+
+    private static final Map<UUID, org.agmas.noellesroles.api.time.TimeRewindSnapshot> SNAPS = new HashMap<>();
     private static SRERole witchRole;
     private static long snapshotAt = -1L;
     private static boolean snapshotted;
@@ -81,6 +78,11 @@ public final class HiroAscension {
 
     public static void register(SRERole witch) {
         witchRole = witch;
+        try {
+            org.agmas.noellesroles.api.time.TimeRewind.initialize();
+        } catch (Throwable t) {
+            MozzarellaMod.LOGGER.warn("HiroAscension: TimeRewind init failed: {}", t.toString());
+        }
         io.wifi.starrailexpress.event.OnGameStarted.EVENT.register(level -> reset(level.getGameTime()));
         io.wifi.starrailexpress.event.OnGameEnd.EVENT.register((level, cca) -> reset(-1L));
         ServerTickEvents.END_SERVER_TICK.register(HiroAscension::tick);
@@ -173,19 +175,12 @@ public final class HiroAscension {
             if (game.getRole(p) == null) {
                 continue;
             }
-            List<ItemStack> inv = new ArrayList<>();
-            for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
-                inv.add(p.getInventory().getItem(i).copy());
+            try {
+                SNAPS.put(p.getUUID(), org.agmas.noellesroles.api.time.TimeRewind.capture(p));
+            } catch (Throwable t) {
+                MozzarellaMod.LOGGER.warn("HiroAscension: capture failed for {}: {}",
+                        p.getGameProfile().getName(), t.toString());
             }
-            SREPlayerShopComponent shop = SREPlayerShopComponent.KEY.get(p);
-            SREPlayerMoodComponent mood = SREPlayerMoodComponent.KEY.get(p);
-            WorldModifierComponent mods = WorldModifierComponent.KEY.get(level);
-            SNAPS.put(p.getUUID(), new Snap(p.position(), p.getYRot(), p.getXRot(), inv,
-                    shop == null ? 0 : shop.balance,
-                    mood == null ? 0.0F : mood.getMood(),
-                    mods == null ? Set.of() : Set.copyOf(mods.getModifiers(p)),
-                    GameUtils.isPlayerAliveAndSurvival(p),
-                    p.gameMode.getGameModeForPlayer()));
         }
         openCount = SNAPS.size();   // 2.8.27：分母只算本局参与者
     }
@@ -274,22 +269,23 @@ public final class HiroAscension {
 
     /** 回滚：全员复活/回位、背包/金币/理智/修饰符还原、尸体清除、计时回到 10 分钟。 */
     private static void rewind(ServerLevel level, SREGameWorldComponent game) {
-        // 玩家状态：先复活（需要尸体还在），再统一清尸体
-        for (Map.Entry<UUID, Snap> e : SNAPS.entrySet()) {
+        // 2.8.29：改用宿主自己的时间回溯（亡命徒时刻同款）——
+        // TimeRewind.restore 会连同位置/背包/金币/理智/修饰符/生死/游戏模式与已注册的 CCA 组件
+        // 一起还原，比自己手写的那套完整可靠。
+        for (Map.Entry<UUID, org.agmas.noellesroles.api.time.TimeRewindSnapshot> e : SNAPS.entrySet()) {
             ServerPlayer p = level.getServer().getPlayerList().getPlayer(e.getKey());
             if (p == null) {
                 continue;
             }
-            Snap s = e.getValue();
-            if (!s.alive()) {
-                // 2.8.25：复活后还原成"开局时的模式"（本包默认冒险模式，不能写死生存）
-                p.setGameMode(s.gameMode());
-                p.setHealth(p.getMaxHealth());
-                p.getFoodData().setFoodLevel(20);
-                p.getFoodData().setSaturation(5.0F);
-                p.removeAllEffects();
-                // 2.8.26：光改游戏模式不会离开"死者语音频道"——宿主把死人塞进隐藏的
-                // Train Spectators 分组（TrainVoicePlugin.addPlayer），复活时必须显式 resetPlayer。
+            boolean wasAlive = GameUtils.isPlayerAliveAndSurvival(p);
+            try {
+                org.agmas.noellesroles.api.time.TimeRewind.restore(p, e.getValue());
+            } catch (Throwable t) {
+                MozzarellaMod.LOGGER.warn("HiroAscension: restore failed for {}: {}",
+                        p.getGameProfile().getName(), t.toString());
+            }
+            if (!wasAlive) {
+                // 光还原游戏模式不会离开死者语音频道（宿主把死人放进 Train Spectators 分组）
                 try {
                     io.wifi.starrailexpress.compat.TrainVoicePlugin.resetPlayer(p.getUUID());
                 } catch (Throwable t) {
@@ -297,27 +293,7 @@ public final class HiroAscension {
                             p.getGameProfile().getName(), t.toString());
                 }
             }
-            p.teleportTo(s.pos().x, s.pos().y, s.pos().z);
-            p.setYRot(s.yaw());
-            p.setXRot(s.pitch());
-            p.getInventory().clearContent();
-            for (int i = 0; i < s.inv().size(); i++) {
-                p.getInventory().setItem(i, s.inv().get(i).copy());
-            }
-            SREPlayerShopComponent shop = SREPlayerShopComponent.KEY.get(p);
-            if (shop != null) {
-                shop.setBalance(s.coins());
-            }
-            SREPlayerMoodComponent mood = SREPlayerMoodComponent.KEY.get(p);
-            if (mood != null) {
-                mood.setMood(s.mood());
-            }
-            WorldModifierComponent mods = WorldModifierComponent.KEY.get(level);
-            if (mods != null) {
-                mods.setModifiers(e.getKey(), s.mods());
-            }
-        }
-        // 尸体（复活完成后再清）
+        }        // 尸体（复活完成后再清）
         for (PlayerBodyEntity body : level.getEntities(TMMEntities.PLAYER_BODY,
                 new AABB(-30000, -30000, -30000, 30000, 30000, 30000), e -> true)) {
             body.discard();
