@@ -101,6 +101,13 @@ public final class HiroAscension {
                     || !GameUtils.isPlayerAliveAndSurvival(target)) {
                 return net.minecraft.world.InteractionResult.PASS;
             }
+            // 2.8.34：剑相关的挥砍/命中音效
+            sp.level().playSound(null, sp.getX(), sp.getY(), sp.getZ(),
+                    net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP,
+                    net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 1.0F);
+            sp.level().playSound(null, target.getX(), target.getY(), target.getZ(),
+                    net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_STRONG,
+                    net.minecraft.sounds.SoundSource.PLAYERS, 0.9F, 1.0F);
             GameUtils.killPlayer(target, true, sp, RITUAL_KILL_REASON);
             return net.minecraft.world.InteractionResult.SUCCESS;
         });
@@ -320,6 +327,13 @@ public final class HiroAscension {
         // 用户要求回溯时不能再出现安全时间，这里统一清掉。
         for (ServerPlayer p : level.players()) {
             p.removeEffect(ModEffects.SAFE_TIME);
+        }
+
+        // 2.8.34：清掉地上所有掉落物（回溯后不应残留散落物品）
+        for (net.minecraft.world.entity.item.ItemEntity dropped : level.getEntities(
+                net.minecraft.world.entity.EntityType.ITEM,
+                new AABB(-30000, -30000, -30000, 30000, 30000, 30000), e -> true)) {
+            dropped.discard();
         }
 
         // 尸体（复活完成后再清）
