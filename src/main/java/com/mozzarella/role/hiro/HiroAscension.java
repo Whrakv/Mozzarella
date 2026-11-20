@@ -168,6 +168,11 @@ public final class HiroAscension {
         snapshotted = true;
         SNAPS.clear();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            // 2.8.27：只记录"本局有职业的参与者"——旁观者 / 中途加入的观众 / 管理员
+            // 不属于本局，回溯时不该被传送、更不该被还原背包与金币。
+            if (game.getRole(p) == null) {
+                continue;
+            }
             List<ItemStack> inv = new ArrayList<>();
             for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
                 inv.add(p.getInventory().getItem(i).copy());
@@ -182,7 +187,7 @@ public final class HiroAscension {
                     GameUtils.isPlayerAliveAndSurvival(p),
                     p.gameMode.getGameModeForPlayer()));
         }
-        openCount = server.getPlayerList().getPlayers().size();
+        openCount = SNAPS.size();   // 2.8.27：分母只算本局参与者
     }
 
     // ==================== 长按 ====================
