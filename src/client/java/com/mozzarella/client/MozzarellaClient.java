@@ -409,6 +409,11 @@ public class MozzarellaClient implements ClientModInitializer {
         com.mozzarella.client.ema.EmaClient.register();
         // 橘雪莉：力度包（技能栏改名）
         com.mozzarella.client.sherii.SheriiClient.register();
+        // 2.8.23：死亡回溯全屏白光
+        com.mozzarella.client.HiroFlash.register();
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(
+                com.mozzarella.network.HiroFlashPayload.TYPE,
+                (payload, context) -> context.client().execute(com.mozzarella.client.HiroFlash::trigger));
         registerLooseHasteWindow(); // Bug 187：亡命凑so【隐匿行踪·急行】窗口（单发本人）
         TonoHannaClient.register(); // 第 65 项：汉娜商店变化时重建背包界面里的商品格子
         registerKoishiClient();

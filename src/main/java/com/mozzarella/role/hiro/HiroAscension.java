@@ -238,18 +238,33 @@ public final class HiroAscension {
                 SoundEvents.ENDER_DRAGON_GROWL, SoundSource.PLAYERS, 0.5F, 0.8F);
         playMusic(level);
 
+        // 全屏白光
+        for (ServerPlayer p : level.players()) {
+            net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p,
+                    new com.mozzarella.network.HiroFlashPayload());
+        }
         rewind(level, game);
         transform(hiro, level);
+        // 职业播报（照赌徒变职业时的欢迎/职业播报）
+        try {
+            int killers = 0;
+            for (ServerPlayer p : level.players()) {
+                SRERole r = game.getRole(p);
+                if (r != null && r.isKiller()) {
+                    killers++;
+                }
+            }
+            net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(hiro,
+                    new io.wifi.starrailexpress.network.original.AnnounceWelcomePayload(
+                            WitchHiroRole.ID.getPath(), killers, 0));
+        } catch (Throwable t) {
+            MozzarellaMod.LOGGER.warn("HiroAscension: announce payload failed: {}", t.toString());
+        }
     }
 
     /** 回滚：全员复活/回位、背包/金币/理智/修饰符还原、尸体清除、计时回到 10 分钟。 */
     private static void rewind(ServerLevel level, SREGameWorldComponent game) {
-        // 尸体
-        for (PlayerBodyEntity body : level.getEntities(TMMEntities.PLAYER_BODY,
-                new AABB(-30000, -30000, -30000, 30000, 30000, 30000), e -> true)) {
-            body.discard();
-        }
-        // 玩家状态
+        // 玩家状态：先复活（需要尸体还在），再统一清尸体
         for (Map.Entry<UUID, Snap> e : SNAPS.entrySet()) {
             ServerPlayer p = level.getServer().getPlayerList().getPlayer(e.getKey());
             if (p == null) {
@@ -258,6 +273,10 @@ public final class HiroAscension {
             Snap s = e.getValue();
             if (!s.alive()) {
                 GameUtils.revivePlayer(p, s.pos().x, s.pos().y, s.pos().z);
+                if (p.isSpectator()) {
+                    p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                }
+                p.setHealth(p.getMaxHealth());
             }
             p.teleportTo(s.pos().x, s.pos().y, s.pos().z);
             p.setYRot(s.yaw());
@@ -278,6 +297,11 @@ public final class HiroAscension {
             if (mods != null) {
                 mods.setModifiers(e.getKey(), s.mods());
             }
+        }
+        // 尸体（复活完成后再清）
+        for (PlayerBodyEntity body : level.getEntities(TMMEntities.PLAYER_BODY,
+                new AABB(-30000, -30000, -30000, 30000, 30000, 30000), e -> true)) {
+            body.discard();
         }
         // 计时回到 10 分钟
         SREGameTimeComponent clock = SREGameTimeComponent.KEY.get(level);

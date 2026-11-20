@@ -28,11 +28,14 @@ public class WitchHiroRole extends NormalRole {
         super(
                 ID,
                 COLOR,
-                false,           // 不再是平民
-                true,            // 有杀手能力（会她的直觉也靠它）
+                true,            // 平民阵营（投稿：无小脑惩罚的平民）
+                false,           // 无杀手能力（直觉由 setCanUseInstinct 单独开）
                 MoodType.FAKE,   // 理智锁定由 HiroAscension 每刻压
                 Integer.MAX_VALUE,
                 false);
+        // 投稿口径：她是"没有小脑惩罚的平民"——杀人不会触发小脑，别人杀她也不触发
+        setCanXiaonao(false);
+        setCanBeXiaonao(false);
         setCanUseInstinct(true);   // 魔女透视：默认直觉会把所有存活玩家点亮
         setInstinctNightVision(false);
         setCanSeeCoin(true);

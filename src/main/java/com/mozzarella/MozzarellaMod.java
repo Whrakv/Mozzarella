@@ -1005,6 +1005,9 @@ public class MozzarellaMod implements ModInitializer {
      */
     /** 2.8.21：注册隐藏的「魔女化·二阶堂希罗」并接线死亡回溯。 */
     private void registerHiroAscension() {
+        PayloadTypeRegistry.playS2C().register(
+                com.mozzarella.network.HiroFlashPayload.TYPE,
+                com.mozzarella.network.HiroFlashPayload.CODEC);
         io.wifi.starrailexpress.api.SRERole witch =
                 TMMRoles.registerRole(new com.mozzarella.role.WitchHiroRole());
         com.mozzarella.role.hiro.HiroAscension.register(witch);
