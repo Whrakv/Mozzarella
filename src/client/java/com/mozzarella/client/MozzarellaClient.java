@@ -61,6 +61,27 @@ public class MozzarellaClient implements ClientModInitializer {
      * <p>取显示名在渲染那一刻才求值（游戏内改键即时生效）；注册本身只存 lambda，
      * 不碰 {@code Minecraft}，服务器端不注册、遇标记原样保留并记 WARN（见 {@link ConfigText}）。</p>
      */
+    /**
+     * 2.8.19：更新公告的按键（默认 K，可在「按键设置 → Mozzarella」里改）。
+     *
+     * <p>进服不再自动弹出；按下后发一条 C2S 请求，服务端回 {@code MozzarellaNewsPayload(manual=true)}
+     * 打开公告页（和 {@code /mzrl:news} 走同一条路）。</p>
+     */
+    private static void registerNewsKey() {
+        net.minecraft.client.KeyMapping newsKey =
+                net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.registerKeyBinding(
+                        new net.minecraft.client.KeyMapping(
+                                "key.mozzarella.news",
+                                com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM,
+                                org.lwjgl.glfw.GLFW.GLFW_KEY_K,
+                                "key.categories.mozzarella"));
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (newsKey.consumeClick()) {
+                net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(
+                        new com.mozzarella.network.MozzarellaNewsRequestPayload());
+            }
+        });
+    }
     private static void registerKeyTextMarkers() {
         registerVanillaKey("use", o -> o.keyUse);
         registerVanillaKey("attack", o -> o.keyAttack);
@@ -165,6 +186,7 @@ public class MozzarellaClient implements ClientModInitializer {
                     PigBoRestrictedHud.clear();
                 });
         registerKeyTextMarkers();
+        registerNewsKey();
         // 内置资源包：覆盖宿主职业文本（运动员改造 / 仇杀客伪装左轮），模组加载即始终启用
         FabricLoader.getInstance().getModContainer("mozzarella").ifPresent(container ->
                 ResourceManagerHelper.registerBuiltinResourcePack(
@@ -383,6 +405,19 @@ public class MozzarellaClient implements ClientModInitializer {
                 });
 
         registerLooseInstinctImmunity();
+        // 樱羽艾玛：状态包 + 阶段③选人面板
+        com.mozzarella.client.ema.EmaClient.register();
+        // 橘雪莉：力度包（技能栏改名）
+        com.mozzarella.client.sherii.SheriiClient.register();
+        // 2.8.23：死亡回溯全屏白光
+        com.mozzarella.client.HiroFlash.register();
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(
+                com.mozzarella.network.HiroFlashPayload.TYPE,
+                (payload, context) -> context.client().execute(com.mozzarella.client.HiroFlash::trigger));
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(
+                com.mozzarella.network.HiroChannelFlashPayload.TYPE,
+                (payload, context) -> context.client().execute(
+                        () -> com.mozzarella.client.HiroFlash.beginChannel(payload.ticks())));
         registerLooseHasteWindow(); // Bug 187：亡命凑so【隐匿行踪·急行】窗口（单发本人）
         TonoHannaClient.register(); // 第 65 项：汉娜商店变化时重建背包界面里的商品格子
         registerKoishiClient();
@@ -403,6 +438,10 @@ public class MozzarellaClient implements ClientModInitializer {
 
         // 遁影中犹大脚下的影子（模型隐去后这是他唯一的可见标识）。
         JudasShadowRenderer.register();
+        // 2.5.2：扫帚在别人眼里左右翻转（镜像模型），自己视角保持原样。
+        BroomMirrorModel.register();
+        // 2.8.0.13：方块躲猫猫里自然精灵变身后强制第三人称。
+        NatureSpiritThirdPerson.register();
         // 2.4.0：遁影状态的拖尾（纯客户端，读的是同一份"谁在遁影"本地表）。
         JudasShadowTrail.register();
         // 调试：遁影中犹大（含自己）的受击判定箱轮廓（配置 judasShadowHitboxDebug，默认关）

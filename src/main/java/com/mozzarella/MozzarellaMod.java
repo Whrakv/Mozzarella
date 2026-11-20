@@ -44,6 +44,18 @@ import java.awt.Color;
 
 public class MozzarellaMod implements ModInitializer {
     public static final String MOD_ID = "mozzarella";
+
+    /**
+     * 2.8.0：小骑士三四的职业实例。
+     *
+     * <p>方块躲猫猫模式的"追踪者"还没做出来之前，先借它当抓捕方（它本身有第六感与近战），
+     * Wylder 落地后把 {@code BlockHideAndSeekMode#seekerRole()} 换掉即可。</p>
+     */
+    public static SRERole sanSiRoleInstance;
+
+    /** 2.8.0.1：追踪者（方块躲猫猫的抓捕方）。 */
+    public static SRERole wylderRoleInstance;
+
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     @Override
@@ -351,6 +363,28 @@ public class MozzarellaMod implements ModInitializer {
         // 二阶堂希罗（平民，死亡回溯）：希罗的手机（上周目情报）+ 既视感警告。见 docs/roles/二阶堂希罗.md
         registerNikaidoHiro();
 
+        // 冰上梅露露（平民，胆怯的天使）：主动·治疗 + 被动·魔女体质（假死→复活）。
+        registerHikamiMeruru();
+
+        // 樱羽艾玛：平民三阶段【体力汲取】。见 docs/roles/樱羽艾玛.md
+        registerSakurabaEma();
+
+        // 橘雪莉：平民假心情，三力度【怪力】。见 docs/roles/橘雪莉.md
+        registerTachibanaSherii();
+
+        // 二阶堂希罗「死亡回溯时刻」：超凡升天 + 整局回滚 + 魔女化。
+        // 见 docs/roles/二阶堂希罗-死亡回溯.md
+        registerHiroAscension();
+
+        // 方块躲猫猫模式（2.8.0）：躲藏方全是自然精灵，抓捕方是追踪者。
+        com.mozzarella.game.BlockHideAndSeekMode.register();
+        // 躲藏方在本模式里的专属规则（2.8.0.3）：每分钟自然经济。
+        com.mozzarella.game.NatureSpiritHider.register();
+        // 变身提示（2.8.0.9）：告诉躲藏方她变成了什么方块（中文名）。
+        com.mozzarella.game.NatureSpiritDisguiseHint.register();
+        // 追踪者（2.8.0.1）：方块躲猫猫的抓捕方，无限体力 + 速度 II 技能。
+        registerWylder();
+
         // 新职业实装后一周内权重限时 ×3（1.14.0.0 第 4 项）。
         // 挂点与集群闸门共用"建池读取点"（见 mixin.ClusterPoolGateMixin）；日期表在类里。
         com.mozzarella.role.NewRoleBoost.register();
@@ -474,6 +508,8 @@ public class MozzarellaMod implements ModInitializer {
                         .setCanPickUpRevolver(false))
                 .setDefaultMax(1);
         TMMRoles.addRoleComponents(SansiPlayerComponent.KEY);
+        // 2.8.0：方块躲猫猫模式暂时借用小骑士三四当"追踪者"，这里留个引用。
+        sanSiRoleInstance = sansiRole;
         // 黑月大剑：商店替换大剑 + 技能【附着黑夜气息】+ 剑气 + 「不得其名」彩蛋
         com.mozzarella.particle.ModParticles.init();
         com.mozzarella.role.DarkMoon.register(sansiRole);
@@ -897,8 +933,7 @@ public class MozzarellaMod implements ModInitializer {
      * 半径 12 格内至多 2 名其他玩家时会触发【死亡回溯·既视感】，5 格内隔着墙还有人则进一步增强。
      * 见 {@link com.mozzarella.role.NikaidoHiroLogic}、{@link com.mozzarella.role.HiroIntel}。
      */
-    private void registerNikaidoHiro() {
-        // ⚠️ 顺序很重要：所有 payload 类型必须在**挂接收器之前**注册（Fabric 的
+    private void registerNikaidoHiro() {        // ⚠️ 顺序很重要：所有 payload 类型必须在**挂接收器之前**注册（Fabric 的
         // registerGlobalReceiver 会校验类型已注册，顺序反了会在模组初始化时直接抛异常、服务端起不来）。
         // 2.4.1 的 2.4.2 修复：这里原先是"先 NikaidoHiroLogic.register（内含 C2S 接收器）再注册类型"，正好踩中。
         PayloadTypeRegistry.playS2C().register(
@@ -911,6 +946,85 @@ public class MozzarellaMod implements ModInitializer {
         io.wifi.starrailexpress.api.SRERole hiro =
                 TMMRoles.registerRole(new com.mozzarella.role.NikaidoHiroRole());
         com.mozzarella.role.NikaidoHiroLogic.register(hiro);
+    }
+
+    /**
+     * 追踪者 Wylder（2.8.0.1）：【方块躲猫猫】的抓捕方。
+     * 无限体力 + 技能「速度 II」；商店「袭击桩柱」与队伍语音在后续小版本补。
+     */
+    private void registerWylder() {
+        com.mozzarella.role.WylderRole role = new com.mozzarella.role.WylderRole();
+        wylderRoleInstance = TMMRoles.registerRole(role);
+        role.registerSkills();
+        // 无尽第六感（2.8.0.2）：追踪者不会被击杀。
+        com.mozzarella.role.WylderRole.registerPassives();
+    }
+
+    /**
+     * 冰上梅露露（hikami_meruru）：平民阵营「胆怯的天使」。
+     * 主动【治疗】见 {@code com.mozzarella.role.meruru.MeruruHeal}，
+     * 被动【魔女体质】见 {@code com.mozzarella.role.meruru.MeruruFakeDeath}。
+     */
+    private void registerHikamiMeruru() {
+        io.wifi.starrailexpress.api.SRERole meruru =
+                TMMRoles.registerRole(new com.mozzarella.role.HikamiMeruruRole());
+        com.mozzarella.role.meruru.MeruruHeal.register(meruru);
+        com.mozzarella.role.meruru.MeruruFakeDeath.register(meruru);
+    }
+
+    /**
+     * 樱羽艾玛（sakuraba_ema）：平民阵营，三阶段【体力汲取】+【挚友继承】+【自认平凡】。
+     * 逻辑集中在 {@link com.mozzarella.role.ema.EmaRuntime}。
+     */
+    private void registerSakurabaEma() {
+        PayloadTypeRegistry.playS2C().register(
+                com.mozzarella.network.EmaStatePayload.TYPE,
+                com.mozzarella.network.EmaStatePayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(
+                com.mozzarella.network.EmaPanelPayload.TYPE,
+                com.mozzarella.network.EmaPanelPayload.CODEC);
+        PayloadTypeRegistry.playC2S().register(
+                com.mozzarella.network.EmaPickPayload.TYPE,
+                com.mozzarella.network.EmaPickPayload.CODEC);
+        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(
+                com.mozzarella.network.EmaPickPayload.TYPE,
+                (payload, context) -> context.server().execute(() -> {
+                    if (context.player() instanceof net.minecraft.server.level.ServerPlayer sp) {
+                        com.mozzarella.role.ema.EmaRuntime.onPick(sp, payload.target());
+                    }
+                }));
+        io.wifi.starrailexpress.api.SRERole ema =
+                TMMRoles.registerRole(new com.mozzarella.role.SakurabaEmaRole());
+        com.mozzarella.role.ema.EmaRuntime.register(ema);
+        LOGGER.info("Sakuraba Ema role registered (sakuraba_ema)");
+    }
+
+    /**
+     * 橘雪莉（tachibana_sherii）：平民阵营、假心情。三力度【怪力】（轻拳 / 重拳 / 全力投掷），
+     * 力度用切换键调整。逻辑集中在 {@link com.mozzarella.role.sherii.SheriiRuntime}。
+     */
+    /** 2.8.21：注册隐藏的「魔女化·二阶堂希罗」并接线死亡回溯。 */
+    private void registerHiroAscension() {
+        PayloadTypeRegistry.playS2C().register(
+                com.mozzarella.network.HiroFlashPayload.TYPE,
+                com.mozzarella.network.HiroFlashPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(
+                com.mozzarella.network.HiroChannelFlashPayload.TYPE,
+                com.mozzarella.network.HiroChannelFlashPayload.CODEC);
+        io.wifi.starrailexpress.api.SRERole witch =
+                TMMRoles.registerRole(new com.mozzarella.role.WitchHiroRole());
+        com.mozzarella.role.hiro.HiroAscension.register(witch);
+        LOGGER.info("Witch Hiro role registered (witch_hiro)");
+    }
+
+    private void registerTachibanaSherii() {
+        PayloadTypeRegistry.playS2C().register(
+                com.mozzarella.network.SheriiModePayload.TYPE,
+                com.mozzarella.network.SheriiModePayload.CODEC);
+        io.wifi.starrailexpress.api.SRERole sherii =
+                TMMRoles.registerRole(new com.mozzarella.role.TachibanaSheriiRole());
+        com.mozzarella.role.sherii.SheriiRuntime.register(sherii);
+        LOGGER.info("Tachibana Sherii role registered (tachibana_sherii)");
     }
 
     /**
@@ -1086,6 +1200,10 @@ public class MozzarellaMod implements ModInitializer {
                             output.accept(ModItems.DARK_MOON_GREATSWORD);
                             // 二阶堂希罗
                             output.accept(ModItems.HIRO_PHONE);
+                            output.accept(ModItems.HIRO_PEN);   // 2.8.19：补进创造栏（之前漏了）
+                            // 2.8.21：死亡回溯相关
+                            output.accept(ModItems.ASCENSION_ROPE);
+                            output.accept(ModItems.RITUAL_SWORD);
                             // 运动员（雪碧 / 巧乐兹是它的商店货，兼"喝点东西 / 吃点东西"任务）
                             output.accept(ModItems.SPRITE);
                             output.accept(ModItems.QIAOLEZI);

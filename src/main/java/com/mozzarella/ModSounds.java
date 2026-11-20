@@ -43,6 +43,9 @@ public final class ModSounds {
             ResourceLocation.fromNamespaceAndPath(MozzarellaMod.MOD_ID, "meituan_motorcycle_move");
     public static final ResourceLocation DARK_MOON_WAVE_ID =
             ResourceLocation.fromNamespaceAndPath(MozzarellaMod.MOD_ID, "dark_moon_wave");
+    /** 2.8.21：二阶堂希罗「死亡回溯时刻」的全场配乐（用户提供，约 4 分钟）。 */
+    public static final ResourceLocation ASCENSION_THEME_ID =
+            ResourceLocation.fromNamespaceAndPath(MozzarellaMod.MOD_ID, "ascension_theme");
 
     public static final SoundEvent NATSUME_MAGIC = SoundEvent.createVariableRangeEvent(NATSUME_MAGIC_ID);
     /** 【暗仪刺刀】开始蓄力（遁入暗影的那一刻），在犹大脚下播放。 */
@@ -73,6 +76,8 @@ public final class ModSounds {
             SoundEvent.createVariableRangeEvent(MEITUAN_MOTORCYCLE_MOVE_ID);
     /** 【黑月大剑】满蓄放出剑气的那一声（约 1.7 秒，截自用户给的示范视频）。 */
     public static final SoundEvent DARK_MOON_WAVE = SoundEvent.createVariableRangeEvent(DARK_MOON_WAVE_ID);
+    /** 2.8.21：希罗「死亡回溯时刻」的全场配乐。 */
+    public static final SoundEvent ASCENSION_THEME = SoundEvent.createVariableRangeEvent(ASCENSION_THEME_ID);
 
     private ModSounds() {
     }
@@ -89,5 +94,6 @@ public final class ModSounds {
         Registry.register(BuiltInRegistries.SOUND_EVENT, MEITUAN_NEW_ORDER_ID, MEITUAN_NEW_ORDER);
         Registry.register(BuiltInRegistries.SOUND_EVENT, MEITUAN_MOTORCYCLE_MOVE_ID, MEITUAN_MOTORCYCLE_MOVE);
         Registry.register(BuiltInRegistries.SOUND_EVENT, DARK_MOON_WAVE_ID, DARK_MOON_WAVE);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, ASCENSION_THEME_ID, ASCENSION_THEME);
     }
 }

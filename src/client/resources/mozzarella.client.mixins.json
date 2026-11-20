@@ -17,6 +17,10 @@
     "RienFirstPersonMixin",
     "RienThirdPersonMixin",
     "BadSoyokokodaReloadMixin",
+    "BroomMirrorMixin",
+    "WylderInstinctMixin",
+    "NatureSpiritInstinctMixin",
+    "VoteModeInjectMixin",
     "ChargeBlockInteractMixin",
     "ChargeSprintMixin",
     "ClientSkinCacheFallbackMixin",
@@ -92,7 +96,10 @@
     "ViletaCurseGlowMixin",
     "ViletaHeldItemHideMixin",
     "ViletaTripwireVisionMixin",
-    "WormInstinctXrayMixin"
+    "WormInstinctXrayMixin",
+    "EmaSkillHideMixin",
+    "EmaSkillNameMixin",
+    "SheriiSkillNameMixin"
   ],
   "injectors": {
     "defaultRequire": 0

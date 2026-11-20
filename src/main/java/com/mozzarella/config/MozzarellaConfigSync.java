@@ -80,14 +80,23 @@ public final class MozzarellaConfigSync {
         // 玩家加入 → 把服务端当前配置推给该玩家
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             MozzarellaConfig.HANDLER.syncToClient(handler.getPlayer());
-            // 公告系统：版本更新后首次进入服务器时弹一次（客户端自己判断"这个版本见过没有"）
-            com.mozzarella.command.NewsCommand.offerOnJoin(handler.getPlayer());
+            // 2.8.19：公告不再进服自动弹出，改由按键（默认 K）触发，见 MozzarellaNewsRequestPayload。
         });
 
         // 公告页的开屏包类型（S2C）
         PayloadTypeRegistry.playS2C().register(
                 com.mozzarella.network.MozzarellaNewsPayload.TYPE,
                 com.mozzarella.network.MozzarellaNewsPayload.CODEC);
+        // 按键请求公告（C2S）：玩家按 K → 服务端回一条 manual=true 的开屏包
+        PayloadTypeRegistry.playC2S().register(
+                com.mozzarella.network.MozzarellaNewsRequestPayload.TYPE,
+                com.mozzarella.network.MozzarellaNewsRequestPayload.CODEC);
+        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(
+                com.mozzarella.network.MozzarellaNewsRequestPayload.TYPE,
+                (payload, context) -> context.server().execute(() ->
+                        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(
+                                context.player(),
+                                new com.mozzarella.network.MozzarellaNewsPayload(true))));
 
         // /mzrl:config（开界面） + /mzrl:reload（重载+广播）
         // 第 249 项：把 registryAccess（CommandBuildContext）递给命令构建——

@@ -83,6 +83,12 @@ public class GreatswordItem extends Item implements ChargeableItem {
      * （{@link DarkMoonGreatswordItem#chargeTicksFor}）。蓄力条、蓄力姿势、闪光、结算都读这里。
      */
     public int chargeTicksFor(LivingEntity holder) {
+        // 2.8.0.27：方块躲猫猫的追踪者蓄力速度 +300%（时间缩到 1/4）。
+        // 放在基类里，保证无论手持哪一款大剑都生效（之前只改了黑夜大剑那一支，所以实测没变化）。
+        if (holder instanceof net.minecraft.server.level.ServerPlayer sp
+                && com.mozzarella.role.WylderRole.isWylder(sp)) {
+            return Math.max(2, Math.round(maxChargeTicks() / 4.0F));
+        }
         return maxChargeTicks();
     }
 

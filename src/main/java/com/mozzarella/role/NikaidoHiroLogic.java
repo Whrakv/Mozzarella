@@ -178,7 +178,8 @@ public final class NikaidoHiroLogic {
             return;
         }
         for (ServerPlayer hiro : server.getPlayerList().getPlayers()) {
-            if (!HiroIntel.isHiro(hiro) || !GameUtils.isPlayerAliveAndSurvival(hiro)
+            // 2.8.0.21：任何人拿着钢笔都能用（用户要求放宽——方块躲猫猫的追踪者也会带钢笔）
+            if (!GameUtils.isPlayerAliveAndSurvival(hiro)
                     || !carries(hiro, ModItems.HIRO_PEN)) {
                 continue;
             }

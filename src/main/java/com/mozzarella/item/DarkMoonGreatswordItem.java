@@ -31,6 +31,11 @@ public class DarkMoonGreatswordItem extends GreatswordItem {
             int pct = Math.max(0, MozzarellaConfig.get().sansiDarkMoonChargeSpeedPct);
             return Math.max(2, Math.round(base * 100f / (100f + pct)));
         }
+        // 2.8.0.21：方块躲猫猫的追踪者蓄力速度 +300%（时间缩到 1/4）
+        if (holder instanceof net.minecraft.server.level.ServerPlayer sp
+                && com.mozzarella.role.WylderRole.isWylder(sp)) {
+            return Math.max(2, Math.round(base / 4.0F));
+        }
         return base;
     }
 

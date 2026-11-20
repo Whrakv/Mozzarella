@@ -1,0 +1,76 @@
+{
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "mozzarella:item/broom_other"
+    },
+    "display": {
+        "thirdperson_righthand": {
+            "rotation": [
+                0,
+                90,
+                -45
+            ],
+            "translation": [
+                0,
+                -9,
+                0.8
+            ],
+            "scale": [
+                1.25,
+                1.25,
+                1.25
+            ]
+        },
+        "thirdperson_lefthand": {
+            "rotation": [
+                0,
+                -90,
+                45
+            ],
+            "translation": [
+                0,
+                -9,
+                0.8
+            ],
+            "scale": [
+                1.25,
+                1.25,
+                1.25
+            ]
+        },
+        "firstperson_righthand": {
+            "rotation": [
+                0,
+                40,
+                0
+            ],
+            "translation": [
+                4.5,
+                0.5,
+                1.13
+            ],
+            "scale": [
+                1.05,
+                1.05,
+                1.05
+            ]
+        },
+        "firstperson_lefthand": {
+            "rotation": [
+                0,
+                -40,
+                0
+            ],
+            "translation": [
+                -4.5,
+                0.5,
+                1.13
+            ],
+            "scale": [
+                1.05,
+                1.05,
+                1.05
+            ]
+        }
+    }
+}

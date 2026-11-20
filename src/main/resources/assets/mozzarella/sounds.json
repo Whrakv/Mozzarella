@@ -1,4 +1,13 @@
 {
+  "ascension_theme": {
+    "subtitle": "subtitles.mozzarella.ascension_theme",
+    "sounds": [
+      {
+        "name": "mozzarella:ascension_theme",
+        "stream": true
+      }
+    ]
+  },
   "natsume_magic": {
     "subtitle": "subtitles.mozzarella.natsume_magic",
     "sounds": [
@@ -25,8 +34,6 @@
     "sounds": [
       "mozzarella:judas_charge_end"
     ]
-  },
-      ]
   },
   "faker_sneer": {
     "subtitle": "subtitles.mozzarella.faker_sneer",

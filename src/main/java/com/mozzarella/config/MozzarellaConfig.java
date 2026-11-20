@@ -1477,7 +1477,7 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 1, max = 32)
-    public int judasSoundRangeBlocks = 8;
+    public int judasSoundRangeBlocks = 16;
 
     /** 遁影收尾的冷却是否按"本次噬影人数 / 场上杀手数"动态浮动。默认开。 */
     @ConfigEntry.Category("judas")
@@ -3101,6 +3101,384 @@ public class MozzarellaConfig implements ConfigData {
     // 绘画任务不再由我们掷骰决定发不发，而是把 `Task.CUSTOM` 直接加进宿主自己的任务抽签候选池
     // （见 `PaintingQuest#taskPoolWithPainting` 与 `mixin/PaintingTaskAssignMixin`），
     // 频率、权重、次数递减、地图禁用名单全部交给宿主那套逻辑。
+
+    // ==================== 冰上梅露露（hikami_meruru） ====================
+
+    /**
+     * 【主动·治疗】一次能恢复的理智百分比（相对 {@code getMoodMax()}）。默认 25。
+     *
+     * <p>投稿口径："持续为其与自身恢复最多 25% 理智值"。</p>
+     */
+    @ConfigEntry.Category("hikami_meruru")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
+    public int meruruHealPercent = 25;
+
+    /** 【主动·治疗】把上面那部分理智恢复完需要多少秒。默认 5。 */
+    @ConfigEntry.Category("hikami_meruru")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 60)
+    public int meruruHealSeconds = 5;
+
+    /** 【主动·治疗】治疗结束后的冷却（秒）。默认 90。 */
+    @ConfigEntry.Category("hikami_meruru")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 600)
+    public int meruruHealCooldownSeconds = 90;
+
+    /** 【主动·治疗】能治疗到的最远距离（格）。默认 5（与刀的近战距离一致）。 */
+    @ConfigEntry.Category("hikami_meruru")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 32)
+    public int meruruHealRange = 5;
+
+    /** 【被动·魔女体质】每局最多触发几次（超过就直接真死）。默认 1。 */
+    @ConfigEntry.Category("hikami_meruru")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 10)
+    public int meruruWitchBodyUses = 1;
+
+    /** 【被动·魔女体质】假尸体保持多久之后开始冒绿色粒子（秒）。默认 60。 */
+    @ConfigEntry.Category("hikami_meruru")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 600)
+    public int meruruFakeParticleSeconds = 60;
+
+    /** 【被动·魔女体质】假死之后多久原地复活（秒）。默认 90。 */
+    @ConfigEntry.Category("hikami_meruru")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 10, max = 600)
+    public int meruruReviveSeconds = 90;
+
+    /**
+     * 【被动·魔女体质】假死期间能爬多快（普通速度的百分比）。默认 10。
+     *
+     * <p>对照：原版缓慢 IV = 40%（亡语杀手濒死时就是这一档），本项 10% 比它慢得多；
+     * 填 85 以上等于不再减速（1~84 之间按原版缓慢的整数档取最接近值）。</p>
+     */
+    @ConfigEntry.Category("hikami_meruru")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
+    public int meruruFakeCrawlSpeedPercent = 10;
+
+    /**
+     * 【被动·魔女体质】转化成假死时补给击杀者的金币。默认 100。
+     *
+     * <p>死亡被我们拦下了，宿主不会自己发击杀奖励，所以照正常击杀的体感补上。</p>
+     */
+    @ConfigEntry.Category("hikami_meruru")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 1000)
+    public int meruruFakeDeathKillReward = 100;
+
+    /** 【被动·魔女体质】转化成假死时补给的对局时间（秒）。默认 30。0 ＝ 不加时。 */
+    @ConfigEntry.Category("hikami_meruru")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 300)
+    public int meruruFakeDeathKillTimeBonusSeconds = 30;
+
+    // ==================== 樱羽艾玛（sakuraba_ema） ====================
+
+    /** 【被动·自认平凡】开局多少秒后才"知晓自己的身份"（0 = 立刻知道）。默认 60。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int emaRevealSeconds = 60;
+
+    /** 【主动·体力汲取】完成多少个任务后进入阶段②（0 = 永不进入阶段②）。默认 3。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int emaQuestsToStage2 = 3;
+
+    /** 阶段①自动发动的冷却下限（秒）。默认 5。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int emaStage1CooldownMinSeconds = 5;
+
+    /** 阶段①自动发动的冷却上限（秒）。默认 15。小于下限时按 5/15 处理。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int emaStage1CooldownMaxSeconds = 15;
+
+    /** 阶段①每次从目标身上吸取其体力上限的百分比。默认 10。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
+    public int emaStage1DrainPercent = 10;
+
+    /** 阶段①的影响半径（格）。默认 18。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int emaStage1Radius = 18;
+
+    /** 阶段①的体力恢复档位：1 = 1.75×，2 = 2.5×，3 = 3.25×（对应宿主效果的三档）。默认 1。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 3)
+    public int emaStage1RecoveryTier = 1;
+
+    /** 阶段②的射程（格，准星指向、不隔墙）。默认 18。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int emaStage2Range = 18;
+
+    /** 阶段②施加的缓慢等级（1~6）。默认 3。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 6)
+    public int emaStage2SlowLevel = 3;
+
+    /** 阶段②缓慢的持续时间（秒）。默认 5。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int emaStage2SlowSeconds = 5;
+
+    /** 阶段②命中后恢复自身体力上限的百分比。默认 40。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
+    public int emaStage2HealPercent = 40;
+
+    /** 阶段②命中后的冷却（秒）；未命中固定 3 秒。默认 30。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int emaStage2CooldownSeconds = 30;
+
+    /** 进入阶段③所需的存活平民阵营（含警长）人数；0 = 禁用阶段③。默认 1。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int emaStage3CivilianThreshold = 1;
+
+    /** 阶段③面板最多列出几名目标；0 = 禁用阶段③。默认 1。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int emaStage3Targets = 1;
+
+    /** 【被动·挚友继承】希罗死亡时是否把钢笔转给艾玛。默认开。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean emaInheritPen = true;
+
+    // ==================== 二阶堂希罗·死亡回溯（2.8.21） ====================
+
+    /** 「超凡升天」长按多少秒触发死亡回溯。默认 5。 */
+    @ConfigEntry.Category("nikaido_hiro")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 60)
+    public int hiroAscensionChannelSeconds = 5;
+
+    /** 「不露天」判定：从眼睛向上多少格内存在任意方块即可。默认 6。 */
+    @ConfigEntry.Category("nikaido_hiro")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 16)
+    public int hiroAscensionCeilingBlocks = 6;
+
+    /** 「死亡回溯时刻」全场配乐的音量（%）。默认 35（偏低，避免吵到玩家）。 */
+    @ConfigEntry.Category("nikaido_hiro")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
+    public int hiroAscensionMusicVolumePercent = 35;
+
+    // ==================== 橘雪莉（tachibana_sherii） ====================
+
+    /** 轻轻一拳用完后进入的共享冷却（秒）。默认 3。 */
+    @ConfigEntry.Category("tachibana_sherii")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int sheriiLightCooldownSeconds = 3;
+
+    /** 轻轻一拳的击退距离（格）。默认 1（向原版看齐）。 */
+    @ConfigEntry.Category("tachibana_sherii")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 10)
+    public int sheriiLightKnockbackBlocks = 1;
+
+    /** 重拳命中后的定身时长（秒，同时禁跳与禁用物品）。默认 5。 */
+    @ConfigEntry.Category("tachibana_sherii")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int sheriiStunSeconds = 5;
+
+    /** 重拳的击飞距离（格，沿准星方向）。默认 5。 */
+    @ConfigEntry.Category("tachibana_sherii")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
+    public int sheriiHeavyKnockbackBlocks = 5;
+
+    /** 全力投掷：抱在头顶多少秒后抛出。默认 3。 */
+    @ConfigEntry.Category("tachibana_sherii")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 60)
+    public int sheriiThrowChargeSeconds = 3;
+
+    /** 全力投掷：向前抛出的距离（格）。默认 10。 */
+    @ConfigEntry.Category("tachibana_sherii")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
+    public int sheriiThrowDistanceBlocks = 10;
+
+    /** 重拳 / 全力投掷共用的技能冷却（秒）。默认 45。 */
+    @ConfigEntry.Category("tachibana_sherii")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int sheriiSharedCooldownSeconds = 45;
+
+    /** 出招的作用距离（格）。默认 3。 */
+    @ConfigEntry.Category("tachibana_sherii")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 32)
+    public int sheriiRange = 3;
+
+    /** 头顶被方块挡住、全力投掷直接失败时的短冷却（秒）。默认 10。 */
+    @ConfigEntry.Category("tachibana_sherii")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int sheriiNarrowCooldownSeconds = 10;
+
+    // ==================== 方块躲猫猫模式（block_hide_seek） ====================
+
+    /** 【方块躲猫猫】一局有几个「追踪者」（抓捕方）。默认 1，其余玩家全是自然精灵。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 16)
+    public int blockHideSeekSeekers = 1;
+
+    /** 【方块躲猫猫】一局时长（分钟）。默认 5；时间耗尽由躲藏方获胜。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 30)
+    public int blockHideSeekMinutes = 6;
+
+    /** 【方块躲猫猫】追踪者开局封锁几秒（无法移动 / 致盲 / 无法使用物品）。默认 60。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 300)
+    public int blockHideSeekSeekerLockSeconds = 60;
+
+    /** 【方块躲猫猫】躲藏方每存活 1 分钟获得多少金币。默认 150。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 1000)
+    public int blockHideSeekHiderCoinsPerMinute = 150;
+
+    /** 【方块躲猫猫】追踪者（抓捕方）每存活 1 分钟获得多少金币。默认 150。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 1000)
+    public int blockHideSeekSeekerCoinsPerMinute = 150;
+
+    // ==================== 追踪者 Wylder（方块躲猫猫抓捕方） ====================
+
+    /** 【追踪者】技能「速度 II」持续几秒。默认 4。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 30)
+    public int wylderSprintSeconds = 4;
+
+    /** 【追踪者】技能冷却（秒）。默认 20。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 120)
+    public int wylderSprintCooldownSeconds = 20;
+
+    /** 【追踪者】商店「袭击桩柱」的售价。默认 300。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 2000)
+    public int wylderPillarPrice = 300;
+
+    /** 【追踪者】「袭击桩柱」命中后躲藏方的缓慢等级持续几秒。默认 5（缓慢 III）。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 60)
+    public int wylderPillarSlowSeconds = 5;
+
+    /** 【追踪者】大剑是否没有击杀冷却。默认开（用户 2.8.0.6）。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean wylderSwordNoCooldown = true;
+
+    /** 【方块躲猫猫】躲藏方被雷劈的间隔（秒）。默认 30。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 5, max = 300)
+    public int blockHideSeekLightningIntervalSeconds = 30;
+
+    /** 【方块躲猫猫】只剩最后 1 分钟时的雷劈间隔（秒）。默认 15。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 5, max = 300)
+    public int blockHideSeekLightningFinalIntervalSeconds = 15;
+
+    /** 【方块躲猫猫】雷劈是否让玩家发光。默认开。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean blockHideSeekLightningGlow = true;
+
+    /** 【方块躲猫猫】最后一分钟的雷劈是否让玩家发光。默认开。 */
+    @ConfigEntry.Category("block_hide_seek")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean blockHideSeekLightningFinalGlow = true;
 
     // ==================== 调试 ====================
 
