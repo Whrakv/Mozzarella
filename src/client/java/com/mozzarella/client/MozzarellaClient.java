@@ -383,6 +383,8 @@ public class MozzarellaClient implements ClientModInitializer {
                 });
 
         registerLooseInstinctImmunity();
+        // 樱羽艾玛：状态包 + 阶段③选人面板
+        com.mozzarella.client.ema.EmaClient.register();
         registerLooseHasteWindow(); // Bug 187：亡命凑so【隐匿行踪·急行】窗口（单发本人）
         TonoHannaClient.register(); // 第 65 项：汉娜商店变化时重建背包界面里的商品格子
         registerKoishiClient();

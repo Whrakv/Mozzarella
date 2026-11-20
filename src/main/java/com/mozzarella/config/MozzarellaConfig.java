@@ -3187,6 +3187,118 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 0, max = 300)
     public int meruruFakeDeathKillTimeBonusSeconds = 30;
 
+    // ==================== 樱羽艾玛（sakuraba_ema） ====================
+
+    /** 【被动·自认平凡】开局多少秒后才"知晓自己的身份"（0 = 立刻知道）。默认 60。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int emaRevealSeconds = 60;
+
+    /** 【主动·体力汲取】完成多少个任务后进入阶段②（0 = 永不进入阶段②）。默认 3。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int emaQuestsToStage2 = 3;
+
+    /** 阶段①自动发动的冷却下限（秒）。默认 5。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int emaStage1CooldownMinSeconds = 5;
+
+    /** 阶段①自动发动的冷却上限（秒）。默认 15。小于下限时按 5/15 处理。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int emaStage1CooldownMaxSeconds = 15;
+
+    /** 阶段①每次从目标身上吸取其体力上限的百分比。默认 10。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
+    public int emaStage1DrainPercent = 10;
+
+    /** 阶段①的影响半径（格）。默认 18。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int emaStage1Radius = 18;
+
+    /** 阶段①的体力恢复档位：1 = 1.75×，2 = 2.5×，3 = 3.25×（对应宿主效果的三档）。默认 1。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 3)
+    public int emaStage1RecoveryTier = 1;
+
+    /** 阶段①自动发动时是否给艾玛自己一条提示（默认开；关掉则完全静默）。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean emaStage1SelfHint = true;
+
+    /** 阶段②的射程（格，准星指向、不隔墙）。默认 18。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int emaStage2Range = 18;
+
+    /** 阶段②施加的缓慢等级（1~6）。默认 3。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 6)
+    public int emaStage2SlowLevel = 3;
+
+    /** 阶段②缓慢的持续时间（秒）。默认 5。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int emaStage2SlowSeconds = 5;
+
+    /** 阶段②命中后恢复自身体力上限的百分比。默认 40。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
+    public int emaStage2HealPercent = 40;
+
+    /** 阶段②命中后的冷却（秒）；未命中固定 3 秒。默认 30。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int emaStage2CooldownSeconds = 30;
+
+    /** 进入阶段③所需的存活平民阵营（含警长）人数；0 = 禁用阶段③。默认 1。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int emaStage3CivilianThreshold = 1;
+
+    /** 阶段③面板最多列出几名目标；0 = 禁用阶段③。默认 1。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 180)
+    public int emaStage3Targets = 1;
+
+    /** 【被动·挚友继承】希罗死亡时是否把钢笔转给艾玛。默认开。 */
+    @ConfigEntry.Category("sakuraba_ema")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    public boolean emaInheritPen = true;
+
     // ==================== 方块躲猫猫模式（block_hide_seek） ====================
 
     /** 【方块躲猫猫】一局有几个「追踪者」（抓捕方）。默认 1，其余玩家全是自然精灵。 */

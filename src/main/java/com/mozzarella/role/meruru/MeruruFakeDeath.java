@@ -420,6 +420,27 @@ public final class MeruruFakeDeath {
         return FAKE.containsKey(id);
     }
 
+    /**
+     * 强制清掉假死（不复活、也不击杀）——给阶段③「魔女杀手」用。
+     *
+     * <p>强制击杀会跳过我们的 {@code AfterShieldAllowPlayerDeathWithKiller} 钩子，如果不清状态，
+     * 计时复活会在她已经死掉之后把她"救回来"。这里只负责收尾：销毁假尸体、解锁、撤销直觉免疫。</p>
+     */
+    public static void clearForced(UUID id) {
+        FakeDead state = FAKE.remove(id);
+        if (state == null) {
+            return;
+        }
+        discardCorpse(state);
+        MinecraftServer server = state.level == null ? null : state.level.getServer();
+        ServerPlayer player = server == null ? null : server.getPlayerList().getPlayer(id);
+        if (player != null) {
+            clearLocks(player);
+            player.setInvisible(false);
+        }
+        broadcastImmunity(server, id, 0);
+    }
+
     public static void reset() {
         for (FakeDead state : FAKE.values()) {
             discardCorpse(state);

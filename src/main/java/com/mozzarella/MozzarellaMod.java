@@ -366,6 +366,9 @@ public class MozzarellaMod implements ModInitializer {
         // 冰上梅露露（平民，胆怯的天使）：主动·治疗 + 被动·魔女体质（假死→复活）。
         registerHikamiMeruru();
 
+        // 樱羽艾玛：平民三阶段【体力汲取】。见 docs/roles/樱羽艾玛.md
+        registerSakurabaEma();
+
         // 方块躲猫猫模式（2.8.0）：躲藏方全是自然精灵，抓捕方是追踪者。
         com.mozzarella.game.BlockHideAndSeekMode.register();
         // 躲藏方在本模式里的专属规则（2.8.0.3）：每分钟自然经济。
@@ -960,6 +963,33 @@ public class MozzarellaMod implements ModInitializer {
                 TMMRoles.registerRole(new com.mozzarella.role.HikamiMeruruRole());
         com.mozzarella.role.meruru.MeruruHeal.register(meruru);
         com.mozzarella.role.meruru.MeruruFakeDeath.register(meruru);
+    }
+
+    /**
+     * 樱羽艾玛（sakuraba_ema）：平民阵营，三阶段【体力汲取】+【挚友继承】+【自认平凡】。
+     * 逻辑集中在 {@link com.mozzarella.role.ema.EmaRuntime}。
+     */
+    private void registerSakurabaEma() {
+        PayloadTypeRegistry.playS2C().register(
+                com.mozzarella.network.EmaStatePayload.TYPE,
+                com.mozzarella.network.EmaStatePayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(
+                com.mozzarella.network.EmaPanelPayload.TYPE,
+                com.mozzarella.network.EmaPanelPayload.CODEC);
+        PayloadTypeRegistry.playC2S().register(
+                com.mozzarella.network.EmaPickPayload.TYPE,
+                com.mozzarella.network.EmaPickPayload.CODEC);
+        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(
+                com.mozzarella.network.EmaPickPayload.TYPE,
+                (payload, context) -> context.server().execute(() -> {
+                    if (context.player() instanceof net.minecraft.server.level.ServerPlayer sp) {
+                        com.mozzarella.role.ema.EmaRuntime.onPick(sp, payload.target());
+                    }
+                }));
+        io.wifi.starrailexpress.api.SRERole ema =
+                TMMRoles.registerRole(new com.mozzarella.role.SakurabaEmaRole());
+        com.mozzarella.role.ema.EmaRuntime.register(ema);
+        LOGGER.info("Sakuraba Ema role registered (sakuraba_ema)");
     }
 
     /**

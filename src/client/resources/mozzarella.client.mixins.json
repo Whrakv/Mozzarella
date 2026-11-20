@@ -96,7 +96,11 @@
     "ViletaCurseGlowMixin",
     "ViletaHeldItemHideMixin",
     "ViletaTripwireVisionMixin",
-    "WormInstinctXrayMixin"
+    "WormInstinctXrayMixin",
+    "EmaDisguiseMixin",
+    "EmaDisguiseNameMixin",
+    "EmaSkillHideMixin",
+    "EmaSkillNameMixin"
   ],
   "injectors": {
     "defaultRequire": 0
