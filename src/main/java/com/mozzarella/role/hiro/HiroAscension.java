@@ -327,9 +327,11 @@ public final class HiroAscension {
         } else {
             MozzarellaMod.LOGGER.warn("HiroAscension: witch role missing (registered={})", witchRole != null);
         }
-        // 2.8.24：清空背包，只留仪礼剑
+        // 2.8.24：清空背包；2.8.31：仪礼剑 + 宿主的撬棍与撬锁器（撬门改由这两件负责）
         hiro.getInventory().clearContent();
         hiro.getInventory().add(ModItems.RITUAL_SWORD.getDefaultInstance());
+        hiro.getInventory().add(new ItemStack(io.wifi.starrailexpress.index.TMMItems.CROWBAR));
+        hiro.getInventory().add(new ItemStack(io.wifi.starrailexpress.index.TMMItems.LOCKPICK));
         hiro.addEffect(new MobEffectInstance(ModEffects.INFINITE_STAMINA, 20 * 60 * 30, 0, false, false, false));
         hiro.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 60 * 30, 1, false, false, false));
         SREArmorPlayerComponent armor = SREArmorPlayerComponent.KEY.get(hiro);
