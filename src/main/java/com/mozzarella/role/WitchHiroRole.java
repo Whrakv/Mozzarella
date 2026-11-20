@@ -30,7 +30,7 @@ public class WitchHiroRole extends NormalRole {
                 COLOR,
                 true,            // 平民阵营（投稿：无小脑惩罚的平民）
                 false,           // 无杀手能力（直觉由 setCanUseInstinct 单独开）
-                MoodType.FAKE,   // 理智锁定由 HiroAscension 每刻压
+                MoodType.REAL,   // 2.8.30：假心情不显示理智，锁 5% 等于没锁；改用真心情，由 HiroAscension 每刻压到 5%
                 Integer.MAX_VALUE,
                 false);
         // 投稿口径：她是"没有小脑惩罚的平民"——杀人不会触发小脑，别人杀她也不触发

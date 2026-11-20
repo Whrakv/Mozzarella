@@ -1,50 +1,22 @@
 package com.mozzarella.item;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
-
-import io.wifi.starrailexpress.content.item.CrowbarItem;
-import net.minecraft.world.InteractionResult;
+import io.wifi.starrailexpress.content.item.BatItem;
+import io.wifi.starrailexpress.content.item.api.SREItemProperties;
+import io.wifi.starrailexpress.util.AdventureUsable;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.context.UseOnContext;
 
 /**
  * 2.8.21：「仪礼剑」。
  *
- * <p>2.8.23：右键效果改为与撬棍相同（宿主 {@link CrowbarItem}，可开启小门），
- * 但加 10 秒冷却；基础手感仍接近球棒。</p>
+ * <p>2.8.30：<b>不再继承撬棍</b>。撬棍没有 `TrainWeapon` 标记，左键打不死人；
+ * 而开门这件事只要求实现 `DoorCustomOpenItem` 标记（`SmallDoorBlock` 里就是
+ * `instanceof DoorCustomOpenItem`）。所以这里继承 {@link BatItem}（保留球棒的击杀手感），
+ * 再补两个标记接口：能开门、冒险模式可用，并且**不进入任何冷却**。</p>
  */
-public class RitualSwordItem extends CrowbarItem {
-
-    /** 每名玩家下一次可用时刻（gameTime）。 */
-    private static final Map<UUID, Long> COOLDOWN = new HashMap<>();
-    private static final int COOLDOWN_TICKS = 10 * 20;
+public class RitualSwordItem extends BatItem
+        implements SREItemProperties.DoorCustomOpenItem, AdventureUsable {
 
     public RitualSwordItem(Item.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    public InteractionResult useOn(UseOnContext context) {
-        if (context.getLevel().isClientSide()) {
-            return super.useOn(context);
-        }
-        if (context.getPlayer() == null) {
-            return super.useOn(context);
-        }
-        UUID id = context.getPlayer().getUUID();
-        long now = context.getLevel().getGameTime();
-        Long until = COOLDOWN.get(id);
-        if (until != null && now < until) {
-            return InteractionResult.FAIL;
-        }
-        InteractionResult result = super.useOn(context);
-        if (result.consumesAction()) {
-            COOLDOWN.put(id, now + COOLDOWN_TICKS);
-            // 宿主撬棍逻辑会给 900 tick（45 秒）冷却，这里覆盖成 10 秒
-            context.getPlayer().getCooldowns().addCooldown(this, COOLDOWN_TICKS);
-        }
-        return result;
     }
 }
