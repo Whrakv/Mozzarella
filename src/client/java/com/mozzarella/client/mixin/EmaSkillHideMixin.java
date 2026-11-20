@@ -41,8 +41,15 @@ public class EmaSkillHideMixin {
         }
     }
 
+    /**
+     * 只看"服务端说她还没觉醒"。
+     *
+     * <p>不再额外要求"本地玩家就是艾玛"——{@code EmaStatePayload} 只发给艾玛本人，
+     * 别人根本收不到这个技能，所以按状态隐藏是安全的；而且这样连"职业同步还没到"的
+     * 开局第一帧也能正确隐藏（这正是 2.8.13 首版漏掉的情况）。</p>
+     */
     private static boolean shouldHide() {
         Minecraft mc = Minecraft.getInstance();
-        return mc.player != null && !EmaClientState.active() && SakurabaEmaRole.isEma(mc.player);
+        return mc.player != null && !EmaClientState.active();
     }
 }

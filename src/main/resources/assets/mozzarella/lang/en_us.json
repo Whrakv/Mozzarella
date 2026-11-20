@@ -1873,7 +1873,7 @@
   "skill.mozzarella.ema.drain": "Stamina Drain",
   "skill.mozzarella.ema.witch_killer": "Witch Killer",
   "skill.mozzarella.ema.witch_used": "Witch Killer (used)",
-  "message.mozzarella.ema.revealed": "You remember now... your name is Sakuraba Ema.",
+  "message.mozzarella.ema.revealed": "You suddenly notice the magic you might possess",
   "message.mozzarella.ema.uncontrolled": "The magic is still out of control - it only fires on its own.",
   "message.mozzarella.ema.stage2": "Your magic can now be aimed at whoever you look at",
   "message.mozzarella.ema.stage3": "You have lost your last companion. Kill.",
@@ -1923,5 +1923,6 @@
   "text.autoconfig.mozzarella.option.emaStage3Targets": "Stage 3: panel candidates",
   "text.autoconfig.mozzarella.option.emaStage3Targets.@Tooltip": "How many targets the panel lists.\n0 = stage 3 disabled.\nRange: 0~180. Default: 1.",
   "text.autoconfig.mozzarella.option.emaInheritPen": "Friend's legacy: inherit the pen",
-  "text.autoconfig.mozzarella.option.emaInheritPen.@Tooltip": "Whether Hiro's pen is transferred to her on his death.\nDefault: on."
+  "text.autoconfig.mozzarella.option.emaInheritPen.@Tooltip": "Whether Hiro's pen is transferred to her on his death.\nDefault: on.",
+  "message.mozzarella.ema.intro_blocked": "You still cannot remember who you are."
 }

@@ -1873,7 +1873,7 @@
   "skill.mozzarella.ema.drain": "体力汲取",
   "skill.mozzarella.ema.witch_killer": "魔女杀手",
   "skill.mozzarella.ema.witch_used": "魔女杀手（已使用）",
-  "message.mozzarella.ema.revealed": "你想起来了……你的名字是樱羽艾玛。",
+  "message.mozzarella.ema.revealed": "你无意间注意到了自己可能拥有的魔法",
   "message.mozzarella.ema.uncontrolled": "魔法还不受控制，现在只能任它自己发动。",
   "message.mozzarella.ema.stage2": "你的魔法现在可以指定看向的目标生效了",
   "message.mozzarella.ema.stage3": "你失去了最后的同伴，杀吧",
@@ -1923,5 +1923,6 @@
   "text.autoconfig.mozzarella.option.emaStage3Targets": "阶段三：面板候选人数",
   "text.autoconfig.mozzarella.option.emaStage3Targets.@Tooltip": "面板最多列出几名目标。\n0 表示禁用阶段三。\n范围：0~180。默认：1。",
   "text.autoconfig.mozzarella.option.emaInheritPen": "挚友继承：继承钢笔",
-  "text.autoconfig.mozzarella.option.emaInheritPen.@Tooltip": "希罗死亡时是否把钢笔转给她。\n默认：开。"
+  "text.autoconfig.mozzarella.option.emaInheritPen.@Tooltip": "希罗死亡时是否把钢笔转给她。\n默认：开。",
+  "message.mozzarella.ema.intro_blocked": "你现在还想不起自己是谁。"
 }
