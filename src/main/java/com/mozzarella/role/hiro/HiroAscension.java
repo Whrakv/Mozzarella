@@ -283,6 +283,14 @@ public final class HiroAscension {
                 p.getFoodData().setFoodLevel(20);
                 p.getFoodData().setSaturation(5.0F);
                 p.removeAllEffects();
+                // 2.8.26：光改游戏模式不会离开"死者语音频道"——宿主把死人塞进隐藏的
+                // Train Spectators 分组（TrainVoicePlugin.addPlayer），复活时必须显式 resetPlayer。
+                try {
+                    io.wifi.starrailexpress.compat.TrainVoicePlugin.resetPlayer(p.getUUID());
+                } catch (Throwable t) {
+                    MozzarellaMod.LOGGER.warn("HiroAscension: voice reset failed for {}: {}",
+                            p.getGameProfile().getName(), t.toString());
+                }
             }
             p.teleportTo(s.pos().x, s.pos().y, s.pos().z);
             p.setYRot(s.yaw());
