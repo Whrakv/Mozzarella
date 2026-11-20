@@ -3,8 +3,8 @@ package com.mozzarella.client.ema;
 /**
  * 客户端侧的樱羽艾玛状态（由 {@code EmaStatePayload} 写入）。
  *
- * <p>{@link #active()} = 服务端认为她"已经知晓自己的身份"。false 时：
- * 职业名显示成「平民」（{@code EmaDisguiseMixin}）、技能栏不显示技能（{@code EmaSkillHideMixin}）。</p>
+ * <p>{@link #active()} = 服务端认为她"已经察觉自己的魔法"。false 时技能栏不显示技能
+ * （{@code EmaSkillHideMixin}），服务端也拒绝发动。</p>
  */
 public final class EmaClientState {
 

@@ -42,8 +42,8 @@ import org.agmas.noellesroles.init.ModEffects;
  *
  * <h3>阶段</h3>
  * <ul>
- *   <li><b>未觉醒</b>（开局 {@code emaRevealSeconds} 秒内）：客户端把她的职业显示成「平民」，
- *       技能不可用（{@link EmaStatePayload#active()} 为 false）。</li>
+ *   <li><b>未觉醒</b>（开局 {@code emaRevealSeconds} 秒内）：技能栏隐藏、技能一律不可用
+ *       （{@link EmaStatePayload#active()} 为 false）。</li>
  *   <li><b>阶段①</b>：每隔 {@code emaStage1CooldownMin~Max} 秒，对半径内<b>不隔墙</b>的随机一名玩家
  *       扣除其体力上限的 {@code emaStage1DrainPercent}%；同时自身挂宿主的两档
  *       {@code STAMINA_RECOVERY}（1.75× / 2.5× / 3.25×）。</li>

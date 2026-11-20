@@ -10,8 +10,8 @@ import net.minecraft.resources.ResourceLocation;
 /**
  * 服务端 → 樱羽艾玛本人：她的阶段状态。
  *
- * <p>{@code active} = 是否已经"知晓自己的身份"（false 时会话层把她的职业显示成「平民」，
- * 见 {@code client.mixin.EmaDisguiseMixin}）；{@code stage} 1~3；{@code stage3Used} 决定
+ * <p>{@code active} = 是否已经"察觉自己的魔法"（false 时客户端隐藏技能栏、服务端也拒绝发动）；
+ * {@code stage} 1~3；{@code stage3Used} 决定
  * 技能栏第三阶段的名字是「魔女杀手」还是「魔女杀手（已使用）」。</p>
  */
 public record EmaStatePayload(boolean active, int stage, boolean stage3Used)

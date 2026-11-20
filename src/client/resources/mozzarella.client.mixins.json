@@ -97,10 +97,6 @@
     "ViletaHeldItemHideMixin",
     "ViletaTripwireVisionMixin",
     "WormInstinctXrayMixin",
-    "EmaDisguiseMixin",
-    "EmaDisguiseNameMixin",
-    "EmaRoleNameMixin",
-    "EmaIntroGuardMixin",
     "EmaSkillHideMixin",
     "EmaSkillNameMixin"
   ],

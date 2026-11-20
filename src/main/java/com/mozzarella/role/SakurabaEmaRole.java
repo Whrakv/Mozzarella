@@ -14,8 +14,8 @@ import net.minecraft.world.entity.player.Player;
  *
  * <h3>三件套</h3>
  * <ul>
- *   <li><b>被动·自认平凡</b>：开局前 {@code emaRevealSeconds} 秒她（只她自己）看到的身份是「平民」，
- *       到点才恢复为樱羽艾玛并拿到主动技能。见 {@code client.mixin.EmaDisguiseMixin}。</li>
+ *   <li><b>被动·自认平凡</b>：开局前 {@code emaRevealSeconds} 秒她还没有察觉自己的魔法——
+ *       技能栏为空、也无法发动任何技能（见 {@code client.mixin.EmaSkillHideMixin}）。</li>
  *   <li><b>被动·挚友继承</b>：二阶堂希罗死亡时，把他尸体里的「希罗的钢笔」转移给存活中的她。</li>
  *   <li><b>主动·体力汲取</b>（三阶段）：阶段①自动随机抽取身边玩家的体力；
  *       阶段②按技能键对准星目标施放缓慢并回复自身；阶段③改名「魔女杀手」、选一名玩家直接击杀。
