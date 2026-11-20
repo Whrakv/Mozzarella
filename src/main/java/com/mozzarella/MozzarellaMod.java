@@ -999,6 +999,14 @@ public class MozzarellaMod implements ModInitializer {
      * 橘雪莉（tachibana_sherii）：平民阵营、假心情。三力度【怪力】（轻拳 / 重拳 / 全力投掷），
      * 力度用切换键调整。逻辑集中在 {@link com.mozzarella.role.sherii.SheriiRuntime}。
      */
+    /** 2.8.21：注册隐藏的「魔女化·二阶堂希罗」并接线死亡回溯。 */
+    private void registerHiroAscension() {
+        io.wifi.starrailexpress.api.SRERole witch =
+                TMMRoles.registerRole(new com.mozzarella.role.WitchHiroRole());
+        com.mozzarella.role.hiro.HiroAscension.register(witch);
+        LOGGER.info("Witch Hiro role registered (witch_hiro)");
+    }
+
     private void registerTachibanaSherii() {
         PayloadTypeRegistry.playS2C().register(
                 com.mozzarella.network.SheriiModePayload.TYPE,
@@ -1183,6 +1191,9 @@ public class MozzarellaMod implements ModInitializer {
                             // 二阶堂希罗
                             output.accept(ModItems.HIRO_PHONE);
                             output.accept(ModItems.HIRO_PEN);   // 2.8.19：补进创造栏（之前漏了）
+                            // 2.8.21：死亡回溯相关
+                            output.accept(ModItems.ASCENSION_ROPE);
+                            output.accept(ModItems.RITUAL_SWORD);
                             // 运动员（雪碧 / 巧乐兹是它的商店货，兼"喝点东西 / 吃点东西"任务）
                             output.accept(ModItems.SPRITE);
                             output.accept(ModItems.QIAOLEZI);

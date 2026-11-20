@@ -3293,6 +3293,29 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     public boolean emaInheritPen = true;
 
+    // ==================== 二阶堂希罗·死亡回溯（2.8.21） ====================
+
+    /** 「超凡升天」长按多少秒触发死亡回溯。默认 5。 */
+    @ConfigEntry.Category("nikaido_hiro")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 60)
+    public int hiroAscensionChannelSeconds = 5;
+
+    /** 「不露天」判定：从眼睛向上多少格内存在任意方块即可。默认 6。 */
+    @ConfigEntry.Category("nikaido_hiro")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 16)
+    public int hiroAscensionCeilingBlocks = 6;
+
+    /** 「死亡回溯时刻」全场配乐的音量（%）。默认 35（偏低，避免吵到玩家）。 */
+    @ConfigEntry.Category("nikaido_hiro")
+    @ConfigSync
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
+    public int hiroAscensionMusicVolumePercent = 35;
+
     // ==================== 橘雪莉（tachibana_sherii） ====================
 
     /** 轻轻一拳用完后进入的共享冷却（秒）。默认 3。 */

@@ -261,6 +261,13 @@ public class ModItems {
     public static final Item TRACE_MARKER = register("trace_marker",
             new DescItem(new Item.Properties().stacksTo(1), "item.mozzarella.trace_marker.desc"));
 
+    /** 2.8.21：希罗「超凡升天」（原投稿名"上吊绳"），不可掉落，长按 5 秒触发死亡回溯。 */
+    public static final Item ASCENSION_ROPE = register("ascension_rope",
+            new com.mozzarella.item.AscensionRopeItem(new Item.Properties().stacksTo(1)));
+
+    /** 2.8.21：「仪礼剑」，与球棒同款。 */
+    public static final Item RITUAL_SWORD = register("ritual_sword",
+            new com.mozzarella.item.RitualSwordItem(new Item.Properties().stacksTo(1)));
     private static Item register(String name, Item item) {
         return Registry.register(BuiltInRegistries.ITEM,
                 ResourceLocation.fromNamespaceAndPath(MozzarellaMod.MOD_ID, name), item);
