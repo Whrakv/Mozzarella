@@ -176,6 +176,10 @@ public final class HiroAscension {
                     witch.addEffect(new MobEffectInstance(ModEffects.INFINITE_STAMINA, 80, 0, false, false, false));
                     witch.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 80, 1, false, false, false));
                 }
+                // 2.8.33：宿主「听力受阻」会把音量乘到 0.15，魔女身上不应该带着它
+                if (witch.hasEffect(ModEffects.MUFFLED_HEARING)) {
+                    witch.removeEffect(ModEffects.MUFFLED_HEARING);
+                }
                 SREPlayerMoodComponent mood = SREPlayerMoodComponent.KEY.get(witch);
                 if (mood != null) {
                     mood.setMood(mood.getMoodMax() * 0.05F);
@@ -311,7 +315,14 @@ public final class HiroAscension {
                             p.getGameProfile().getName(), t.toString());
                 }
             }
-        }        // 尸体（复活完成后再清）
+        }
+        // 2.8.33：快照是在开局安全时间内拍的，restore 会把 SAFE_TIME 效果一并还原；
+        // 用户要求回溯时不能再出现安全时间，这里统一清掉。
+        for (ServerPlayer p : level.players()) {
+            p.removeEffect(ModEffects.SAFE_TIME);
+        }
+
+        // 尸体（复活完成后再清）
         for (PlayerBodyEntity body : level.getEntities(TMMEntities.PLAYER_BODY,
                 new AABB(-30000, -30000, -30000, 30000, 30000, 30000), e -> true)) {
             body.discard();
