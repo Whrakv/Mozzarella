@@ -44,7 +44,7 @@ import org.agmas.noellesroles.init.ModEffects;
  * <ul>
  *   <li><b>未觉醒</b>（开局 {@code emaRevealSeconds} 秒内）：技能栏隐藏、技能一律不可用
  *       （{@link EmaStatePayload#active()} 为 false）。</li>
- *   <li><b>阶段①</b>：每隔 {@code emaStage1CooldownMin~Max} 秒，对半径内<b>不隔墙</b>的随机一名玩家
+ *   <li><b>阶段①</b>：每隔 {@code emaStage1CooldownMin~Max} 秒，对半径内（<b>隔墙也生效</b>）的随机一名玩家
  *       扣除其体力上限的 {@code emaStage1DrainPercent}%；同时自身挂宿主的两档
  *       {@code STAMINA_RECOVERY}（1.75× / 2.5× / 3.25×）。</li>
  *   <li><b>阶段②</b>：完成 {@code emaQuestsToStage2} 个任务后解锁。按技能键对准星 18 格内的玩家
@@ -215,13 +215,8 @@ public final class EmaRuntime {
         PlayerStaminaGetter getter = (PlayerStaminaGetter) target;
         getter.starrailexpress$setStamina(Math.max(0.0F, getter.starrailexpress$getStamina() - drain));
         sendTimed(target, Component.translatable("message.mozzarella.ema.drained"), 60);
-        if (cfg.emaStage1SelfHint) {
-            sendTimed(player, Component.translatable("message.mozzarella.ema.drain_self", target.getGameProfile().getName()), 60);
-        }
-        if (player.level() instanceof ServerLevel level) {
-            level.sendParticles(ParticleTypes.WITCH,
-                    target.getX(), target.getY() + 1.0, target.getZ(), 8, 0.3, 0.5, 0.3, 0.02);
-        }
+        // 2.8.16：不给艾玛任何提示、也不冒粒子——这条被动的设定是"不受控制"，她自己都不知道吸了谁。
+        // 粒子保留在阶段②（castStage2）。
     }
 
     private static long rollDrainDelay(MozzarellaConfig cfg) {
@@ -255,10 +250,7 @@ public final class EmaRuntime {
             if (other.distanceTo(ema) > radius) {
                 continue;
             }
-            if (!ema.hasLineOfSight(other)) { // 不隔墙
-                continue;
-            }
-            pool.add(other);
+            pool.add(other); // 2.8.16：不再判断视线——隔墙也生效，更符合"不可控"
         }
         if (pool.isEmpty()) {
             return null;

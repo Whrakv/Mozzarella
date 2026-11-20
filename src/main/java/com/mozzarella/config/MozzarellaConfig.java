@@ -3238,12 +3238,6 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 1, max = 3)
     public int emaStage1RecoveryTier = 1;
 
-    /** 阶段①自动发动时是否给艾玛自己一条提示（默认开；关掉则完全静默）。 */
-    @ConfigEntry.Category("sakuraba_ema")
-    @ConfigSync
-    @ConfigEntry.Gui.Tooltip
-    public boolean emaStage1SelfHint = true;
-
     /** 阶段②的射程（格，准星指向、不隔墙）。默认 18。 */
     @ConfigEntry.Category("sakuraba_ema")
     @ConfigSync
