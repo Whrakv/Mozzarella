@@ -3314,7 +3314,7 @@ public class MozzarellaConfig implements ConfigData {
     @ConfigSync
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
-    public int hiroAscensionMusicVolumePercent = 35;
+    public int hiroAscensionMusicVolumePercent = 65;
 
     // ==================== 橘雪莉（tachibana_sherii） ====================
 

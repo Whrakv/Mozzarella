@@ -76,6 +76,10 @@ public final class HiroAscension {
     private HiroAscension() {
     }
 
+        /** 仪礼剑击杀的死因。 */
+    public static final ResourceLocation RITUAL_KILL_REASON =
+            ResourceLocation.fromNamespaceAndPath(MozzarellaMod.MOD_ID, "ritual_sword_kill");
+
     public static void register(SRERole witch) {
         witchRole = witch;
         try {
@@ -86,6 +90,20 @@ public final class HiroAscension {
         io.wifi.starrailexpress.event.OnGameStarted.EVENT.register(level -> reset(level.getGameTime()));
         io.wifi.starrailexpress.event.OnGameEnd.EVENT.register((level, cca) -> reset(-1L));
         ServerTickEvents.END_SERVER_TICK.register(HiroAscension::tick);
+
+        // 2.8.32：球棒的击杀是宿主按"具体物品"（TMMItems.BAT）判定的，子类继承 BatItem 不生效。
+        // 这里自己接管仪礼剑的左键击杀。
+        net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
+            if (world.isClientSide() || !(player instanceof ServerPlayer sp)
+                    || !(entity instanceof ServerPlayer target) || witchId == null
+                    || !witchId.equals(sp.getUUID())
+                    || !sp.getMainHandItem().is(ModItems.RITUAL_SWORD)
+                    || !GameUtils.isPlayerAliveAndSurvival(target)) {
+                return net.minecraft.world.InteractionResult.PASS;
+            }
+            GameUtils.killPlayer(target, true, sp, RITUAL_KILL_REASON);
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        });
         io.wifi.starrailexpress.event.OnPlayerDeathWithBody.EVENT.register(HiroAscension::onDeath);
     }
 
