@@ -52,6 +52,8 @@ public class WylderRole extends NormalRole {
         // maxSpawn = 0 让宿主的随机分配永远不选它；本模式是通过 addRole 直接指定的，不受影响。
         spawnInfo.maxSpawn = 0;
         spawnInfo.enableChance = 0;
+        // 2.8.28：轮选/志愿者模式另有一套列表，光挡随机池不够
+        setHiddenForRoleRotation(true);
         // 2.8.0.23：追踪者本能透视 + 夜视（能透视到其他追踪者，见 client.mixin.WylderInstinctMixin）
         setCanUseInstinct(true);
         setInstinctNightVision(true);

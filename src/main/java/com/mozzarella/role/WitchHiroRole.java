@@ -40,9 +40,10 @@ public class WitchHiroRole extends NormalRole {
         setInstinctNightVision(false);
         setCanSeeCoin(true);
         setOccupiedRoleCount(0);
-        // 绝不随机出现
+        // 绝不随机出现：随机池 + 轮选/志愿者列表都要挡
         spawnInfo.maxSpawn = 0;
         spawnInfo.enableChance = 0;
+        setHiddenForRoleRotation(true);
     }
 
     public static boolean isWitch(SRERole role) {
