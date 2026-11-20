@@ -85,15 +85,17 @@ public final class SheriiRuntime {
     }
 
     public static void register(SRERole role) {
+        // 顺序很重要：宿主默认选中第 0 条，所以【怪力】必须排在前面，
+        // 否则按技能键会打到后面的【力度调整】上。切换键直连 modeSwitch 那条。
         RoleSkill.register(role,
+                RoleSkill.skill(SKILL_FORCE, "skill.mozzarella.sherii.force", SheriiRuntime::onForce)
+                        .showOnHud(true)
+                        .cooldownTicks(0)
+                        .build(),
                 RoleSkill.skill(SKILL_ADJUST, "skill.mozzarella.sherii.adjust", SheriiRuntime::onAdjust)
                         .modeSwitch(true)
                         .showOnHud(true)
                         .noAnnouncement()
-                        .build(),
-                RoleSkill.skill(SKILL_FORCE, "skill.mozzarella.sherii.force", SheriiRuntime::onForce)
-                        .showOnHud(true)
-                        .cooldownTicks(0)
                         .build());
 
         ServerTickEvents.END_SERVER_TICK.register(SheriiRuntime::tick);
@@ -116,9 +118,15 @@ public final class SheriiRuntime {
                 return InteractionResult.PASS;
             }
             MozzarellaConfig cfg = MozzarellaConfig.get();
-            Vec3 look = attacker.getLookAngle();
+            // 原版 knockback 内部是"减去给定方向"，所以这里要传"从目标指向雪莉"，
+            // 传反了会把人拉到雪莉身边（2.8.17 的 bug）。
+            Vec3 away = new Vec3(attacker.getX() - victim.getX(), 0.0, attacker.getZ() - victim.getZ());
+            if (away.lengthSqr() < 1.0E-6) {
+                away = attacker.getLookAngle().reverse();
+            }
+            away = away.normalize();
             double strength = Math.max(0.0, cfg.sheriiLightKnockbackBlocks) * 0.45;
-            victim.knockback(strength, look.x, look.z);
+            victim.knockback(strength, away.x, away.z);
             victim.hurtMarked = true;
             setCooldown(attacker, cfg.sheriiLightCooldownSeconds * 20);
             playSwingSound(victim);
